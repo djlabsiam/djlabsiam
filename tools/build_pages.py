@@ -1059,7 +1059,7 @@ def content_page():
             f'<noscript><p class="lede2">ต้องเปิด JavaScript เพื่อดูรายการคลิปในหน้านี้ หรือ <a href="https://www.youtube.com/@DJLABSIAM" target="_blank" rel="noopener">ดูคลิปทั้งหมดที่ช่อง YouTube</a></p></noscript>{CONTENT_NOTE}</section>'
             f'<section id="next"><h2>ดูต่อที่ DJ LAB SIAM</h2><div class="nxt">{nxt}</div></section>'
             f'<section id="follow"><h2>ติดตามเรา</h2>{soc}</section>')
-    return shell("/content/", "คอนเทนต์ — Sunday Live, Podcast และคลิปจาก DJ LAB SIAM", "รวมรายการประจำและคลิปจากทีม DJ LAB SIAM: Sunday Live ทุกวันอาทิตย์ 18:30 น. ทาง Facebook Page, DJ LAB Podcast ทุกวันพุธ 18:00 น. ทางช่อง YouTube พร้อมคลิปเทคนิค อุปกรณ์ และเรื่องราววงการ DJ", body, active="content",
+    return shell("/content/", "คอนเทนต์ — Sunday Live, Podcast และคลิปจาก DJ LAB SIAM", "รวมรายการประจำและคลิปจากทีม DJ LAB SIAM: Sunday Live ทุกวันอาทิตย์ 18:30 น. ทาง Facebook Page, DJ LAB Podcast ทุกวันพฤหัส 18:00 น. ทางช่อง YouTube พร้อมคลิปเทคนิค อุปกรณ์ และเรื่องราววงการ DJ", body, active="content",
                  script=CONTENT_JS.replace("@@API@@", api).replace("@@KEY@@", key), css_extra=CONTENT_CSS)
 
 
