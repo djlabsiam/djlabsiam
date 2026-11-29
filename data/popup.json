@@ -48,14 +48,14 @@
   "items": [
     {
       "type": "podcast",
-      "title": "Podcast EP.7 — สิ่งที่อาชีพ DJ ไม่เคยบอก",
-      "img": "podcast-ep7.webp",
-      "imgM": "podcast-ep7-m.webp",
-      "alt": "ปก Podcast EP.7 สิ่งที่อาชีพ DJ ไม่เคยบอก พิธีกรและแขกรับเชิญนั่งคุยกันหน้าม่านดำ มีป้าย EP.7 ออนไลน์แล้ว",
+      "title": "Podcast EP.8 — NERDDUDE รสนิยมเลียนแบบไม่ได้",
+      "img": "podcast-ep8.webp",
+      "imgM": "podcast-ep8-m.webp",
+      "alt": "ปก Podcast EP.8 NERDDUDE รสนิยมเลียนแบบไม่ได้ พิธีกรและแขกรับเชิญนั่งคุยกันหน้าม่านดำ มีป้าย EP.8 ออนไลน์แล้ว",
       "bare": true,
-      "link": "https://youtu.be/qYMtCtlvFc4",
+      "link": "https://youtu.be/LF3sctk_rao",
       "cta": "ดูบน YouTube",
-      "until": "2026-11-26"
+      "until": "2026-12-03"
     },
     {
       "type": "update",
