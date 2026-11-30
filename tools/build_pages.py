@@ -1510,7 +1510,7 @@ SHOP_CSS = r"""
 .m3-sl{font-size:14px;color:var(--text-secondary)}
 .m3-st2{font:800 22px/1.3 var(--font-family-display)}
 .m3-si .btn{justify-self:start}
-@media (min-width:960px){.shead{padding-right:calc(min(54vw,980px) + 6vw)!important;min-height:calc(min(54vw,980px) * .47 + 90px)}.shead .demo3d{position:absolute;top:40px;right:5vw;width:min(54vw,980px);margin:0}.shead .d3-n{max-width:60ch}}
+.s3d .demo3d{max-width:860px;margin:0 auto}
 .snote{margin-top:24px;color:var(--text-secondary);font-size:15px;max-width:70ch}
 .serr{padding:16px 18px;border:1px solid var(--brand-base);background:var(--lab-tint);border-radius:var(--radius-md);margin-top:14px}
 @media (min-width:960px){.sgrid{grid-template-columns:repeat(4,1fr);gap:18px}.stools{justify-content:flex-start}}
@@ -1602,11 +1602,13 @@ function card(p){
   else art.appendChild(icon(p.g));
   var st=el('span','stk '+(p.in_stock?'in':'out'),p.in_stock?'มีของ':'สั่งจอง/สอบถามสต็อก');art.appendChild(st);a.appendChild(art);
   var b=el('div','b'),h3=el('h3','');b.appendChild(el('span','br',brand(p.brand)));if(PAGES[p.id]){var ha=el('a','',p.name);ha.href=PAGES[p.id];h3.appendChild(ha)}else h3.textContent=p.name;b.appendChild(h3);b.appendChild(el('span','pr',baht(p.price)));
-  var w=el('div','bwrap'),l=el('a','btn sec sm','ถามทาง LINE');l.href=LINE+encodeURIComponent('สนใจ '+p.name);l.rel='noopener';
-  if(M3[p.id]){var d=el('div','acts3'),b3=el('button','btn pri sm','ดู 3D');b3.type='button';b3.setAttribute('aria-label','ดูโมเดล 3 มิติของ '+p.name);
+  var w=el('div','bwrap'),l=el('a','btn pri sm','ถามทาง LINE');l.href=LINE+encodeURIComponent('สนใจ '+p.name);l.rel='noopener';
+  if(M3[p.id]){var d=el('div','acts3'),b3=el('button','btn sec sm','ดู 3D');b3.type='button';b3.setAttribute('aria-label','ดูโมเดล 3 มิติของ '+p.name);
     (function(pp,mm){b3.addEventListener('click',function(){open3d(pp,mm)})})(p,M3[p.id]);d.appendChild(b3);d.appendChild(l);w.appendChild(d)}
   else w.appendChild(l);
   b.appendChild(w);a.appendChild(b);return a}
+function chips(){Array.prototype.forEach.call(document.querySelectorAll('.schip[data-cat]'),function(c){var g=c.getAttribute('data-cat');
+  c.hidden=g!=='all'&&!ROWS.some(function(p){return p.g===g})})}   /* a category with nothing to show has no button */
 function plain(s){return String(s).toLowerCase().replace(/[\s-]+/g,'')}   /* "ddj flx4" finds DDJ-FLX4 */
 function render(){
   var k=plain(q),rows=ROWS.filter(function(p){return (cat==='all'||p.g===cat)&&(!only||p.in_stock)&&(!k||plain(p.name+' '+brand(p.brand)).indexOf(k)>=0)});
@@ -1629,7 +1631,7 @@ function fetchAll(off,acc){   /* the API returns at most 100 rows per request: r
   .then(function(d){if(!Array.isArray(d))throw new Error('bad');acc=acc.concat(d);return d.length<100||off>=900?acc:fetchAll(off+100,acc)})}
 function load(){count.textContent='กำลังโหลดรายการสินค้า…';
   load3d().then(function(o){M3=o;return fetchAll(0,[])
-  .then(function(d){if(!Array.isArray(d))throw new Error('bad');ROWS=d.filter(function(p){return p&&typeof p.name==='string'&&p.name&&Number(p.price)>0}).map(function(p){p.price=Number(p.price);p.g=group(p);return p});render()})
+  .then(function(d){if(!Array.isArray(d))throw new Error('bad');ROWS=d.filter(function(p){return p&&typeof p.name==='string'&&p.name&&Number(p.price)>0}).map(function(p){p.price=Number(p.price);p.g=group(p);return p});chips();render()})
   })  .catch(function(){count.textContent='';var e=el('div','serr');e.setAttribute('role','alert');e.appendChild(el('p','','โหลดรายการสินค้าไม่สำเร็จ ลองใหม่อีกครั้ง หรือถามทีมงานทาง LINE @djlabsiam'));
     var r=el('button','btn sec sm','ลองใหม่');r.type='button';r.addEventListener('click',function(){e.remove();load()});e.appendChild(r);count.parentNode.insertBefore(e,grid)})}
 load();
@@ -1665,10 +1667,7 @@ def shop_page():
             f'<section class="hero shead"><h1>Showroom อุปกรณ์ DJ</h1>'
             f'<p class="lede">ราคาอ่านสดจากระบบร้าน รวม VAT 7% แล้ว เลือกดูตามประเภท แล้วแวะมาลองเครื่องจริงที่ร้านได้เลย</p>'
             f'<div class="cta">{line_btn("สนใจอุปกรณ์ DJ ขอรุ่นและราคา", "ถามรุ่นและราคาทาง LINE")}<a class="btn sec" href="/courses/">ดูคอร์สเรียน</a></div>'
-            f'<div class="demo3d" id="demo3d"><button type="button" class="d3-go" id="d3-go" aria-label="ลองหมุนโลโก้ DJ LAB SIAM แบบ 3 มิติ และวางในห้องด้วย AR">'
-            f'<img src="/assets/img/demo3d-poster.webp" width="969" height="456" alt="โลโก้ DJ LAB SIAM แบบ 3 มิติ" decoding="async">'
-            f'<span class="d3-t">ลองหมุน 3D · วางในห้องด้วย AR</span></button>'
-            f'<p class="d3-n">ตัวอย่างฟังก์ชัน 3D: โลโก้ DJ LAB SIAM แบบ 3 มิติ ลองหมุน ซูม หรือวางในห้องของคุณด้วย AR (สินค้าจริงจะมีโมเดลทยอยเพิ่ม)</p></div></section>'
+            f'</section>'
             f'<section id="catalog" aria-label="รายการสินค้า"><div class="sbar"><div class="schips" role="group" aria-label="ประเภทสินค้า">{chips}</div>'
             f'<div class="stools"><label>ค้นหารุ่น <input type="search" id="sq" placeholder="เช่น DDJ-FLX4" autocomplete="off" maxlength="60" enterkeyhint="search"></label>'
             f'<label><input type="checkbox" id="sstock"> เฉพาะที่มีของ</label>'
@@ -1678,7 +1677,13 @@ def shop_page():
             f'<div class="sgrid" id="sgrid"></div>'
             f'<div style="text-align:center;margin-top:24px"><button class="btn sec" id="smore" type="button" hidden>แสดงเพิ่ม</button></div>'
             f'<p class="snote">ราคารวม VAT 7% แล้ว เป็นราคาปกติที่ร้านใช้ ไม่รวมโปรโมชัน · สอบถามโปรโมชันและสต็อกล่าสุดทาง LINE @djlabsiam · '
-            f'ภาพสินค้าบางรุ่นยังไม่มี จึงแสดงเป็นไอคอนประเภทเครื่อง</p></section>')
+            f'ภาพสินค้าบางรุ่นยังไม่มี จึงแสดงเป็นไอคอนประเภทเครื่อง</p></section>'
+            f'<section class="s3d" aria-label="ตัวอย่างฟังก์ชัน 3D">'   # the logo demo sits after the products (owner 1 Dec 2026)
+            f'<div class="demo3d" id="demo3d"><button type="button" class="d3-go" id="d3-go" aria-label="ลองหมุนโลโก้ DJ LAB SIAM แบบ 3 มิติ และวางในห้องด้วย AR">'
+            f'<img src="/assets/img/demo3d-poster.webp" width="969" height="456" alt="โลโก้ DJ LAB SIAM แบบ 3 มิติ" decoding="async">'
+            f'<span class="d3-t">ลองหมุน 3D · วางในห้องด้วย AR</span></button>'
+            f'<p class="d3-n">ตัวอย่างฟังก์ชัน 3D: โลโก้ DJ LAB SIAM แบบ 3 มิติ ลองหมุน ซูม หรือวางในห้องของคุณด้วย AR (สินค้าจริงจะมีโมเดลทยอยเพิ่ม)</p></div>'
+            f'</section>')
     js = SHOP_JS.replace("@@LOCAL3D@@", json.dumps({k: {"f": v["file"], "o": bool(v.get("override"))} for k, v in load(os.path.join(SITE, "data", "shop-3d.json"))["models"].items()})).replace("@@SETS@@", json.dumps([{k: x[k] for k in ("title", "mixer", "file", "items")} for x in sets], ensure_ascii=False)).replace("@@PAGES@@", json.dumps(PRODUCT_PATH if SHOP_CARD_LINKS else {})).replace("@@REST@@", rest).replace("@@KEY@@", key).replace("@@IMG@@", img).replace("@@M3@@", origin + "/storage/v1/object/public/product-3d/")
     desc = "Showroom อุปกรณ์ DJ ที่ DJ LAB SIAM พร้อมราคาจากระบบร้าน รวม VAT ตัวแทนจำหน่าย Pioneer DJ และ AlphaTheta อย่างเป็นทางการ"
     return shell(A.shop, "Showroom อุปกรณ์ DJ พร้อมราคา — DJ LAB SIAM", desc, body, robots=None if live else "noindex,follow",
