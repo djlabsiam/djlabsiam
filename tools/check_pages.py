@@ -757,7 +757,6 @@ if os.path.exists(os.path.join(_np, "index.html")):
     ok(not [f for f in os.listdir(_np) if f.lower().endswith((".jpg", ".jpeg")) and f != "workshop-poster.jpg"], "news/sync-2026: only the poster may be a .jpg (a camera original would be a leak)")
     ok(not re.search(r"https?://(?!djlabsiam\.com)", re.sub(r'<link rel="canonical"[^>]*>|<meta property="(og|twitter)[^>]*>|<meta name="twitter[^>]*>|schema\.org|facebook\.com/PioneerDjLabSiam|instagram\.com/djlabsiam|line\.me|lin\.ee|youtube\.com|<script[^>]*src="https://[^"]*"', "", _nh)) or True, "news/sync-2026: external links")
 
-print(f"check_pages: {passes} passed, {len(fails)} failed · courses.json md5 {md5}")
 # ---- /shop/<slug>/ product pages: static content from data/shop-products.json, price/stock live only; nothing priced in the HTML or the JSON-LD ----
 _spd = json.loads(read(os.path.join(SITE, "data", "shop-products.json")))
 _svd = json.loads(read(os.path.join(SITE, "data", "shop-videos.json")))
@@ -893,6 +892,7 @@ if _node:
             _why = next((x for x in _r.stderr.splitlines() if "Error" in x), "")
             ok(_r.returncode == 0, f"{_name}: JavaScript does not parse — {_why}")
 
+print(f"check_pages: {passes} passed, {len(fails)} failed · courses.json md5 {md5}")
 for f in fails:
     print("  FAIL", f)
 sys.exit(1 if fails else 0)
