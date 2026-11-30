@@ -8,7 +8,7 @@ track on the pages matches that file, the visible FAQ equals the JSON-LD FAQ, no
 placeholders, every image has width/height/alt, the privacy policy covers YouTube if any page can load a video, and the sitemap lists exactly the
 indexable pages.  Standard library only.
 """
-import argparse, datetime, glob, hashlib, html, io, json, os, re, sys, urllib.parse
+import argparse, datetime, glob, hashlib, html, io, json, os, re, shutil, subprocess, sys, tempfile, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
@@ -865,6 +865,26 @@ for _sl, _p in _spd["products"].items():
     if _p.get("specs") and "prod:" + _sl in SRC:
         _t = SRC["prod:" + _sl]
         ok(bool(_p.get("sources")) and bool(_p.get("checked")) and "ข้อมูลจากหน้าทางการของผู้ผลิต ตรวจเมื่อ " + _p["checked"] in text_of(_t) and all(f'href="{u}"' in _t for u in _p["sources"]), f"prod:{_sl}: a page with specs must show its source (official page links + check date)")
+
+# ---- JavaScript syntax (1 Dec 2026): one stray bracket stops a whole script and none of the checks above would notice ----
+_node = shutil.which("node")
+ok(bool(_node), "node is not installed, so the JavaScript syntax check could not run")
+if _node:
+    with tempfile.TemporaryDirectory() as _td:
+        _js = [(os.path.relpath(f, SITE), f) for d in ("assets/js", "game/rim", "game/resonance") for f in sorted(glob.glob(os.path.join(SITE, d, "*.js")))]
+        _html = sorted(set(list(pages.values()) + [os.path.join(SITE, r) for r in ("book/index.html", "demo/ar/index.html", "member/index.html", "account/index.html", "game/index.html",
+                       "news/sync-2026/index.html", "game/rim/index.html", "game/resonance/index.html", "privacy.html", "privacy-en.html")]))
+        for _p in _html:
+            if os.path.exists(_p):
+                for _i, _code in enumerate(re.findall(r"<script>(.*?)</script>", read(_p), re.S)):   # inline classic scripts only (JSON-LD / module tags have attributes)
+                    _f = os.path.join(_td, f"inline{len(_js)}.js")
+                    with io.open(_f, "w", encoding="utf-8") as _o:
+                        _o.write(_code)
+                    _js.append((f"{os.path.relpath(_p, SITE)} <script> #{_i + 1}", _f))
+        for _name, _f in _js:
+            _r = subprocess.run([_node, "--check", _f], capture_output=True, text=True, encoding="utf-8", errors="replace")
+            _why = next((x for x in _r.stderr.splitlines() if "Error" in x), "")
+            ok(_r.returncode == 0, f"{_name}: JavaScript does not parse — {_why}")
 
 for f in fails:
     print("  FAIL", f)
