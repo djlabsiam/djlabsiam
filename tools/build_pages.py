@@ -348,7 +348,8 @@ img{display:block;max-width:100%;height:auto}
 .av{display:block;width:52px;height:52px;overflow:hidden;background:var(--lab-tint);border-radius:50%;flex:0 0 auto}
 .av img{width:52px;height:52px;object-fit:cover;object-position:50% 8%}
 .c-c .btn{width:100%}
-.c-c .btn+.btn,.stick .btn+.btn{margin-top:10px}
+.c-c .btn+.btn{margin-top:10px}.stick .tpick{margin:18px 0 10px}
+.buy{margin-top:16px}.buy .btn{text-wrap:balance}
 /* compare */
 .cmpsec h2,.team h2,.faq h2,.endcta h2{font-size:26px}
 .same{margin-top:14px;color:var(--text-secondary);max-width:70ch}
@@ -408,7 +409,7 @@ img{display:block;max-width:100%;height:auto}
 .one{color:var(--text-secondary)}
 .bio{color:var(--text-secondary);max-width:62ch}
 .stick{display:grid;gap:0;justify-items:start}
-.stick .btn{width:100%}
+.stick .btn,.buy .btn{width:100%}
 .others h2{font-size:26px}
 /* video: click-to-load (stays dark) */
 .fc{display:grid;gap:8px}
@@ -469,7 +470,7 @@ img{display:block;max-width:100%;height:auto}
   .pg2{grid-template-columns:5fr 7fr;gap:72px;padding-top:24px}
   .pph{position:sticky;top:96px}
   .pbody h1{font-size:64px;line-height:1.3}
-  .stick .btn{width:auto;min-width:340px}
+  .stick .btn,.pbody .buy .btn{width:auto;min-width:340px}
 }
 @media (max-width:700px){.topbar>div span+span{display:none}}
 @media (prefers-reduced-motion:reduce){
@@ -591,10 +592,11 @@ def course_row(c, i):
             f'<div class="c-a"><div class="c-t"><h2>{E(c["title"])}</h2>{rec}</div>{cimg(c)}<p class="fit">{E(c["audience"])}</p>'
             f'<div class="spec"><div class="s1"><span class="k">เรียน</span><b>ตัวต่อตัว</b></div>'
             f'<div class="s2"><span class="k">เวลาเรียน</span><b>{f["sessions"]} ครั้ง × {f["per"]} ชม. = {f["learn"]} ชม.</b></div>'
-            f'<div class="s3"><span class="k">ราคา</span><b class="price">{E(f["price"])}</b></div></div>{extra}</div>'
+            f'<div class="s3"><span class="k">ราคา</span><b class="price">{E(f["price"])}</b></div></div>{extra}'
+            f'<div class="buy">{line_btn("สนใจคอร์ส " + c["title"], "สอบถาม " + c["title"] + " ทาง LINE")}</div></div>'
             f'<div class="c-b">{pre}{tracks}<h3>รายละเอียดคอร์ส</h3><ul class="bl">{bullets}</ul></div>'
             f'<div class="c-c"><h3>อาจารย์ผู้สอน</h3><p class="tpick">ไม่ต้องเลือกก็ได้ ร้านจัดอาจารย์ที่เหมาะกับคอร์สและเวลาว่างให้</p>'
-            f'{line_btn("สนใจคอร์ส " + c["title"] + " ให้ร้านจัดอาจารย์ให้", "ทัก LINE · ให้ร้านจัดอาจารย์ให้")}'
+            f'{line_btn("สนใจคอร์ส " + c["title"] + " ให้ร้านจัดอาจารย์ให้", "ทัก LINE · ให้ร้านจัดอาจารย์ให้", "sec")}'
             f'<h4 class="own">อยากเลือกอาจารย์เอง ดูโปรไฟล์ได้</h4><div class="faces">{faces}</div></div></article>')
 
 
@@ -781,7 +783,9 @@ def teacher_page(t):
     s = slug(name)
     prof = PROFILES[name]
     chips = "".join(f'<a class="cchip" href="/courses/#{cid(x)}">{E(x)} {ic("arrow", 16)}</a>' for x in teaches[name])
-    sections = f'<section><h2>คอร์สที่สอน</h2><div class="cchips">{chips}</div><p class="one">ทุกคอร์สเรียนตัวต่อตัว</p></section>'
+    ask = ("สนใจเรียนกับอาจารย์ " + name, "ขอเรียนกับอาจารย์ " + name)   # primary button: here (before the biography) and again at the end of the page
+    sections = (f'<section><h2>คอร์สที่สอน</h2><div class="cchips">{chips}</div><p class="one">ทุกคอร์สเรียนตัวต่อตัว</p>'
+                f'<div class="buy">{line_btn(*ask)}</div></section>')
     if prof.get("bio"):
         sections += f'<section data-tp="bio"><h2>เกี่ยวกับ {E(name)}</h2><p class="bio">{E(prof["bio"])}</p></section>'
     if prof.get("highlights"):
@@ -820,9 +824,9 @@ def teacher_page(t):
     script += (TP_JS.replace("@@SLUG@@", s).replace("@@REST@@", origin + "/rest/v1/web_teacher_profiles").replace("@@KEY@@", key)
                .replace("@@IMG@@", origin + "/storage/v1/object/public/teacher-portfolio/"))
     sections += f'<template id="tp-note">{PRIVACY_NOTE}</template>'
-    sections += (f'<div class="stick"><p class="tpick">ไม่ต้องเลือกอาจารย์ก็ได้ ร้านจัดอาจารย์ที่เหมาะกับคอร์สและเวลาว่างให้</p>'
-                 f'{line_btn("สนใจเรียน ให้ร้านจัดอาจารย์ให้", "ทัก LINE · ให้ร้านจัดอาจารย์ให้")}'
-                 f'{line_btn("สนใจเรียนกับอาจารย์ " + name, "ขอเรียนกับอาจารย์ " + name, "sec")}</div>')
+    sections += (f'<div class="stick">{line_btn(*ask)}'
+                 f'<p class="tpick">ไม่ต้องเลือกอาจารย์ก็ได้ ร้านจัดอาจารย์ที่เหมาะกับคอร์สและเวลาว่างให้</p>'
+                 f'{line_btn("สนใจเรียน ให้ร้านจัดอาจารย์ให้", "ทัก LINE · ให้ร้านจัดอาจารย์ให้", "sec")}</div>')
     body = (f'<nav class="crumb" aria-label="เส้นทาง"><a href="/courses/">คอร์สเรียน</a><span aria-hidden="true">/</span><a href="/courses/#teachers">ทีมครู</a>'
             f'<span aria-hidden="true">/</span><span aria-current="page">{E(name)}</span></nav>'
             f'<div class="pg2"><figure class="pph"><img src="/assets/img/teacher-{s}-cut-640.webp" srcset="/assets/img/teacher-{s}-cut-320.webp 320w, /assets/img/teacher-{s}-cut-640.webp 640w" '
