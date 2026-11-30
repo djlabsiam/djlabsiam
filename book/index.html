@@ -333,7 +333,7 @@ body{margin:0;background:var(--surface-page);color:var(--text-primary);font-fami
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .head{background:#0F0F0F;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--pad);border-bottom:2px solid var(--brand-base)}
-.head img{display:block;height:28px;width:auto}
+.head img{display:block;height:28px;width:auto;background:#fff;border-radius:6px;padding:4px 10px;box-sizing:content-box}
 .lang{display:flex;border:1px solid rgba(255,255,255,.45)}
 .lang button{min-width:48px;min-height:44px;font:700 14px/1 Prompt;color:#fff;text-align:center}
 .lang button[aria-pressed="true"]{background:#fff;color:#0F0F0F}
@@ -747,7 +747,7 @@ function contactShown(){const useP=S.cmode==='phone',val=(useP?S.phone:S.email).
   if(!useP)return val;const p=phonePayload();return S.cc==='TH'?val:p.phone}
 
 /* ═════════ render: pieces ═════════ */
-const head=t=>`<div class="d-top"><div class="head"><a href="/" aria-label="DJ LAB SIAM"><img src="logo-header.png" width="84" height="28" alt="DJ LAB SIAM"></a><div class="lang" role="group" aria-label="Language"><button data-act="lang" data-v="th" aria-pressed="${S.lang==='th'}">TH</button><button data-act="lang" data-v="en" aria-pressed="${S.lang==='en'}">EN</button></div></div></div>`;
+const head=t=>`<div class="d-top"><div class="head"><a href="/" aria-label="DJ LAB SIAM"><img src="/assets/img/logo-ink-252.png" width="84" height="28" alt="DJ LAB SIAM"></a><div class="lang" role="group" aria-label="Language"><button data-act="lang" data-v="th" aria-pressed="${S.lang==='th'}">TH</button><button data-act="lang" data-v="en" aria-pressed="${S.lang==='en'}">EN</button></div></div></div>`;
 const info=t=>{const tz=S.lang==='en'&&typeof t.tzNote==='function'?tzNote():'';
   return `<div class="info"><div>${ic('pin')}<span>${t.where}</span></div><div>${ic('clock')}<span>${t.hours}</span></div><div>${ic('tag')}<span>${t.price(S.cfg.price_per_hour)}</span></div></div>`+(tz?`<div class="alert">${ic('info')}<span>${esc(t.tzNote(tz))}</span></div>`:'')};
 const stepper=t=>`<ol class="steps" aria-label="${esc(t.title)}">${t.steps.map((x,i)=>`<li class="${i+1<S.step?'done':i+1===S.step?'on':''}" ${i+1===S.step?'aria-current="step"':''}>${x}</li>`).join('')}</ol>`;
