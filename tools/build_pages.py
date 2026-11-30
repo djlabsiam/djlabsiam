@@ -1455,6 +1455,9 @@ SHOP_CSS = r"""
 .stools label{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .stools select{min-height:44px;padding:0 12px;border:1.5px solid var(--lab-line);border-radius:var(--radius-sm);background:#fff;font:500 15px var(--font-family-body)}
 .stools input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand-base)}
+.stools input[type=search]{min-height:44px;width:min(240px,58vw);padding:0 12px;border:1.5px solid var(--lab-line);border-radius:var(--radius-sm);background:#fff;font:500 16px var(--font-family-body)}
+.snone{display:grid;gap:12px;justify-items:start;margin-top:14px;padding:16px 18px;border:1px solid var(--lab-line);border-radius:var(--radius-md);background:#fff}
+.snone[hidden],#smore[hidden]{display:none}
 .scount{margin-top:14px;color:var(--text-secondary);font-size:15px}
 .sgrid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);margin-top:14px}
 .pc{background:#fff;border:1px solid var(--lab-line);border-radius:var(--radius-md);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .3s,border-color .2s}
@@ -1520,7 +1523,7 @@ var REST='@@REST@@',KEY='@@KEY@@',IMG='@@IMG@@',LINE='https://line.me/R/oaMessag
 var LABEL={player:'CDJ / Player',mixer:'Mixer','all-in-one':'All-in-one',controller:'Controller',turntable:'Turntable',headphones:'หูฟัง',speaker:'ลำโพง',cable:'สาย',accessory:'อุปกรณ์เสริม'};
 var CATMAP={'cdj':'player','เครื่องเล่น':'player','มิกซ์เซอร์':'mixer','mixer':'mixer','all in one':'all-in-one','คอนโทลเลอร์':'controller','คอนโทรลเลอร์':'controller','midi':'controller','หูฟัง':'headphones','ลำโพง':'speaker','cable':'cable','deck cover':'accessory','flash drive':'accessory'};
 var PAGES=@@PAGES@@,LOCAL3D=@@LOCAL3D@@,SETS=@@SETS@@,SETBASE='/assets/models/sets/';
-var ROWS=[],cat='all',sort='p-desc',only=false,shown=PAGE,M3={},M3BASE='@@M3@@',MV_LOADED=false;
+var ROWS=[],cat='all',sort='stock',q='',only=false,shown=PAGE,M3={},M3BASE='@@M3@@',MV_LOADED=false;
 function mvLoad(){if(MV_LOADED)return;MV_LOADED=true;var s=document.createElement('script');s.type='module';s.src='/assets/vendor/model-viewer.min.js';document.head.appendChild(s)}
 var m3=null;
 (function(){var go=document.getElementById('d3-go');if(!go)return;
@@ -1570,7 +1573,7 @@ function load3d(){   /* optional manifest in the public bucket: {"<product id>":
     return o}).catch(function(){return {}}).then(function(o){   /* models served from this site (data/shop-3d.json); the bucket wins when it lists the same product */
     Object.keys(LOCAL3D).forEach(function(k){var l=LOCAL3D[k];if((!o[k]||l.o)&&/^[0-9a-f-]{36}$/i.test(k))o[k]={file:l.f,poster:'',credit:'',local:true}});return o})}
 function m3src(m){return m.local?m.file:M3BASE+m.file}
-var grid=document.getElementById('sgrid'),count=document.getElementById('scount'),more=document.getElementById('smore'),NS='http://www.w3.org/2000/svg';
+var grid=document.getElementById('sgrid'),count=document.getElementById('scount'),more=document.getElementById('smore'),none=document.getElementById('snone'),NS='http://www.w3.org/2000/svg';
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function baht(n){return '฿'+Number(n).toLocaleString('en-US')}
 function group(p){if(p.bot_category&&LABEL[p.bot_category])return p.bot_category;return CATMAP[String(p.category||'').toLowerCase().trim()]||'accessory'}
@@ -1604,16 +1607,22 @@ function card(p){
     (function(pp,mm){b3.addEventListener('click',function(){open3d(pp,mm)})})(p,M3[p.id]);d.appendChild(b3);d.appendChild(l);w.appendChild(d)}
   else w.appendChild(l);
   b.appendChild(w);a.appendChild(b);return a}
+function plain(s){return String(s).toLowerCase().replace(/[\s-]+/g,'')}   /* "ddj flx4" finds DDJ-FLX4 */
 function render(){
-  var rows=ROWS.filter(function(p){return (cat==='all'||p.g===cat)&&(!only||p.in_stock)});
-  rows.sort(function(a,b){return sort==='p-desc'?b.price-a.price:sort==='p-asc'?a.price-b.price:a.name.localeCompare(b.name)});
+  var k=plain(q),rows=ROWS.filter(function(p){return (cat==='all'||p.g===cat)&&(!only||p.in_stock)&&(!k||plain(p.name+' '+brand(p.brand)).indexOf(k)>=0)});
+  rows.sort(function(a,b){return sort==='stock'?((b.in_stock?1:0)-(a.in_stock?1:0))||b.price-a.price:sort==='p-desc'?b.price-a.price:sort==='p-asc'?a.price-b.price:a.name.localeCompare(b.name)});
   var list=rows.slice(0,shown);grid.textContent='';list.forEach(function(p){grid.appendChild(card(p))});
-  count.textContent='แสดง '+list.length+' จาก '+rows.length+' รายการ';more.hidden=rows.length<=list.length}
+  count.textContent='แสดง '+list.length+' จาก '+rows.length+' รายการ';more.hidden=rows.length<=list.length;
+  none.hidden=!(k&&ROWS.length&&!rows.length);if(!none.hidden){count.textContent='';
+    none.firstChild.textContent='ไม่พบรุ่น "'+q.trim()+'" '+(only?'ในรายการที่มีของ':'ในรายการ')+' ลองคำอื่น หรือถามทีมงานทาง LINE @djlabsiam';
+    none.lastChild.href=LINE+encodeURIComponent('สนใจ '+q.trim())}}
 Array.prototype.forEach.call(document.querySelectorAll('.schip'),function(c){c.addEventListener('click',function(){
   cat=c.getAttribute('data-cat');shown=PAGE;Array.prototype.forEach.call(document.querySelectorAll('.schip'),function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});render()})});
 document.getElementById('ssort').addEventListener('change',function(e){sort=e.target.value;shown=PAGE;render()});
 document.getElementById('sstock').addEventListener('change',function(e){only=e.target.checked;shown=PAGE;render()});
 more.addEventListener('click',function(){shown+=PAGE;render()});
+document.getElementById('sq').addEventListener('input',function(e){q=e.target.value;shown=PAGE;
+  if(plain(q)&&cat!=='all')document.querySelector('.schip[data-cat="all"]').click();else if(ROWS.length)render()});   /* typing a model searches every category */
 function fetchAll(off,acc){   /* the API returns at most 100 rows per request: read pages until a short page */
   return fetch(REST+'?select=id,name,brand,category,bot_category,price,in_stock,image_path&price=gt.0&order=price.desc,id.asc&limit=100&offset='+off,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
@@ -1661,9 +1670,12 @@ def shop_page():
             f'<span class="d3-t">ลองหมุน 3D · วางในห้องด้วย AR</span></button>'
             f'<p class="d3-n">ตัวอย่างฟังก์ชัน 3D: โลโก้ DJ LAB SIAM แบบ 3 มิติ ลองหมุน ซูม หรือวางในห้องของคุณด้วย AR (สินค้าจริงจะมีโมเดลทยอยเพิ่ม)</p></div></section>'
             f'<section id="catalog" aria-label="รายการสินค้า"><div class="sbar"><div class="schips" role="group" aria-label="ประเภทสินค้า">{chips}</div>'
-            f'<div class="stools"><label><input type="checkbox" id="sstock"> เฉพาะที่มีของ</label>'
-            f'<label>เรียงตาม <select id="ssort"><option value="p-desc">ราคาสูง → ต่ำ</option><option value="p-asc">ราคาต่ำ → สูง</option><option value="m">ชื่อรุ่น</option></select></label></div></div>'
-            f'<p class="scount" id="scount" aria-live="polite"></p><div class="sgrid" id="sgrid"></div>'
+            f'<div class="stools"><label>ค้นหารุ่น <input type="search" id="sq" placeholder="เช่น DDJ-FLX4" autocomplete="off" maxlength="60" enterkeyhint="search"></label>'
+            f'<label><input type="checkbox" id="sstock"> เฉพาะที่มีของ</label>'
+            f'<label>เรียงตาม <select id="ssort"><option value="stock">พร้อมขายก่อน</option><option value="p-desc">ราคาสูง → ต่ำ</option><option value="p-asc">ราคาต่ำ → สูง</option><option value="m">ชื่อรุ่น</option></select></label></div></div>'
+            f'<p class="scount" id="scount" aria-live="polite"></p>'
+            f'<div class="snone" id="snone" role="status" hidden><p></p><a class="btn pri sm" href="{LINE_ADD}" rel="noopener"><span class="dot"></span>ถามทาง LINE</a></div>'
+            f'<div class="sgrid" id="sgrid"></div>'
             f'<div style="text-align:center;margin-top:24px"><button class="btn sec" id="smore" type="button" hidden>แสดงเพิ่ม</button></div>'
             f'<p class="snote">ราคารวม VAT 7% แล้ว เป็นราคาปกติที่ร้านใช้ ไม่รวมโปรโมชัน · สอบถามโปรโมชันและสต็อกล่าสุดทาง LINE @djlabsiam · '
             f'ภาพสินค้าบางรุ่นยังไม่มี จึงแสดงเป็นไอคอนประเภทเครื่อง</p></section>')
