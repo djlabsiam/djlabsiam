@@ -145,7 +145,8 @@
     return { root: root, focus: function () { if (sheet) go.focus({ preventScroll: true }); else go.focus(); } };
   }
 
-  if (seen() || /^\/book\//.test(location.pathname)) return;
+  // course, teacher and shop pages (product pages included) open straight away (owner 1 Dec 2026); nothing is marked as seen there
+  if (seen() || /^\/book\//.test(location.pathname) || /^\/(courses|teachers|shop)(\/|$)/.test(location.pathname)) return;
   var cfgP = timed('/data/popup.json', { cache: 'no-cache' }).catch(function () { return null; });
   var promoP = cfgP.then(function (cfg) {
     if (!RPC || (cfg && (cfg.autoPromotions === false || cfg.enabled === false))) return [];
