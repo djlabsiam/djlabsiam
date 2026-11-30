@@ -1400,7 +1400,7 @@ def home_page():
         f'<section class="hsec" id="gamemember"><div class="hgm">'
         f'<article class="hgm-c" aria-labelledby="hgm-g"><div class="hgm-v">{game_cover_img("signal-flow", "ภาพจากเกม Signal Flow: โต๊ะดีเจที่ต่อสายสัญญาณครบ มีเครื่องเล่นดีเจ มิกเซอร์ เครื่องเล่นแผ่นเสียง และลำโพง", sizes="(min-width:1200px) 640px, (min-width:960px) 54vw, 100vw")}<span class="cap">ภาพจากตัวเกม · โมเดลจำลองตามสเปก ไม่ใช่รูปสินค้าจริง</span></div><div class="in"><span class="tag">เกม</span><h2 id="hgm-g">เล่นเกม Signal Flow</h2>'
         f'<p>ต่อสายสัญญาณให้ถูกเส้นทางจากต้นทางไปยังเครื่องผสมเสียง เปิดให้เล่นแล้ว</p>'
-        f'<ul><li>Phase 1–2 เล่นฟรีทุกคน</li><li>Phase 3 (14 ด่าน) เฉพาะสมาชิก</li><li>Phase 4 และเกมอื่น ยังไม่เปิดให้เล่น</li></ul>'
+        f'<ul><li>Phase 1–2 เล่นฟรีทุกคน</li><li>Phase 3 (14 ด่าน) เฉพาะสมาชิก</li><li>Phase 4 ยังไม่เปิดให้เล่น</li></ul>'
         f'<div class="acts"><a class="btn pri" href="/game/">ไปที่หน้าเกม</a></div></div></article>'
         f'</div></section>'
         f'<section class="hsec" id="podcast"><div class="hlp"><div class="hlive"><div class="hl-t"><h2>Sunday Live ทุกวันอาทิตย์ 18:30 น.</h2>'
@@ -1962,7 +1962,7 @@ def product_page(sl, p):
 
 # ───────── /member/ (member sign-in · linked from the menu, noindex, no Meta Pixel, no pop-up) ─────────
 MEMBER_CSS = """
-.mem{max-width:560px;margin:0 auto;display:grid;gap:18px}
+div.mem{max-width:560px;margin:0 auto;display:grid;gap:18px}
 .mem .card{background:#fff;border:1px solid var(--lab-line);border-radius:var(--radius-lg,24px);padding:28px;display:grid;gap:16px}
 .mem h2{font-size:24px}
 .mem label{display:grid;gap:6px;font-weight:600;font-size:15px}
@@ -2125,7 +2125,7 @@ def member_page():
                '<button class="btn pri" id="b-login" data-label="เข้าสู่ระบบ" type="submit">เข้าสู่ระบบ</button>'
                '<p class="mm" id="m-login" role="alert" hidden></p></form>'
                '<button class="lk" id="go-first" type="button">เข้าใช้ครั้งแรก / ลืมรหัสผ่าน</button>'
-               '<p class="help">ไม่ได้เป็นสมาชิกร้าน? <a href="/account/">สมัครหรือเข้าสู่ระบบเพื่อเล่นเกม</a> เพื่อเล่นเกมและส่งคะแนนขึ้นกระดาน</p>')
+               '<p class="help">ไม่ได้เป็นสมาชิกร้าน? <a href="/account/">สมัครหรือเข้าสู่ระบบเพื่อเล่นเกม</a> และส่งคะแนนขึ้นกระดาน</p>')
         + view("first", "เข้าใช้ครั้งแรก / ลืมรหัสผ่าน",
                '<p class="help">กรอกรหัสสมาชิกและเบอร์โทรที่ลงทะเบียนกับร้าน ระบบจะส่งรหัสยืนยัน 6 หลักไปที่อีเมลที่ร้านมีไว้ (ถ้ามี) เพื่อให้คุณตั้งรหัสผ่านของตัวเอง</p>'
                '<form id="f-first" novalidate style="display:grid;gap:16px">'
