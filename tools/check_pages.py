@@ -155,6 +155,12 @@ for t in TEACHERS:
     chips = re.findall(r'class="cchip" href="/courses/#([a-z-]+)"', s)
     ok(chips == [slug(x.replace(" Class", "")) for x in taught], f"{k}: course chips {chips} != courses that list {t['name']}")
     ok(f"<h1>{html.escape(t['name'])}</h1>" in s, f"{k}: h1 is not the teacher's name")
+    for c in COURSES:   # under "คอร์สที่สอน": each course's sessions × hours and price, exactly as courses.json says (owner 1 Dec 2026)
+        if t["name"] in c["instructors"]:
+            _h, _L = re.search(r"(\d+)\s*ครั้ง\s*\((\d+)\s*ชม", c["hours"]), re.search(r"เรียน\s*(\d+)\s*ชม", c["hours"])
+            _li = re.search(rf'<li><a class="cchip" href="/courses/#{slug(c["title"].replace(" Class", ""))}">.*?</li>', s, re.S)
+            ok(bool(_li and _h and _L) and f"<span>{_h.group(1)} ครั้ง × {_h.group(2)} ชม. = {_L.group(1)} ชม. · <b>{html.escape(c['price'])}</b></span>" in _li.group(0),
+               f"{k}: hours / price of {c['title']} under the course button are missing or differ from courses.json")
     if t.get("social"):
         ok(html.escape(t["social"]) in s, f"{k}: social link missing")
     ok(("เกี่ยวกับ " + t["name"] in s) == bool(prof.get("bio")), f"{k}: bio section shown/hidden wrongly (bio data {'present' if prof.get('bio') else 'empty'})")

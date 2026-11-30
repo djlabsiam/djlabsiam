@@ -403,7 +403,7 @@ img{display:block;max-width:100%;height:auto}
 .role{color:var(--text-secondary);font-size:17px}
 .pbody section{display:grid;gap:12px}
 .pbody h2{font-size:22px}
-.cchips{display:flex;flex-wrap:wrap;gap:10px}
+.cchips{display:grid;gap:14px;margin:0;padding:0;list-style:none}.cchips li{display:grid;gap:4px;justify-items:start}.cchips span{color:var(--text-secondary);font-size:15px}.cchips b{color:var(--text-primary)}
 .cchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--text-primary);border-radius:var(--radius-pill);background:#fff;text-decoration:none;font:700 16px/1.25 var(--font-family-display)}
 .cchip:hover{background:var(--text-primary);color:#fff}
 .one{color:var(--text-secondary)}
@@ -782,9 +782,10 @@ def teacher_page(t):
     name = t["name"]
     s = slug(name)
     prof = PROFILES[name]
-    chips = "".join(f'<a class="cchip" href="/courses/#{cid(x)}">{E(x)} {ic("arrow", 16)}</a>' for x in teaches[name])
+    chips = "".join(f'<li><a class="cchip" href="/courses/#{cid(x)}">{E(x)} {ic("arrow", 16)}</a>'   # sessions × hours and price come from courses.json
+                    f'<span>{F[x]["sessions"]} ครั้ง × {F[x]["per"]} ชม. = {F[x]["learn"]} ชม. · <b>{E(F[x]["price"])}</b></span></li>' for x in teaches[name])
     ask = ("สนใจเรียนกับอาจารย์ " + name, "ขอเรียนกับอาจารย์ " + name)   # primary button: here (before the biography) and again at the end of the page
-    sections = (f'<section><h2>คอร์สที่สอน</h2><div class="cchips">{chips}</div><p class="one">ทุกคอร์สเรียนตัวต่อตัว</p>'
+    sections = (f'<section><h2>คอร์สที่สอน</h2><ul class="cchips">{chips}</ul><p class="one">ทุกคอร์สเรียนตัวต่อตัว</p>'
                 f'<div class="buy">{line_btn(*ask)}</div></section>')
     if prof.get("bio"):
         sections += f'<section data-tp="bio"><h2>เกี่ยวกับ {E(name)}</h2><p class="bio">{E(prof["bio"])}</p></section>'
