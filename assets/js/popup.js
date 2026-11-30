@@ -19,6 +19,8 @@
   var SPEMBED = /^https:\/\/open\.spotify\.com\/embed\/episode\/([A-Za-z0-9]{22})$/;   // Spotify episode player: nothing else from Spotify is accepted
   var today = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);   // Thai date
 
+  var COMPUTER = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+
   function str(v, max) { return typeof v === 'string' && v.trim() && v.length <= max ? v.trim() : ''; }
   function safeLink(u) {
     if (typeof u !== 'string' || u.length > 300) return '';
@@ -48,6 +50,7 @@
       var title = str(it.title, 90); if (!title) return;
       if (typeof it.from === 'string' && it.from > today) return;
       if (typeof it.until === 'string' && it.until < today) return;
+      if (it.desktopOnly === true && !COMPUTER) return;   // a game that needs a keyboard + mouse or a DJ controller: not offered on phones / tablets (and so never counted as seen)
       var type = TAGS[it.type] ? it.type : 'news', embed = typeof it.embed === 'string' && (FBEMBED.test(it.embed) || SPEMBED.test(it.embed)) ? it.embed : '', sp = SPEMBED.test(embed);
       out.push({ tag: TAGS[type], title: title, text: str(it.text, 220), pic: pic(it) || fallback, embed: embed, spotify: sp, bare: it.bare === true && !!pic(it), autoplay: !!embed && !sp && it.autoplay === true,
         play: !!embed, link: safeLink(it.link), cta: str(it.cta, 30) || (type === 'facebook' ? 'ดูโพสต์บน Facebook' : 'ดูเพิ่มเติม') });
