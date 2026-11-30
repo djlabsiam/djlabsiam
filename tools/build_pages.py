@@ -1070,6 +1070,7 @@ def content_page():
 
 # ───────── /news/sync-2026/ (one stand-alone report page · photos and video are in news/sync-2026/, credited to Mahajak / AlphaTheta) ─────────
 NEWS_CSS = r"""
+.nw-ended{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:20px;padding:14px 18px;background:#FFF3C4;border:1px solid #E0B93A;border-radius:var(--radius-md)}
 .nw-meta{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:560px}
 .nw-meta li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 16px;background:#fff;border:1px solid var(--lab-line);border-radius:var(--radius-md)}
 .nw-meta b{font:700 15px/1.5 var(--font-family-display);color:var(--brand-base)}
@@ -1098,14 +1099,16 @@ NEWS_PHOTOS = [   # file in news/sync-2026/, width, height, alt, caption (no nam
 def news_page():
     ph = "".join(f'<figure{" class=wide" if i == 0 else ""}><img src="/news/sync-2026/{f}" width="{w}" height="{h}" alt="{E(alt)}" loading="{"eager" if i == 0 else "lazy"}" decoding="async"><figcaption>{E(cap)}</figcaption></figure>'
                  for i, (f, w, h, alt, cap) in enumerate(NEWS_PHOTOS))
-    body = ('<section class="hero"><h1>เปิด SYNC! ลองมิกซ์เพลงครั้งแรกในชีวิตด้วย DJ Controller</h1>'
+    body = ('<section class="hero"><div class="nw-ended" role="note"><p><b>กิจกรรมจบแล้ว</b> เมื่อ 8 พฤศจิกายน 2569</p>'
+            + line_btn("สนใจคอร์สเรียน DJ", "ถามเรื่องคอร์สเรียนทาง LINE") +
+            '</div><h1>เปิด SYNC! ลองมิกซ์เพลงครั้งแรกในชีวิตด้วย DJ Controller</h1>'
             '<p class="lede">วันที่ 7–8 พฤศจิกายน 2569 DJ LAB SIAM ร่วมกับ AlphaTheta และมหาจักร จัดกิจกรรม "เปิด SYNC!" ให้ทุกคนมาทดลองมิกซ์เพลงด้วย DJ Controller เป็นครั้งแรก ที่ Siam Square One ทางลาดหน้า Shop FILA</p>'
             '<ul class="nw-meta"><li><b>วันที่</b><span>7–8 พฤศจิกายน 2569</span></li><li><b>เวลา</b><span>15:00–19:00 น.</span></li>'
             '<li><b>สถานที่</b><span>Siam Square One ทางลาดหน้า Shop FILA</span></li><li><b>ค่าเข้าร่วม</b><span>ฟรี ไม่มีค่าใช้จ่าย</span></li></ul></section>'
             '<section class="nw-body"><h2>กิจกรรมนี้คืออะไร</h2>'
             '<p>Workshop ทดลองเล่น DJ Controller รุ่น DDJ-FLX2 และ DDJ-FLX4 ใช้อุปกรณ์มาตรฐาน AlphaTheta / Pioneer DJ ของจริง มี Staff และ DJ Instructor คอยแนะนำทีละสเต็ป ร่วมได้ทุกคน ไม่ต้องมีพื้นฐานมาก่อน</p>'
             '<p class="nw-quote">"ไม่เคยจับ DJ Controller มาก่อนก็เล่นได้ใน 10 นาที!"</p>'
-            '<p>กิจกรรมออกแบบมาสำหรับผู้เริ่มต้นและคนรุ่นใหม่ที่สนใจลองสิ่งใหม่ๆ ใครที่สนใจการมิกซ์เพลงแต่ยังไม่เคยแตะเครื่อง มาเริ่มที่นี่ได้เลย</p></section>'
+            '<p>กิจกรรมออกแบบมาสำหรับผู้เริ่มต้นและคนรุ่นใหม่ที่สนใจลองสิ่งใหม่ๆ ใครที่สนใจการมิกซ์เพลงแต่ยังไม่เคยแตะเครื่อง สอบถามคอร์สเรียนได้ทาง LINE</p></section>'
             '<section><h2>ภาพและคลิปจากงาน</h2><div class="nw-media two"><figure class="nw-vid">'
             '<video controls preload="none" playsinline poster="/news/sync-2026/workshop-poster.jpg" width="540" height="960"><source src="/news/sync-2026/workshop.mp4" type="video/mp4"></video>'
             '<figcaption>คลิป AlphaTheta X DJ Lab Workshop (35 วินาที) · วิดีโอ: Mahajak / AlphaTheta</figcaption></figure>'
@@ -1379,9 +1382,9 @@ def news_card_html():
     """Home page news card: the latest report (/news/sync-2026/), picture only - the clip is on the report page (nothing is preloaded here)."""
     return ('<section class="hsec" id="news" aria-labelledby="nw-h"><div class="hgm"><article class="hgm-c"><div class="hgm-v">'
             '<img src="/news/sync-2026/booth-800.webp" width="800" height="534" alt="โต๊ะ AlphaTheta ในงาน มีมอนิเตอร์สปีกเกอร์ แท็บเล็ต และ DJ Controller วางบนโต๊ะ" loading="lazy" decoding="async"></div>'
-            '<div class="in"><span class="tag">ข่าวล่าสุด</span><h2 id="nw-h">เปิด SYNC! ลองมิกซ์เพลงครั้งแรกในชีวิตด้วย DJ Controller</h2>'
+            '<div class="in"><span class="tag">กิจกรรมจบแล้ว</span><h2 id="nw-h">เปิด SYNC! ลองมิกซ์เพลงครั้งแรกในชีวิตด้วย DJ Controller</h2>'
             '<p>กิจกรรมฟรีวันที่ 7–8 พฤศจิกายน 2569 ที่ Siam Square One ทางลาดหน้า Shop FILA ไม่ต้องมีพื้นฐาน มี Staff และ DJ Instructor แนะนำทีละสเต็ป</p>'
-            '<div class="acts"><a class="btn pri" href="/news/sync-2026/">อ่านข่าวและดูคลิป</a></div>'
+            '<div class="acts"><a class="btn pri" href="/news/sync-2026/">ดูภาพและคลิปจากงาน</a></div>'
             '<small>ภาพ: Mahajak / AlphaTheta</small></div></article></div></section>')
 
 
