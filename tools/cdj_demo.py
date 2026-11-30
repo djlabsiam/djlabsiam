@@ -136,6 +136,9 @@ def section_html(line_btn_html):
         f'<div class="cta dm-cta-top">{line_btn_html}<a class="btn sec" href="/courses/">ดูคอร์สเรียน</a></div></div>'
         '<div class="dm-stage" id="dm-stage">'
         + deck_html() +
+        '<div class="dm-keys" id="dm-keys" role="group" aria-label="ปุ่มหลักของเครื่อง" hidden>'
+        + "".join(f'<button type="button" data-key="{k}">{t}</button>' for k, t in (("play", "PLAY / PAUSE"), ("cue", "CUE"), ("sync", "BEAT SYNC"), ("loop4", "BEAT LOOP 4"))) +
+        '</div>'
         '<button type="button" class="dm-pin" id="dm-pin" hidden>ปล่อยเครื่อง · เลื่อนอ่านข้อความ</button>'
         '</div><div class="dm-body">'
         '<p class="lede">ร้านอุปกรณ์ DJ ที่มีโรงเรียน ห้องซ้อม และคนที่รักดีเจ อยู่ใต้หลังคาเดียวกัน ทีมงานทุกคนเป็น DJ ที่ไม่ใช่แค่เล่นเป็น แต่รักในการดีเจจริงๆ</p>'
@@ -172,10 +175,10 @@ CSS = r"""
 .dm-st small{display:block;font:700 13px/1.4 var(--font-family-body);letter-spacing:.04em;color:var(--brand-base)}
 .dm-st b{display:block;margin-top:2px;font:700 20px/1.4 var(--font-family-display)}
 .dm-st p{margin:6px 0 0;color:var(--text-secondary);font-size:15px}
-.dm-ask{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 16px;background:#0F0F0F;color:#fff;border-radius:var(--radius-md);position:sticky;bottom:78px;z-index:5}
+.dm-ask{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 16px;background:#0F0F0F;color:#fff;border-radius:var(--radius-md);position:sticky;bottom:16px;z-index:5}
 .dm-ask[hidden]{display:none}
 .dm-ask p{margin:0;font:700 17px/1.4 var(--font-family-display)}
-.dm-skip{margin-top:22px;position:sticky;bottom:16px;z-index:5;background:#fff}
+.dm-skip{margin-top:22px;background:#fff}
 .dm-stage{position:relative;display:flex;justify-content:center;flex-direction:column;align-items:center;padding:6px 0 10px;margin:0 0 18px}
 .dm-stage.pin{position:sticky;top:68px;z-index:12;background:#fff;box-shadow:0 14px 14px -14px rgba(15,15,15,.3)}
 .dm-pin{margin-top:8px;font:700 13px/1.2 var(--font-family-display);padding:8px 14px;border-radius:999px;border:1.5px solid var(--text-primary);background:#fff;color:var(--text-primary);cursor:pointer}
@@ -192,7 +195,7 @@ CSS = r"""
 .dm-stick.usb .dm-plug{display:block}
 .dm-tip{display:none;position:absolute;left:calc(100% + .78em);top:50%;transform:translateY(-50%);white-space:nowrap;font-style:normal;align-items:center;gap:4px}
 .dm-arr{flex:none;animation:dmn 1.1s ease-in-out infinite}
-@keyframes dmn{50%{transform:translateX(-6px)}}
+@keyframes dmn{50%{transform:rotate(90deg) translateX(-6px)}}
 .dm-tip span::before{content:attr(data-t)}   /* the hint is drawn by CSS so the headline's text is only the title */
 .dm-tip span{display:block;font:700 14px/1.4 var(--font-family-display);background:#0F0F0F;color:#fff;padding:3px 12px;border-radius:999px}
 .dm-stick.hintp .dm-tip{display:flex}
@@ -203,7 +206,7 @@ CSS = r"""
 .dm-scr{position:absolute;background:#05070A;color:#E8ECF2;overflow:hidden;font-family:var(--font-family-body)}
 .dm-nm,.dm-bw{position:absolute;inset:0;display:none}
 .m-nomedia .dm-nm{display:grid;place-content:center;gap:1.4cqw;text-align:center}
-.dm-nm b{font:800 4.2cqw/1 var(--font-family-display);letter-spacing:.08em;color:#4A5565}
+.dm-nm b{font:800 4.2cqw/1 var(--font-family-display);letter-spacing:.08em;color:#8794A8}
 .dm-nm span{font-size:2.5cqw;color:#6C7A8E}
 .m-browse .dm-bw{display:flex;flex-direction:column}
 .dm-bh{display:flex;align-items:center;gap:2cqw;padding:1.2cqw 2.2cqw;background:#10151C;border-bottom:1px solid #263040;font-size:2.4cqw;line-height:1.3;white-space:nowrap}
@@ -280,6 +283,13 @@ CSS = r"""
   .dm-nm span,.dm-bf{font-size:max(2.5cqw,12px)}
   .dm-l li b{font-size:max(3cqw,12px);line-height:1.1}   /* track name = what the visitor picks; the BPM / key line stays small (the list shows 4 rows in ~87px) */
 }
+.dm-keys{display:none}
+@media (max-width:700px){
+  .dm-keys:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;margin-top:10px}
+  .dm-keys button{min-height:48px;padding:4px;font:700 13px/1.25 var(--font-family-display);color:var(--text-primary);background:#fff;border:1.5px solid var(--text-primary);border-radius:12px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .dm-keys button:active,.dm-keys button.press{background:var(--text-primary);color:#fff}
+  .dm-stage.pin .dm-deck{width:min(100%,calc((100svh - 210px) * .7024))}   /* pinned deck + key row still fit the screen */
+}
 @media (min-width:960px){
   .dm{padding-top:44px!important}
   .dm-cta-top{display:none}
@@ -289,8 +299,8 @@ CSS = r"""
   .dm-body{grid-area:body}
   .dm-stage,.dm-stage.pin{grid-area:stage;position:sticky;top:84px;z-index:auto;flex-direction:row;justify-content:center;align-items:flex-start;padding:0;margin:0;background:none;box-shadow:none}
   .dm-pin{display:none!important}
-  .dm-tip{left:calc(100% + .78em)!important;top:50%!important;transform:translateY(-50%)!important}
-  .dm-arr{transform:none}
+  .dm-tip{left:auto!important;right:-8px}
+  .dm-head h1{padding-bottom:44px}
   .dm-steps{margin-top:18px}
   .dm-st{min-height:190px;display:flex;flex-direction:column;justify-content:center}
   .dm-deck{width:min(46vw,calc((100svh - 98px) * .7024))}
@@ -434,7 +444,7 @@ function load(i){
 function insertUsb(){
   if(S.usb||stick.disabled)return;stick.disabled=true;ac();stick.classList.remove('hintp');
   var usbs=$('#dm-usbs'),u=deck.clientWidth/100;
-  var done=function(){usbs.style.opacity='0';usbin.classList.add('on');S.usb=true;stick.classList.remove('usb');stick.style.cursor='default';
+  var done=function(){usbs.style.opacity='0';usbin.classList.add('on');S.usb=true;keys.hidden=false;stick.classList.remove('usb');stick.style.cursor='default';
     stick.getAnimations().forEach(function(an){an.cancel()});stick.style.opacity='';
     if(stick.animate&&!RM)stick.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'});
     toast('USB 1 พร้อม — เลือกเพลงด้วยปุ่ม Browse');setMode('browse');
@@ -480,13 +490,16 @@ deck.addEventListener('click',function(e){var b=e.target.closest&&e.target.close
   if(b.getAttribute('data-k')==='browse'&&S.dragged){S.dragged=false;return}
   S.hint=S.hint&&b.getAttribute('data-k')!=='hc0';press(b.getAttribute('data-k'))});
 /* CUE: set / return / hold-to-preview */
-var cb=btn('cue'),cueHold=false;
-cb.addEventListener('pointerdown',function(e){if(!need())return;try{cb.setPointerCapture(e.pointerId)}catch(x){}cb.classList.add('press');
+var cb=btn('cue'),cueHold=false,keys=document.getElementById('dm-keys'),cue2=keys.querySelector('[data-key="cue"]');
+function cueDown(e){var t=e.currentTarget;if(!need())return;try{t.setPointerCapture(e.pointerId)}catch(x){}t.classList.add('press');
   if(S.playing){F.cue=true;pause();S.pos=S.cue}
   else if(Math.abs(S.pos-S.cue)<.03){cueHold=true;play()}
-  else{S.cue=S.pos;toast('ตั้ง CUE ที่จุดนี้')}});
-function cueUp(){cb.classList.remove('press');if(cueHold){cueHold=false;pause();S.pos=S.cue}}
-cb.addEventListener('pointerup',cueUp);cb.addEventListener('pointercancel',cueUp);
+  else{S.cue=S.pos;toast('ตั้ง CUE ที่จุดนี้')}}
+function cueUp(e){e.currentTarget.classList.remove('press');if(cueHold){cueHold=false;pause();S.pos=S.cue}}
+[cb,cue2].forEach(function(b){b.addEventListener('pointerdown',cueDown);b.addEventListener('pointerup',cueUp);b.addEventListener('pointercancel',cueUp)});
+/* phone key row = the same actions as the keys on the deck (CUE keeps press-and-hold through the handlers above) */
+keys.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b!==cue2)press(b.getAttribute('data-key'))});
+cue2.addEventListener('contextmenu',function(e){e.preventDefault()});
 /* ---------- browse knob: wheel / drag / keys ---------- */
 var kb=btn('browse'),acc=0,drag=null;
 kb.addEventListener('wheel',function(e){

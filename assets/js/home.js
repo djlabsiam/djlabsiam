@@ -132,7 +132,7 @@ function load(i){
 function insertUsb(){
   if(S.usb||stick.disabled)return;stick.disabled=true;ac();stick.classList.remove('hintp');
   var usbs=$('#dm-usbs'),u=deck.clientWidth/100;
-  var done=function(){usbs.style.opacity='0';usbin.classList.add('on');S.usb=true;stick.classList.remove('usb');stick.style.cursor='default';
+  var done=function(){usbs.style.opacity='0';usbin.classList.add('on');S.usb=true;keys.hidden=false;stick.classList.remove('usb');stick.style.cursor='default';
     stick.getAnimations().forEach(function(an){an.cancel()});stick.style.opacity='';
     if(stick.animate&&!RM)stick.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'});
     toast('USB 1 พร้อม — เลือกเพลงด้วยปุ่ม Browse');setMode('browse');
@@ -178,13 +178,16 @@ deck.addEventListener('click',function(e){var b=e.target.closest&&e.target.close
   if(b.getAttribute('data-k')==='browse'&&S.dragged){S.dragged=false;return}
   S.hint=S.hint&&b.getAttribute('data-k')!=='hc0';press(b.getAttribute('data-k'))});
 /* CUE: set / return / hold-to-preview */
-var cb=btn('cue'),cueHold=false;
-cb.addEventListener('pointerdown',function(e){if(!need())return;try{cb.setPointerCapture(e.pointerId)}catch(x){}cb.classList.add('press');
+var cb=btn('cue'),cueHold=false,keys=document.getElementById('dm-keys'),cue2=keys.querySelector('[data-key="cue"]');
+function cueDown(e){var t=e.currentTarget;if(!need())return;try{t.setPointerCapture(e.pointerId)}catch(x){}t.classList.add('press');
   if(S.playing){F.cue=true;pause();S.pos=S.cue}
   else if(Math.abs(S.pos-S.cue)<.03){cueHold=true;play()}
-  else{S.cue=S.pos;toast('ตั้ง CUE ที่จุดนี้')}});
-function cueUp(){cb.classList.remove('press');if(cueHold){cueHold=false;pause();S.pos=S.cue}}
-cb.addEventListener('pointerup',cueUp);cb.addEventListener('pointercancel',cueUp);
+  else{S.cue=S.pos;toast('ตั้ง CUE ที่จุดนี้')}}
+function cueUp(e){e.currentTarget.classList.remove('press');if(cueHold){cueHold=false;pause();S.pos=S.cue}}
+[cb,cue2].forEach(function(b){b.addEventListener('pointerdown',cueDown);b.addEventListener('pointerup',cueUp);b.addEventListener('pointercancel',cueUp)});
+/* phone key row = the same actions as the keys on the deck (CUE keeps press-and-hold through the handlers above) */
+keys.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b!==cue2)press(b.getAttribute('data-key'))});
+cue2.addEventListener('contextmenu',function(e){e.preventDefault()});
 /* ---------- browse knob: wheel / drag / keys ---------- */
 var kb=btn('browse'),acc=0,drag=null;
 kb.addEventListener('wheel',function(e){
