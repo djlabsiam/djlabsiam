@@ -888,7 +888,7 @@ CONTENT_CSS = r"""
 .slc{display:grid;gap:12px;justify-items:start;align-content:start;padding:28px;background:#fff;border:1px solid var(--lab-line);border-radius:var(--radius-lg);box-shadow:0 18px 36px rgba(15,15,15,.06)}
 .slc:first-child{background:#0F0F0F;border-color:#0F0F0F;color:#fff}
 .slc:first-child p{color:#D8D6CF}
-.slc:first-child .when{color:#fff}
+.slc:first-child .when{color:#fff}.slc:first-child .lat b{color:#FF7A80}
 .slc h3{font-size:30px;line-height:1.25}
 .slc p{color:var(--text-secondary);max-width:52ch}
 .slc .when{color:var(--text-primary)}
