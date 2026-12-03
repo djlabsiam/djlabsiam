@@ -18,6 +18,8 @@
   body.hasbar .rackband{padding-top:16px}
   body.hasbar .ap-pin{height:calc(100svh - 144px - env(safe-area-inset-bottom,0px))}   /* story page stage ends above the bar */
 
+  body:has(#demo) .topbar{display:none}   /* [owner to confirm: E] the badge under the headline says the same */
+
   /* ── home ── order on phones: demo, invite, shop 3D, practice room, game, shows, news, visit, FAQ, closing (the page source keeps the desktop order) */
   main:has(>#demo){display:flex;flex-direction:column}
   main:has(>#demo)>section{padding-top:24px}
