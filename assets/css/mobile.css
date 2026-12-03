@@ -46,7 +46,7 @@
   #demo .dm-steps{grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;overscroll-behavior-x:contain}
   #demo .dm-st{scroll-snap-align:start}
   #demo .dm-skip{display:none}   /* the cards no longer stack, so there is little to skip */
-  #demo .dm-stage.pin .dm-deck{width:min(100%,calc((100svh - 274px) * .7024))}   /* pinned deck + keys stay above the bottom bar */
+  @media (min-height:501px){#demo .dm-stage.pin .dm-deck{width:min(100%,calc((100svh - 274px) * .7024))}}   /* pinned deck + keys stay above the bottom bar; not on short landscape screens, where it would shrink to nothing */
   #demo .dm-ask{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
   #invite .dm-inv-in{padding:28px 20px}
   #invite h2{font-size:26px}

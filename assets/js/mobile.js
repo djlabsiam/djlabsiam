@@ -9,7 +9,9 @@
     if (!original || (!phone.matches && !moved)) return;
     var list = original.slice();
     if (phone.matches) list.sort(function (a, b) { return getComputedStyle(a).order - getComputedStyle(b).order; });
+    var f = document.activeElement, held = f && main.contains(f);   // moving a section drops its focus: give it back and keep it on screen
     list.forEach(function (n) { main.appendChild(n); });
+    if (held) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center', behavior: 'instant' }); }
     moved = phone.matches;
   }
   reorder();
