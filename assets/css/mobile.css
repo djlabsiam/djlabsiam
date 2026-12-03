@@ -51,7 +51,12 @@
   #shop3d .h3d-t ul{display:none}
   #shop3d .h3d-s{aspect-ratio:2/1}
   #podcast .hlive,#podcast .hpod{padding:18px;gap:12px}
-  #podcast h2{font-size:22px}
+  #podcast h2{font-size:20px}
+  #podcast .hlp{gap:0}   /* Sunday Live + Podcast read as one low block; the cover pictures are on /content/ */
+  #podcast .cov{display:none}
+  #podcast .hlive{border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+  #podcast .hpod{border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+  #podcast .hp-t p{font-size:14px}
   #podcast .hl-t p{display:none}
   #gamemember .hgm-c .hgm-v{aspect-ratio:2/1}
   #gamemember .in{padding:18px;gap:10px}
