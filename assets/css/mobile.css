@@ -118,4 +118,21 @@
   .cfold #compare:not(.open)>*:not(h2):not(.cmore){display:none}
   #teachers .tiles{display:grid;grid-auto-flow:column;grid-auto-columns:40%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:8px}
   #teachers .tile{scroll-snap-align:start}
+
+  /* ── content ── past Sunday Live covers swipe sideways, latest clips two across */
+  #sunday-covers .sv{display:grid;grid-auto-flow:column;grid-auto-columns:62%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:8px}
+  #sunday-covers .sv li{scroll-snap-align:start}
+  #clips .cl-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  #clips .cl-i{padding:8px;gap:6px;min-width:0}
+  #clips .cl-i.playing{grid-column:1/-1}
+  #clips .cl-title{font-size:14px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #clips .cl-meta{font-size:13px}
+  #clips .cl-actions{gap:6px}
+  #clips .cl-actions .btn{flex:1 1 100%;min-height:44px;padding:4px 6px;font-size:13px}
+  #clips .cl-group{margin-top:20px}
+  #clips .cl-group h3{font-size:18px}
+  .slc{padding:18px;gap:10px}
+  .slc h3{font-size:24px}
+  .slc p:not(.when){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px}
+  #clips .cl-th.p{aspect-ratio:4/5}   /* shorts: a lower picture */
 }
