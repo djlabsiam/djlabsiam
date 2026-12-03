@@ -907,6 +907,12 @@ for _k, _s in list(SRC.items()) + [(r, read(os.path.join(SITE, r.replace("/", os
 for _r in ("member/index.html", "account/index.html", "book/index.html"):
     ok('class="mbar"' not in read(os.path.join(SITE, _r.replace("/", os.sep))), f"{_r}: no bottom bar on the booking and sign-in pages")
 
+_cp = SRC.get("courses", "")
+_cj = read(os.path.join(SITE, "assets", "js", "mobile.js"))
+ok(_cp.count(f'<script src="/assets/js/mobile.js?v={hashlib.md5(io.open(os.path.join(SITE, "assets", "js", "mobile.js"), "rb").read()).hexdigest()[:8]}" defer></script>') == 1, "courses: mobile.js (phone folding) must load once with the current version")
+ok("innerHTML" not in _cj and "location.hash === '#compare'" in _cj and "ดูรายละเอียดคอร์ส" in _cj, "mobile.js: folding must not write HTML, and the compare link must open the table")
+ok(not re.search(r'<(article class="course"|section class="cmpsec")[^>]*hidden', _cp) and "<details class=\"more\"" not in _cp, "courses: the course details and the compare table must stay open in the HTML itself (folding is added by script, phones only)")
+
 print(f"check_pages: {passes} passed, {len(fails)} failed · courses.json md5 {md5}")
 for f in fails:
     print("  FAIL", f)

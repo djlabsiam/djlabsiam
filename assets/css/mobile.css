@@ -1,6 +1,6 @@
 /* Phone layout (≤760px), owner's redesign Dec 2026. Hand-written source, linked by tools/build_pages.py after the page CSS.
    Everything above 760px must look exactly as before: only the "hidden on desktop" line below applies there. */
-.mbar,.hgo{display:none}
+.mbar,.hgo,.cmore{display:none}
 
 @media (max-width:760px){
   /* ── whole site ── */
@@ -94,4 +94,28 @@
   #catalog .pc .bwrap .btn.pri{width:100%;min-height:44px;padding:4px 6px;gap:6px;font-size:14px}
   #catalog .pc .acts3 button{position:absolute;top:6px;right:6px;min-width:56px;min-height:44px;padding:0 10px;font-size:13px;box-shadow:0 2px 8px rgba(15,15,15,.18)}   /* "view 3D" sits on the picture */
   .s3d{padding-top:24px!important}
+
+  /* ── courses ── each card shows name, short picture, who it suits, hours / price, prerequisite and the LINE button; the rest opens on request */
+  .cmore{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:0 16px;font:700 15px/1.3 var(--font-family-display);color:var(--text-primary);background:#fff;border:1.5px solid var(--text-primary);border-radius:var(--radius-pill);cursor:pointer}
+  .cmore::after{content:"▾"}
+  .cmore[aria-expanded="true"]::after{content:"▴"}
+  .courses{gap:14px;padding-top:16px!important}
+  .course{gap:12px;padding:16px}
+  .course h2{font-size:22px}
+  .course .c-t{margin-bottom:10px}
+  .course .cimg{margin-bottom:10px}
+  .course .cimg img{height:132px;object-fit:cover}
+  .course .fit{margin-top:0;font-size:15px}
+  .course .spec{margin-top:10px}
+  .course .spec>div{padding:8px 12px}
+  .course .spec .price{font-size:20px}
+  .course .plus{margin-top:8px;font-size:14px}
+  .course .buy{margin-top:10px}
+  .course .pre{margin-bottom:10px;padding:10px 14px;font-size:15px}
+  .course .cmore+*{margin-top:14px}
+  .cfold .course:not(.open) .c-b>*:not(.pre):not(.cmore),.cfold .course:not(.open) .c-c{display:none}
+  #compare .cmore{margin-top:12px}
+  .cfold #compare:not(.open)>*:not(h2):not(.cmore){display:none}
+  #teachers .tiles{display:grid;grid-auto-flow:column;grid-auto-columns:40%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:8px}
+  #teachers .tile{scroll-snap-align:start}
 }
