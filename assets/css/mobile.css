@@ -16,6 +16,7 @@
   .mbar a.ln{background:var(--brand-base);color:#fff}
   body.hasbar .foot-cta{display:none}   /* same invitation + LINE button: the bar is always there */
   body.hasbar .rackband{padding-top:16px}
+  body.hasbar .ap-pin{height:calc(100svh - 144px - env(safe-area-inset-bottom,0px))}   /* story page stage ends above the bar */
 
   /* ── home ── order on phones: demo, invite, shop 3D, practice room, game, shows, news, visit, FAQ, closing (the page source keeps the desktop order) */
   main:has(>#demo){display:flex;flex-direction:column}
