@@ -254,7 +254,8 @@ CSS = r"""
 .dkb:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 5px var(--brand-base)}
 .dkb.lit{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c,#E0A23A) 80%,transparent);background:linear-gradient(to top,color-mix(in srgb,var(--c,#E0A23A) 55%,transparent) 0,color-mix(in srgb,var(--c,#E0A23A) 55%,transparent) 22%,transparent 22%)}
 .dkb.r.lit{background:none}
-.dkb.jog{aspect-ratio:1;height:auto!important;cursor:grab;touch-action:none;overflow:hidden}
+.dkb.jog{aspect-ratio:1;height:auto!important;cursor:grab;touch-action:manipulation;overflow:hidden}
+.dm-usbin.on~.dkb.jog{touch-action:none}   /* a swipe over the platter scrolls the page until the USB is in */
 .dkb.jog:hover{outline:0}
 .dm-jd{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
 .dm-jd i{position:absolute;inset:0;border-radius:50%}

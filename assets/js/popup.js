@@ -149,7 +149,7 @@
     }
     function close() {
       stop(); document.removeEventListener('keydown', keys); root.classList.remove('on');
-      try { if (box.checked) localStorage.setItem(SKIP, JSON.stringify(skipped().concat(slides.map(keyOf)).slice(-60))); else localStorage.removeItem(SKIP); } catch (e) { }
+      try { if (box.checked) localStorage.setItem(SKIP, JSON.stringify(skipped().concat(slides.map(keyOf)).slice(-60))); else if (!sheet) localStorage.removeItem(SKIP); } catch (e) { }
       onClose(); setTimeout(function () { root.remove(); }, 350);
     }
     x.addEventListener('click', close); go.addEventListener('click', close); document.addEventListener('keydown', keys);

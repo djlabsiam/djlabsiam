@@ -6,6 +6,7 @@
   /* ── whole site ── */
   .topbar{font-size:14px;line-height:1.35}
   .topbar>div{padding:2px 12px}
+  .xf{left:11px;right:11px}   /* the scroll knob (22px) stays inside the screen at both ends */
   body.hasbar{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
   html{scroll-padding-bottom:76px}
   body.hasbar .top>.btn.pri{display:none}   /* LINE lives in the bottom bar */
@@ -18,7 +19,7 @@
   body.hasbar .rackband{padding-top:16px}
   body.hasbar .ap-pin{height:calc(100svh - 144px - env(safe-area-inset-bottom,0px))}   /* story page stage ends above the bar */
 
-  body:has(#demo) .topbar{display:none}   /* [owner to confirm: E] the badge under the headline says the same */
+  body:has(#demo) .topbar{display:none}   /* the badge under the headline says the same */
 
   /* ── home ── order on phones: demo, invite, shop 3D, practice room, game, shows, news, visit, FAQ, closing (the page source keeps the desktop order) */
   main:has(>#demo){display:flex;flex-direction:column}
@@ -105,6 +106,8 @@
   #catalog .pc .bwrap .btn.pri{width:100%;min-height:44px;padding:4px 6px;gap:6px;font-size:14px}
   #catalog .pc .acts3 button{position:absolute;top:6px;right:6px;min-width:56px;min-height:44px;padding:0 10px;font-size:14px;box-shadow:0 2px 8px rgba(15,15,15,.18)}   /* "view 3D" sits on the picture */
   .s3d{padding-top:24px!important}
+
+  #catalog .snone[hidden]+.sgrid:empty{min-height:100vh}   /* room held while the list loads, so what follows does not jump */
 
   /* ── courses ── each card shows name, short picture, who it suits, hours / price, prerequisite and the LINE button; the rest opens on request */
   .cmore{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:0 16px;font:700 15px/1.3 var(--font-family-display);color:var(--text-primary);background:#fff;border:1.5px solid var(--text-primary);border-radius:var(--radius-pill);cursor:pointer}

@@ -1624,6 +1624,7 @@ function card(p){
 function chips(){Array.prototype.forEach.call(document.querySelectorAll('.schip[data-cat]'),function(c){var g=c.getAttribute('data-cat');
   c.hidden=g!=='all'&&!ROWS.some(function(p){return p.g===g})})}   /* a category with nothing to show has no button */
 function plain(s){return String(s).toLowerCase().replace(/[\s-]+/g,'')}   /* "ddj flx4" finds DDJ-FLX4 */
+function back(){if(!matchMedia('(max-width:760px)').matches)return;var d=count.getBoundingClientRect().top-184;if(d<0)scrollBy({top:d,behavior:'instant'})}   /* phone: after a filter change show the start of the new list */
 function render(){
   var k=plain(q),rows=ROWS.filter(function(p){return (cat==='all'||p.g===cat)&&(!only||p.in_stock)&&(!k||plain(p.name+' '+brand(p.brand)).indexOf(k)>=0)});
   rows.sort(function(a,b){return sort==='stock'?((b.in_stock?1:0)-(a.in_stock?1:0))||b.price-a.price:sort==='p-desc'?b.price-a.price:sort==='p-asc'?a.price-b.price:a.name.localeCompare(b.name)});
@@ -1633,12 +1634,12 @@ function render(){
     none.firstChild.textContent='ไม่พบรุ่น "'+q.trim()+'" '+(only?'ในรายการที่มีของ':'ในรายการ')+' ลองคำอื่น หรือถามทีมงานทาง LINE @djlabsiam';
     none.lastChild.href=LINE+encodeURIComponent('สนใจ '+q.trim())}}
 Array.prototype.forEach.call(document.querySelectorAll('.schip'),function(c){c.addEventListener('click',function(){
-  cat=c.getAttribute('data-cat');shown=PAGE;Array.prototype.forEach.call(document.querySelectorAll('.schip'),function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});render()})});
-document.getElementById('ssort').addEventListener('change',function(e){sort=e.target.value;shown=PAGE;render()});
-document.getElementById('sstock').addEventListener('change',function(e){only=e.target.checked;shown=PAGE;render()});
+  cat=c.getAttribute('data-cat');shown=PAGE;Array.prototype.forEach.call(document.querySelectorAll('.schip'),function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});render();back()})});
+document.getElementById('ssort').addEventListener('change',function(e){sort=e.target.value;shown=PAGE;render();back()});
+document.getElementById('sstock').addEventListener('change',function(e){only=e.target.checked;shown=PAGE;render();back()});
 more.addEventListener('click',function(){shown+=PAGE;render()});
 document.getElementById('sq').addEventListener('input',function(e){q=e.target.value;shown=PAGE;
-  if(plain(q)&&cat!=='all')document.querySelector('.schip[data-cat="all"]').click();else if(ROWS.length)render()});   /* typing a model searches every category */
+  if(plain(q)&&cat!=='all')document.querySelector('.schip[data-cat="all"]').click();else if(ROWS.length){render();back()}});   /* typing a model searches every category */
 function fetchAll(off,acc){   /* the API returns at most 100 rows per request: read pages until a short page */
   return fetch(REST+'?select=id,name,brand,category,bot_category,price,in_stock,image_path&price=gt.0&order=price.desc,id.asc&limit=100&offset='+off,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
