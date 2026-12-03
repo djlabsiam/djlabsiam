@@ -74,6 +74,9 @@
   .hsec-visit .ph{aspect-ratio:2/1;overflow:hidden}
   .hsec-visit .ph img{width:100%;height:100%;object-fit:cover}
 
+  #demo .dm-st small,main:has(>#demo) .tag,main:has(>#demo) .cap{font-size:14px}
+  #catalog .d3-n{font-size:14px}
+
   /* ── shop ── short head, sticky category row + search, two cards across from 360px */
   .shead{padding-top:20px!important}
   .shead h1{font-size:26px;max-width:none}
