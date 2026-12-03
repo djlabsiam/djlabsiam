@@ -64,7 +64,7 @@
     list.slice(0, 3).forEach(function (p) {
       var name = p && str(p.name, 140); if (!name) return;
       var until = thDate(p.endDate);
-      out.push({ tag: TAGS.promo, title: name, text: (until ? 'ถึง ' + until + ' · ' : '') + 'รายละเอียดและเงื่อนไขสอบถามทีมงาน',
+      out.push({ until: until ? 'ถึง ' + until : '', tag: TAGS.promo, title: name, text: (until ? 'ถึง ' + until + ' · ' : '') + 'รายละเอียดและเงื่อนไขสอบถามทีมงาน',
         pic: pic(images[typeof p.id === 'string' ? p.id : '']) || pic(images['default']), embed: '', autoplay: false, play: false, link: '/shop/', cta: 'ดูสินค้าที่ร้าน' });
     });
     return out;
@@ -102,6 +102,7 @@
         pl.addEventListener('click', function () { playVideo(i, false); }); m.appendChild(pl);
       }
       var b = el('div', 'dpop-b'); b.appendChild(el('span', 'dpop-tag', s.tag)); b.appendChild(el('h2', '', s.title));   // bare slide: the picture already carries the words, so tag/title/text are hidden by CSS (title stays for screen readers)
+      if (s.until && sheet) b.appendChild(el('span', 'dpop-until', s.until));   // the low phone card hides the text line, so the end date gets its own
       if (s.text) b.appendChild(el('p', '', s.text));
       if (s.bare && s.play) { var pb = el('button', 'dpop-pb', 'เล่นที่นี่'); pb.type = 'button'; pb.setAttribute('aria-label', 'เล่นที่นี่: ' + s.title); pb.addEventListener('click', function () { playVideo(i, false); }); b.appendChild(pb); }
       if (s.link) { var a = el('a', 'dpop-a', s.cta); a.href = s.link; if (s.link.charAt(0) !== '/') { a.target = '_blank'; a.rel = 'noopener noreferrer'; } b.appendChild(a); }
@@ -109,9 +110,16 @@
       li.appendChild(m); li.appendChild(b); ul.appendChild(li);
     });
     card.appendChild(x); card.appendChild(ul);
+    var count = null;
+    if (sheet && slides.length > 1) {   // phone card: "1/4" under the close button; a press shows the next one (swiping works too)
+      count = el('button', 'dpop-count'); count.type = 'button';
+      count.addEventListener('click', function () { stop(); go_(idx + 1, true); });
+      card.appendChild(count);
+    }
     var nav = el('div', 'dpop-n'), left = el('div', 'dpop-nav-l'), right = el('div', 'dpop-nav-r');
     function go_(i, smooth) { idx = (i + slides.length) % slides.length; ul.scrollTo({ left: idx * ul.clientWidth, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }); mark(); }
     function mark() {
+      if (count) { count.textContent = (idx + 1) + '/' + slides.length; count.setAttribute('aria-label', 'สไลด์ ' + (idx + 1) + ' จาก ' + slides.length + ' กดดูถัดไป'); }
       dots.forEach(function (d, i) { d.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
       slides.forEach(function (s, i) { if (i !== idx) stopVideo(i); else if (s.autoplay) playVideo(i, true); });
     }
@@ -178,7 +186,8 @@
     }
     css.addEventListener('load', function () {
       if (!matchMedia('(max-width: 760px)').matches) return show();
-      var t = setTimeout(go, 4000);   // phone: wait for a scroll or about 4 seconds
+      // phone: wait for a scroll or about 4 seconds; on a short screen (≤700px) only after a scroll, so the card never lands on the doors of the first screen
+      var t = window.innerHeight > 700 ? setTimeout(go, 4000) : 0;
       function go() { clearTimeout(t); window.removeEventListener('scroll', onScroll); show(); }
       function onScroll() { if (window.scrollY > 200) go(); }
       window.addEventListener('scroll', onScroll, { passive: true });

@@ -133,7 +133,7 @@ def section_html(line_btn_html):
         '<button type="button" class="lab dm-stick usb hintp" id="dm-stick" aria-label="DJ LAB" aria-describedby="dm-stick-hint"><span>DJ LAB</span><i class="dm-plug" aria-hidden="true"></i>'
         '<em class="dm-tip" aria-hidden="true"><svg class="dm-arr" viewBox="0 0 36 16" width="36" height="16"><path d="M34 8H6M12 2L5 8l7 6" fill="none" stroke="#DD464C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="แตะเพื่อเสียบ"></span></em></button></h1>'
         '<span class="vh" id="dm-stick-hint">แฟลชไดรฟ์ USB แตะเพื่อเสียบเข้า CDJ</span>'
-        '<nav class="hgo" aria-label="ไปที่">' + "".join(f'<a href="{h}">{t}</a>' for h, t in (("/shop/", "ร้าน"), ("/courses/", "คอร์ส"), ("/book/", "ห้องซ้อม"), ("/game/", "เกม"), ("/member/", "สมาชิก"), ("/content/", "วิดีโอ"))) + '</nav>'
+        '<nav class="hgo" aria-label="ไปที่">' + "".join(f'<a href="{h}">{t}</a>' for h, t in (("/shop/", "ร้านอุปกรณ์"), ("/courses/", "คอร์สเรียน"), ("/book/", "ห้องซ้อม"), ("/game/", "เกม"), ("/member/", "สมาชิก"), ("/content/", "วิดีโอ"))) + '</nav>'
         f'<div class="cta dm-cta-top">{line_btn_html}<a class="btn sec" href="/courses/">ดูคอร์สเรียน</a></div></div>'
         '<div class="dm-stage" id="dm-stage">'
         + deck_html() +
@@ -142,13 +142,14 @@ def section_html(line_btn_html):
         '</div>'
         '<button type="button" class="dm-pin" id="dm-pin" hidden>ปล่อยเครื่อง · เลื่อนอ่านข้อความ</button>'
         '</div><div class="dm-body">'
+        '<a class="btn sec dm-skip top" href="#invite">ข้ามไปส่วนถัดไป ↓</a>'   # phone / tablet: right under the device, before the cards
         '<p class="lede">ร้านอุปกรณ์ DJ ที่มีโรงเรียน ห้องซ้อม และคนที่รักดีเจ อยู่ใต้หลังคาเดียวกัน ทีมงานทุกคนเป็น DJ ที่ไม่ใช่แค่เล่นเป็น แต่รักในการดีเจจริงๆ</p>'
         f'<div class="cta">{line_btn_html}<a class="btn sec" href="/courses/">ดูคอร์สเรียน</a></div>'
         '<div class="dm-lead"><h2>เรียน DJ สำคัญยังไง? ลองเล่นดูก่อน</h2>'
         '<p>CDJ-3000X ตัวนี้ร้านมีให้เล่นจริง ลองเสียบ USB เลือกแนวเพลงที่ชอบ แล้วทำตามคำแนะนำที่ขึ้นบนเครื่องไปทีละขั้น ไม่ต้องติดตั้งอะไร</p></div>'
         f'<ol class="dm-steps" id="dm-steps">{steps}</ol>'
         f'<div class="dm-ask" id="dm-ask" hidden><p>อยากเล่นแบบนี้? ทัก LINE</p>{line_btn_html}</div>'
-        '<a class="btn sec dm-skip" href="#invite">ข้ามไปส่วนถัดไป ↓</a>'
+        '<a class="btn sec dm-skip end" href="#invite">ข้ามไปส่วนถัดไป ↓</a>'
         '</div></div></section>')
 
 
@@ -180,6 +181,9 @@ CSS = r"""
 .dm-ask[hidden]{display:none}
 .dm-ask p{margin:0;font:700 17px/1.4 var(--font-family-display)}
 .dm-skip{margin-top:22px;background:#fff}
+.dm-skip.top{margin:0 0 18px}
+.dm-skip.end{display:none}
+@media (max-width:959px){.dm-head h1{margin-bottom:48px}}   /* room for the "tap to plug" hint above the LINE button */
 .dm-stage{position:relative;display:flex;justify-content:center;flex-direction:column;align-items:center;padding:6px 0 10px;margin:0 0 18px}
 .dm-stage.pin{position:sticky;top:68px;z-index:12;background:#fff;box-shadow:0 14px 14px -14px rgba(15,15,15,.3)}
 .dm-pin{margin-top:8px;font:700 13px/1.2 var(--font-family-display);padding:8px 14px;border-radius:999px;border:1.5px solid var(--text-primary);background:#fff;color:var(--text-primary);cursor:pointer}
@@ -294,6 +298,8 @@ CSS = r"""
 @media (min-width:960px){
   .dm{padding-top:44px!important}
   .dm-cta-top{display:none}
+  .dm-skip.top{display:none}
+  .dm-skip.end{display:inline-flex}
   .dm-head h1{font-size:clamp(38px,4.1vw,54px);line-height:1.28;max-width:15ch;margin-bottom:0}
   .dm-in{display:grid;grid-template-columns:minmax(0,620px) auto;grid-template-areas:"head stage" "body stage";grid-template-rows:auto 1fr;column-gap:clamp(40px,5vw,88px);justify-content:center;align-items:start}
   .dm-head{grid-area:head}

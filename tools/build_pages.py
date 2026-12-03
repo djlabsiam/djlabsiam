@@ -553,6 +553,7 @@ def shell(path, title, desc, body, robots=None, ld=None, script="", active="", c
             '<div><a href="/privacy.html">นโยบายความเป็นส่วนตัว</a></div></div>' + ('' if bare else PIXEL_ROW) +
             f'<p class="credit">{CREDIT}</p></div></footer>')
     ldj = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>' for x in (ld or []))
+    mob_css = f'<link rel="stylesheet" href="/assets/css/mobile.css?v={asset_ver("assets/css/mobile.css")}">'   # not on the sign-in pages (spec: they stay exactly as before)
     og = (f'<meta property="og:type" content="website"><meta property="og:url" content="{ORIGIN}{path}"><meta property="og:title" content="{E(title)}">'
           f'<meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{ORIGIN}/og_image.png"><meta property="og:locale" content="th_TH">'
           f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}">'
@@ -567,7 +568,7 @@ def shell(path, title, desc, body, robots=None, ld=None, script="", active="", c
             f'<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" href="/favicon-512.png" type="image/png" sizes="512x512">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
             f'<link rel="preload" href="/book/fonts/noto-sans-thai-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="preload" href="/book/fonts/noto-sans-thai-thai.woff2" as="font" type="font/woff2" crossorigin>\n'
-            f'<style>\n{minify_css(FONTS + TOKENS + CSS + css_extra)}\n</style>\n{head_extra}<link rel="stylesheet" href="/assets/css/mobile.css?v={asset_ver("assets/css/mobile.css")}">{ldj}\n</head>\n'
+            f'<style>\n{minify_css(FONTS + TOKENS + CSS + css_extra)}\n</style>\n{head_extra}{"" if bare else mob_css}{ldj}\n</head>\n'
             + ('<body>' if bare else '<body class="hasbar">') + f'\n{top}\n<main id="main" class="{main_cls}">{body}</main>\n{foot}\n{"" if bare else mbar(path, line_msg)}{"" if bare else PIXEL_SCRIPT}'
             f'{fader}<script src="/assets/js/decor.js" defer></script>\n{hdr_tag()}{"" if bare else popup_tag()}{script}</body>\n</html>\n')
 
@@ -1813,7 +1814,7 @@ function open3d(name,m){
   var b=document.createElement('button');b.type='button';b.slot='ar-button';b.className='m3-ar';b.textContent='วางเครื่องในห้องของคุณ (AR)';v.appendChild(b);if(m.poster)v.setAttribute('poster',C.m3base+m.poster);
   box.appendChild(v);box.appendChild(el('p','m3-f','ลากเพื่อหมุน · บีบ/เลื่อนล้อเมาส์เพื่อซูม'));m3.appendChild(box);m3.classList.add('on');x.focus();document.body.style.overflow='hidden'}
 load3d().then(function(o){M3=o;var row=q('#d3row');if(!row)return;C.names.forEach(function(n){var m=M3[n.id];if(!m)return;
-  var b=el('button','btn pri sm','ดู 3D / AR'+(C.names.length>1?' · '+n.name:''));b.type='button';b.addEventListener('click',function(){open3d(n.name,m)});row.appendChild(b)});row.hidden=!row.children.length});
+  var b=el('button','btn sec sm','ดู 3D / AR'+(C.names.length>1?' · '+n.name:''));b.type='button';b.addEventListener('click',function(){open3d(n.name,m)});row.appendChild(b)});row.hidden=!row.children.length});
 /* ---- review video: starts when scrolled to, stops when scrolled past; muted until the visitor turns the sound on ---- */
 var vb=q('#pvid .vbox'),vd=vb&&vb.querySelector('video');
 if(vd){

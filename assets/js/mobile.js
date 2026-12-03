@@ -2,21 +2,25 @@
    these buttons and the folding only have an effect inside the ≤760px rules of assets/css/mobile.css. */
 (function () {
   document.documentElement.classList.add('cfold');
-  function fold(box, label, after) {
+  var n = 0;
+  function set(b, box, on) { box.classList.toggle('open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.textContent = on ? b.dataset.hide : b.dataset.show; }
+  function fold(box, label, hide, after) {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'cmore'; b.textContent = label; b.setAttribute('aria-expanded', 'false');
-    b.addEventListener('click', function () { b.setAttribute('aria-expanded', box.classList.toggle('open') ? 'true' : 'false'); });
+    b.type = 'button'; b.className = 'cmore'; b.textContent = label; b.dataset.show = label; b.dataset.hide = hide; b.setAttribute('aria-expanded', 'false');
+    if (!box.id) box.id = 'course-fold-' + (++n);
+    b.setAttribute('aria-controls', box.id);
+    b.addEventListener('click', function () { set(b, box, !box.classList.contains('open')); });
     after.parentNode.insertBefore(b, after.nextSibling);
     return b;
   }
   [].forEach.call(document.querySelectorAll('article.course'), function (a) {
-    var body = a.querySelector('.c-b'), pre = body.querySelector('.pre'), b = fold(a, 'ดูรายละเอียดคอร์ส', pre || body.firstChild);
+    var body = a.querySelector('.c-b'), pre = body.querySelector('.pre'), b = fold(a, 'ดูรายละเอียดคอร์ส', 'ซ่อนรายละเอียด', pre || body.firstChild);
     if (!pre) body.insertBefore(b, body.firstChild);
   });
   var cmp = document.getElementById('compare');
   if (!cmp) return;
-  var cb = fold(cmp, 'ดูตารางเทียบคอร์ส', cmp.querySelector('h2'));
-  function open() { cmp.classList.add('open'); cb.setAttribute('aria-expanded', 'true'); }
+  var cb = fold(cmp, 'ดูตารางเทียบคอร์ส', 'ซ่อนตารางเทียบ', cmp.querySelector('h2'));
+  function open() { set(cb, cmp, true); }
   if (location.hash === '#compare') open();
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href="#compare"]')) open(); });
   window.addEventListener('hashchange', function () { if (location.hash === '#compare') open(); });

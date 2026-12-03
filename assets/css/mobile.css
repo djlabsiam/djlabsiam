@@ -4,14 +4,14 @@
 
 @media (max-width:760px){
   /* ── whole site ── */
-  .topbar{font-size:13px;line-height:1.35}
+  .topbar{font-size:14px;line-height:1.35}
   .topbar>div{padding:2px 12px}
   body.hasbar{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
   html{scroll-padding-bottom:76px}
   body.hasbar .top>.btn.pri{display:none}   /* LINE lives in the bottom bar */
   body.hasbar .top>.btn.mem{margin-left:auto}
   .mbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:50;padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid var(--lab-line);box-shadow:0 -6px 18px rgba(15,15,15,.1)}
-  .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:60px;padding:0 2px;font:700 13px/1.3 var(--font-family-display);text-align:center;text-decoration:none;color:var(--text-primary)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:60px;padding:0 2px;font:700 14px/1.3 var(--font-family-display);text-align:center;text-decoration:none;color:var(--text-primary)}
   .mbar a[aria-current]{color:var(--brand-base);box-shadow:inset 0 3px 0 var(--brand-base)}
   .mbar a.ln{background:var(--brand-base);color:#fff}
   body.hasbar .foot-cta{display:none}   /* same invitation + LINE button: the bar is always there */
@@ -31,7 +31,7 @@
   main>.hsec-visit{order:8}
   main>#faq{order:9}
   main>#demo~.endcta{order:10}
-  #demo .hbadge{margin-bottom:8px;padding:6px 12px;font-size:13px}
+  #demo .hbadge{margin-bottom:8px;padding:6px 12px;font-size:14px}
   #demo .dm-head h1{font-size:32px;margin-bottom:0}
   .hgo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:46px 0 14px}
   .hgo a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:4px;font:700 16px/1.3 var(--font-family-display);text-align:center;text-decoration:none;color:var(--text-primary);background:#fff;border:1.5px solid var(--text-primary);border-radius:14px}
@@ -47,7 +47,7 @@
   #invite h2{font-size:26px}
   #shop3d .h3d{gap:14px}
   #shop3d .h3d-t{gap:10px}
-  #shop3d .h3d-t p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:15px}
+  #shop3d .h3d-t p{font-size:15px}
   #shop3d .h3d-t ul{display:none}
   #shop3d .h3d-s{aspect-ratio:2/1}
   #podcast .hlive,#podcast .hpod{padding:18px;gap:12px}
@@ -63,7 +63,7 @@
   #news h2{font-size:16px}
   #news .in>p{display:none}
   #news .btn{min-height:44px;padding:4px 14px;font-size:14px}
-  #news small{font-size:13px}
+  #news small{font-size:14px}
   .hsec-visit .ph{aspect-ratio:2/1;overflow:hidden}
   .hsec-visit .ph img{width:100%;height:100%;object-fit:cover}
 
@@ -81,19 +81,19 @@
   #catalog .stools label:first-child input{flex:1;width:auto;min-width:0}
   #catalog .stools label:not(:first-child){margin-right:10px;gap:6px;font-size:14px;color:var(--text-secondary)}
   #catalog #ssort{padding:0 4px;font-size:14px}
-  #catalog .scount{margin-top:4px;font-size:13px}
+  #catalog .scount{margin-top:4px;font-size:14px}
   #catalog .sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
   #catalog .pc{position:relative}
   #catalog .pc .art{aspect-ratio:1}
-  #catalog .stk{top:auto;bottom:6px;left:6px;max-width:calc(100% - 12px);font-size:13px;line-height:1.3;padding:2px 8px}
+  #catalog .stk{top:auto;bottom:6px;left:6px;max-width:calc(100% - 12px);font-size:14px;line-height:1.3;padding:2px 8px}
   #catalog .pc .b{padding:8px 10px 10px}
-  #catalog .pc .br{font-size:13px}
+  #catalog .pc .br{font-size:14px}
   #catalog .pc h3{font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
   #catalog .pc h3 a{display:inline}
   #catalog .pc .pr{font-size:18px}
   #catalog .pc .bwrap,#catalog .pc .acts3{padding-top:8px;display:block}
   #catalog .pc .bwrap .btn.pri{width:100%;min-height:44px;padding:4px 6px;gap:6px;font-size:14px}
-  #catalog .pc .acts3 button{position:absolute;top:6px;right:6px;min-width:56px;min-height:44px;padding:0 10px;font-size:13px;box-shadow:0 2px 8px rgba(15,15,15,.18)}   /* "view 3D" sits on the picture */
+  #catalog .pc .acts3 button{position:absolute;top:6px;right:6px;min-width:56px;min-height:44px;padding:0 10px;font-size:14px;box-shadow:0 2px 8px rgba(15,15,15,.18)}   /* "view 3D" sits on the picture */
   .s3d{padding-top:24px!important}
 
   /* ── courses ── each card shows name, short picture, who it suits, hours / price, prerequisite and the LINE button; the rest opens on request */
@@ -127,13 +127,13 @@
   #clips .cl-i{padding:8px;gap:6px;min-width:0}
   #clips .cl-i.playing{grid-column:1/-1}
   #clips .cl-title{font-size:14px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-  #clips .cl-meta{font-size:13px}
+  #clips .cl-meta{font-size:14px}
   #clips .cl-actions{gap:6px}
-  #clips .cl-actions .btn{flex:1 1 100%;min-height:44px;padding:4px 6px;font-size:13px}
+  #clips .cl-actions .btn{flex:1 1 100%;min-height:44px;padding:4px 6px;font-size:14px}
   #clips .cl-group{margin-top:20px}
   #clips .cl-group h3{font-size:18px}
   .slc{padding:18px;gap:10px}
   .slc h3{font-size:24px}
-  .slc p:not(.when){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px}
+  .slc p:not(.when){font-size:15px}
   #clips .cl-th.p{aspect-ratio:4/5}   /* shorts: a lower picture */
 }

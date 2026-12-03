@@ -76,10 +76,12 @@
   .dpop.sheet .dpop-s{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 12px;align-items:center;padding:12px 56px 12px 12px}
   .dpop.sheet .dpop-m{position:static;width:72px;height:72px;border-radius:10px;overflow:hidden}
   .dpop.sheet .dpop-m::after,.dpop.sheet .dpop-pl,.dpop.sheet .dpop-pb,.dpop.sheet .dpop-note,.dpop.sheet .dpop-tag,.dpop.sheet .dpop-b p,.dpop.sheet .dpop-n{display:none}
-  .dpop.sheet .dpop-b,.dpop.sheet .dpop-s.bare .dpop-b{position:static;transform:none;width:auto;max-height:none;overflow:visible;display:grid;gap:8px;justify-items:start;text-shadow:none}
-  .dpop.sheet .dpop-b h2,.dpop.sheet .dpop-s.bare .dpop-b h2{position:static;width:auto;height:auto;margin:0;clip:auto;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px;line-height:1.4}
-  .dpop.sheet .dpop-a{min-height:44px;padding:0 20px;font-size:15px}
+  .dpop.sheet .dpop-b,.dpop.sheet .dpop-s.bare .dpop-b{position:static;transform:none;width:auto;max-height:none;overflow:visible;display:grid;gap:4px;justify-items:start;text-shadow:none}
+  .dpop.sheet .dpop-b h2,.dpop.sheet .dpop-s.bare .dpop-b h2{position:static;width:auto;height:auto;margin:0;clip:auto;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px;line-height:1.35}
+  .dpop.sheet .dpop-a{min-height:44px;margin-top:2px;padding:0 20px;font-size:15px}
   .dpop.sheet .dpop-x{top:6px;right:6px;width:44px;min-height:44px;padding:0;justify-content:center;font-size:0}
+  .dpop.sheet .dpop-until{font:600 14px/1.3 var(--font-family-body,inherit);color:#ECE9E2}
+  .dpop.sheet .dpop-count{position:absolute;z-index:4;right:6px;bottom:6px;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:none;color:#fff;font:700 14px/1 var(--font-family-display,inherit);cursor:pointer}
 }
 @media (prefers-reduced-motion:reduce){.dpop,.dpop-c{transition:none;transform:none}}
 @media print{.dpop{display:none}}

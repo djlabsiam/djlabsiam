@@ -473,7 +473,7 @@ ok("sheet = matchMedia('(max-width: 760px)').matches" in pj and "if (!sheet) [].
 _sh = pcss[pcss.find("/* phone sheet"):]
 ok(".dpop.sheet{" in _sh and "pointer-events:none" in _sh and "max-height:150px" in _sh and "@media (max-width:760px)" in _sh and "100dvh" not in _sh, "popup.css: the phone sheet must leave the page behind it touchable and stay a low card of at most 150px above the bottom bar (never full-screen; owner redesign Dec 2026)")
 ok(r"/^\/book\//.test(location.pathname)" in pj, "popup.js must stay off /book/")
-ok("setTimeout(go, 4000)" in pj and "window.scrollY > 200" in pj and "if (!sheet) go.focus();" in pj, "popup.js: on phones the card must wait for a scroll or ~4 seconds and must not take focus")
+ok("window.innerHeight > 700 ? setTimeout(go, 4000) : 0" in pj and "window.scrollY > 200" in pj and "if (!sheet) go.focus();" in pj, "popup.js: on phones the card must wait for a scroll or ~4 seconds and must not take focus")
 ok(not re.search(r"฿|baht|promoPrice|regularPrice|\.products|\.conditions|\.gift|gifts|\.price", pj), "popup.js must not read or show prices, products, gifts or conditions of a promotion (owner: name + end date only)")
 ok("pic(images[typeof p.id === 'string' ? p.id : '']) || pic(images['default'])" in pj, "popup.js: every promotion slide must get its own picture (by promotion id) or the default picture")
 ok("str(p.name, 140)" in pj and "str(it.title, 90)" in pj, "popup.js: promotion names from the database allow 140 characters (long names are real), admin titles 90")
@@ -906,6 +906,7 @@ for _k, _s in list(SRC.items()) + [(r, read(os.path.join(SITE, r.replace("/", os
        and re.search(r'<a class="ln" href="https://line\.me/R/oaMessage/%40djlabsiam/\?[^"]+" rel="noopener">ทัก LINE</a>', _b[0]) is not None, f"{_k}: bottom bar (home / shop / courses / booking / LINE with a message)")
 for _r in ("member/index.html", "account/index.html", "book/index.html"):
     ok('class="mbar"' not in read(os.path.join(SITE, _r.replace("/", os.sep))), f"{_r}: no bottom bar on the booking and sign-in pages")
+    ok("mobile.css" not in read(os.path.join(SITE, _r.replace("/", os.sep))), f"{_r}: the phone redesign must not touch the booking and sign-in pages")
 
 _cp = SRC.get("courses", "")
 _cj = read(os.path.join(SITE, "assets", "js", "mobile.js"))
