@@ -467,10 +467,11 @@ ok("textContent" in pj and "a.protocol === 'https:'" in pj and "!a.username && !
 ok("/^[A-Za-z0-9_-]{1,60}\\.(webp|jpg|png)$/" in pj and "'/assets/img/popup/'" in pj, "popup.js: slide images must come only from /assets/img/popup/ with a plain file name")
 ok("sessionStorage" in pj and "prefers-reduced-motion" in pj and "e.key === 'Escape'" in pj and "e.key !== 'Tab'" in pj, "popup.js: once-per-session, reduced-motion, Esc and focus-trap handling must stay")
 ok("aria-modal" in pj and ".inert = true" in pj and "de.style.overflow = 'hidden'" in pj and "n.inert = false" in pj, "popup.js: the pop-up is a full-page gate — aria-modal, inert page behind it, scroll lock, and everything given back on close")
-ok("sheet = matchMedia('(max-width: 700px)').matches" in pj and "if (!sheet) [].slice.call(document.body.children)" in pj and "if (!sheet) de.style.overflow = 'hidden'" in pj and "aria-modal', sheet ? 'false' : 'true'" in pj, "popup.js: on phones the pop-up is a sheet that must not make the page inert or lock its scroll (the desktop gate stays)")
+ok("sheet = matchMedia('(max-width: 760px)').matches" in pj and "if (!sheet) [].slice.call(document.body.children)" in pj and "if (!sheet) de.style.overflow = 'hidden'" in pj and "aria-modal', sheet ? 'false' : 'true'" in pj, "popup.js: on phones the pop-up is a sheet that must not make the page inert or lock its scroll (the desktop gate stays)")
 _sh = pcss[pcss.find("/* phone sheet"):]
-ok(".dpop.sheet{" in _sh and "pointer-events:none" in _sh and "max-height:45dvh" in _sh and "@media (max-width:700px)" in _sh and "100dvh" not in _sh, "popup.css: the phone sheet must leave the page behind it touchable and stay within 45% of the screen (never full-screen)")
+ok(".dpop.sheet{" in _sh and "pointer-events:none" in _sh and "max-height:150px" in _sh and "@media (max-width:760px)" in _sh and "100dvh" not in _sh, "popup.css: the phone sheet must leave the page behind it touchable and stay a low card of at most 150px above the bottom bar (never full-screen; owner redesign Dec 2026)")
 ok(r"/^\/book\//.test(location.pathname)" in pj, "popup.js must stay off /book/")
+ok("setTimeout(go, 4000)" in pj and "window.scrollY > 200" in pj and "if (!sheet) go.focus();" in pj, "popup.js: on phones the card must wait for a scroll or ~4 seconds and must not take focus")
 ok(not re.search(r"฿|baht|promoPrice|regularPrice|\.products|\.conditions|\.gift|gifts|\.price", pj), "popup.js must not read or show prices, products, gifts or conditions of a promotion (owner: name + end date only)")
 ok("pic(images[typeof p.id === 'string' ? p.id : '']) || pic(images['default'])" in pj, "popup.js: every promotion slide must get its own picture (by promotion id) or the default picture")
 ok("str(p.name, 140)" in pj and "str(it.title, 90)" in pj, "popup.js: promotion names from the database allow 140 characters (long names are real), admin titles 90")
@@ -482,7 +483,7 @@ ok(r"var SPEMBED = /^https:\/\/open\.spotify\.com\/embed\/episode\/([A-Za-z0-9]{
    "popup.js: the Spotify player must be one exact open.spotify.com/embed/episode/<22 characters> address, created in one place only after a press (no iframe before), sandboxed, never autoplay")
 ok("ตัวเล่นของ Spotify จะโหลดเมื่อกดเท่านั้น" in pj and "ไม่เรียกข้อมูลใดจาก Spotify" not in pj and "ไม่เรียกข้อมูลจากบุคคลที่สาม" not in pj, "popup.js: the Spotify note must say only that the Spotify player loads when pressed (the Meta Pixel runs on every page — never claim nothing third-party is called before a press)")
 ok(".dpop-s.bare .dpop-b h2" in pcss and "clip:rect(0 0 0 0)" in pcss and ".dpop-v.sp iframe" in pcss, "popup.css: a bare slide must hide the words on the picture visually (not from screen readers) and size the Spotify player")
-ok("(max-width: 700px)" in pj and "<picture>" not in pj and "createElement('picture')" in pj, "popup.js: slides must use a portrait picture on phones (picture/source)")
+ok("(max-width: 760px)" in pj and "<picture>" not in pj and "createElement('picture')" in pj, "popup.js: slides must use a portrait picture on phones (picture/source)")
 ok("position:fixed;inset:0;z-index:200" in pcss and "@media (prefers-reduced-motion:reduce)" in pcss and "@media (max-width:700px)" in pcss, "popup.css missing the pop-up styles / reduced-motion rule")
 pv = hashlib.md5(io.open(os.path.join(SITE, "assets", "js", "popup.js"), "rb").read() + io.open(os.path.join(SITE, "assets", "css", "popup.css"), "rb").read()).hexdigest()[:8]
 for k, s in SRC.items():
@@ -891,6 +892,18 @@ if _node:
             _r = subprocess.run([_node, "--check", _f], capture_output=True, text=True, encoding="utf-8", errors="replace")
             _why = next((x for x in _r.stderr.splitlines() if "Error" in x), "")
             ok(_r.returncode == 0, f"{_name}: JavaScript does not parse — {_why}")
+
+# ---- phone bottom bar + mobile.css (owner redesign Dec 2026): every public generated page has them; the sign-in pages have no bar ----
+_mv = hashlib.md5(io.open(os.path.join(SITE, "assets", "css", "mobile.css"), "rb").read()).hexdigest()[:8]
+_mc = read(os.path.join(SITE, "assets", "css", "mobile.css"))
+ok(".mbar{display:none}" in _mc and "@media (max-width:760px)" in _mc, "mobile.css: the bar must be hidden above 760px")
+for _k, _s in list(SRC.items()) + [(r, read(os.path.join(SITE, r.replace("/", os.sep)))) for r in ("game/index.html", "news/sync-2026/index.html")]:
+    ok(_s.count(f'<link rel="stylesheet" href="/assets/css/mobile.css?v={_mv}">') == 1, f"{_k}: mobile.css must be linked once with the current version (run tools/build_pages.py)")
+    _b = re.findall(r'<nav class="mbar".*?</nav>', _s, re.S)
+    ok(len(_b) == 1 and '<body class="hasbar">' in _s and re.findall(r'<a (?:class="ln" )?href="([^"]*)"', _b[0])[:4] == ["/", "/shop/", "/courses/", "/book/"]
+       and re.search(r'<a class="ln" href="https://line\.me/R/oaMessage/%40djlabsiam/\?[^"]+" rel="noopener">ทัก LINE</a>', _b[0]) is not None, f"{_k}: bottom bar (home / shop / courses / booking / LINE with a message)")
+for _r in ("member/index.html", "account/index.html", "book/index.html"):
+    ok('class="mbar"' not in read(os.path.join(SITE, _r.replace("/", os.sep))), f"{_r}: no bottom bar on the booking and sign-in pages")
 
 print(f"check_pages: {passes} passed, {len(fails)} failed · courses.json md5 {md5}")
 for f in fails:

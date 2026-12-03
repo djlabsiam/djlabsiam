@@ -524,7 +524,15 @@ GEAR_HERO = ('<div class="gear g-hero" data-gear data-drop data-speed=".06" data
              '<img src="/assets/img/gear-controller.webp" width="647" height="359" alt="" decoding="async"></div>')
 
 
-def shell(path, title, desc, body, robots=None, ld=None, script="", active="", css_extra="", head_extra="", bare=False, main_cls="pgm"):   # bare = no Meta Pixel and no pop-up (member sign-in page)
+def mbar(path, msg):
+    """phone bottom bar (≤760px, assets/css/mobile.css). THE one place that decides where its contact button goes (owner: LINE, message by page)."""
+    here = {A.home: "หน้าแรก", A.shop: "ร้าน", "/courses/": "คอร์ส"}
+    key = A.shop if path.startswith(A.shop) else "/courses/" if path.startswith(("/courses/", "/teachers/")) else path
+    links = "".join(f'<a href="{h}"{" aria-current=page" if h == key and h in here else ""}>{t}</a>' for h, t in ((A.home, "หน้าแรก"), (A.shop, "ร้าน"), ("/courses/", "คอร์ส"), ("/book/", "จองห้อง")))
+    return f'<nav class="mbar" aria-label="ทางลัด">{links}<a class="ln" href="{line_url(msg)}" rel="noopener">ทัก LINE</a></nav>\n'
+
+
+def shell(path, title, desc, body, robots=None, ld=None, script="", active="", css_extra="", head_extra="", bare=False, main_cls="pgm", line_msg="ขอคำแนะนำจาก DJ LAB SIAM"):   # bare = no Meta Pixel and no pop-up (member sign-in page)
     li = "".join(f'<a href="{h}"{" class=on aria-current=page" if k == active else ""}>{t}</a>' for t, h, k in NAV)
     strip = ('<div class="topbar"><div><span><b>ตัวแทนจำหน่ายอย่างเป็นทางการ</b> Pioneer DJ · AlphaTheta · NEO by OYAIDE</span>'
              '<span>Lido Connect ชั้น 2 สยามสแควร์ · เปิดทุกวัน 12:00–20:00</span></div></div>')
@@ -559,7 +567,8 @@ def shell(path, title, desc, body, robots=None, ld=None, script="", active="", c
             f'<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" href="/favicon-512.png" type="image/png" sizes="512x512">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
             f'<link rel="preload" href="/book/fonts/noto-sans-thai-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="preload" href="/book/fonts/noto-sans-thai-thai.woff2" as="font" type="font/woff2" crossorigin>\n'
-            f'<style>\n{minify_css(FONTS + TOKENS + CSS + css_extra)}\n</style>\n{head_extra}{ldj}\n</head>\n<body>\n{top}\n<main id="main" class="{main_cls}">{body}</main>\n{foot}\n{"" if bare else PIXEL_SCRIPT}'
+            f'<style>\n{minify_css(FONTS + TOKENS + CSS + css_extra)}\n</style>\n{head_extra}<link rel="stylesheet" href="/assets/css/mobile.css?v={asset_ver("assets/css/mobile.css")}">{ldj}\n</head>\n'
+            + ('<body>' if bare else '<body class="hasbar">') + f'\n{top}\n<main id="main" class="{main_cls}">{body}</main>\n{foot}\n{"" if bare else mbar(path, line_msg)}{"" if bare else PIXEL_SCRIPT}'
             f'{fader}<script src="/assets/js/decor.js" defer></script>\n{hdr_tag()}{"" if bare else popup_tag()}{script}</body>\n</html>\n')
 
 
@@ -682,7 +691,7 @@ def courses_page():
             f'ที่ DJ LAB SIAM สยามสแควร์') if SHARED_ALL else "คอร์สเรียน DJ ตัวต่อตัว ที่ DJ LAB SIAM สยามสแควร์"
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ_RENDERED]}]
-    return shell("/courses/", "คอร์สเรียน DJ ตัวต่อตัว — DJ LAB SIAM สยามสแควร์", desc, body, ld=ld, active="courses",
+    return shell("/courses/", "คอร์สเรียน DJ ตัวต่อตัว — DJ LAB SIAM สยามสแควร์", desc, body, ld=ld, active="courses", line_msg="ขอคำแนะนำเลือกคอร์ส",
                  script=CVID_JS if cvid else "", css_extra=CVID_CSS if cvid else "")
 
 
@@ -836,7 +845,7 @@ def teacher_page(t):
             f'<section class="others"><h2>อาจารย์ท่านอื่น</h2>{tiles(" s", True, exclude=name)}</section>')
     taught = ", ".join(teaches[name])
     return shell(f"/teachers/{s}/", f"{name} — อาจารย์ DJ LAB SIAM",
-                 f"{name} สอน {taught} แบบตัวต่อตัว ที่ DJ LAB SIAM สยามสแควร์", body, script=script, active="teachers",
+                 f"{name} สอน {taught} แบบตัวต่อตัว ที่ DJ LAB SIAM สยามสแควร์", body, script=script, active="teachers", line_msg="สนใจเรียนกับอาจารย์ " + name,
                  css_extra=PFS_CSS)
 
 
@@ -1122,7 +1131,7 @@ def news_page():
            "mainEntityOfPage": f"{ORIGIN}/news/sync-2026/"}]
     return shell("/news/sync-2026/", "เปิด SYNC! ลองมิกซ์เพลงครั้งแรกด้วย DJ Controller — DJ LAB SIAM x AlphaTheta",
                  "กิจกรรมฟรี 7–8 พ.ย. 2569 ที่ Siam Square One ทดลองมิกซ์เพลงด้วย DJ Controller DDJ-FLX2 และ DDJ-FLX4 มี DJ Instructor แนะนำทีละสเต็ป ไม่ต้องมีพื้นฐาน",
-                 body, ld=ld, css_extra=NEWS_CSS)
+                 body, ld=ld, css_extra=NEWS_CSS, line_msg="สนใจคอร์สเรียน DJ")
 
 
 # ───────── / (home) ─────────
@@ -1691,7 +1700,7 @@ def shop_page():
     js = SHOP_JS.replace("@@LOCAL3D@@", json.dumps({k: {"f": v["file"], "o": bool(v.get("override"))} for k, v in load(os.path.join(SITE, "data", "shop-3d.json"))["models"].items()})).replace("@@SETS@@", json.dumps([{k: x[k] for k in ("title", "mixer", "file", "items")} for x in sets], ensure_ascii=False)).replace("@@PAGES@@", json.dumps(PRODUCT_PATH if SHOP_CARD_LINKS else {})).replace("@@REST@@", rest).replace("@@KEY@@", key).replace("@@IMG@@", img).replace("@@M3@@", origin + "/storage/v1/object/public/product-3d/")
     desc = "Showroom อุปกรณ์ DJ ที่ DJ LAB SIAM พร้อมราคาจากระบบร้าน รวม VAT ตัวแทนจำหน่าย Pioneer DJ และ AlphaTheta อย่างเป็นทางการ"
     return shell(A.shop, "Showroom อุปกรณ์ DJ พร้อมราคา — DJ LAB SIAM", desc, body, robots=None if live else "noindex,follow",
-                 active="shop", script=js, css_extra=SHOP_CSS)
+                 active="shop", script=js, css_extra=SHOP_CSS, line_msg="สนใจอุปกรณ์ DJ ขอรุ่นและราคา")
 
 
 # ───────── /shop/<slug>/ product pages (owner 22 Nov 2026) ─────────
@@ -1970,7 +1979,7 @@ def product_page(sl, p):
             {"@type": "ListItem", "position": 3, "name": gl, "item": ORIGIN + "/shop/#catalog"}, {"@type": "ListItem", "position": 4, "name": name, "item": ORIGIN + path}]}
         he = (f'<link rel="stylesheet" href="/assets/css/shop-stage.css?v={asset_ver("assets/css/shop-stage.css")}">\n')
         sc_ = f'<script src="/assets/js/shop-stage.js?v={asset_ver("assets/js/shop-stage.js")}" defer></script>\n'
-        return shell(path, f"{name} {gl} {brand} ราคาและรายละเอียด — DJ LAB SIAM", desc, body, robots="noindex,follow", ld=[prod, crumbs], active="shop", script=js + sc_, css_extra=PROD_CSS_BASE, head_extra=he, main_cls="ap")
+        return shell(path, f"{name} {gl} {brand} ราคาและรายละเอียด — DJ LAB SIAM", desc, body, robots="noindex,follow", ld=[prod, crumbs], active="shop", script=js + sc_, css_extra=PROD_CSS_BASE, head_extra=he, main_cls="ap", line_msg=f"สนใจ {name}")
     top = (f'<div class="top3{vcls}"><div class="phead"><span class="br">{E(brand)} · {E(gl)}</span><h1>{E(name)}</h1></div>'
            f'<div class="pmedia"><div class="art">{figs}</div><div class="d3row" id="d3row" hidden></div></div>'
            f'<div class="pbuy">{SS.region(p, rows_p, A.shop)}</div>{vsec}</div>')
@@ -1982,7 +1991,7 @@ def product_page(sl, p):
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "หน้าแรก", "item": ORIGIN + "/"}, {"@type": "ListItem", "position": 2, "name": "SHOP", "item": ORIGIN + "/shop/"},
         {"@type": "ListItem", "position": 3, "name": gl, "item": ORIGIN + "/shop/#catalog"}, {"@type": "ListItem", "position": 4, "name": name, "item": ORIGIN + path}]}
-    return shell(path, f"{name} {gl} {brand} ราคาและรายละเอียด — DJ LAB SIAM", desc, body, robots="noindex,follow", ld=[prod, crumbs], active="shop", script=js, css_extra=PROD_CSS)
+    return shell(path, f"{name} {gl} {brand} ราคาและรายละเอียด — DJ LAB SIAM", desc, body, robots="noindex,follow", ld=[prod, crumbs], active="shop", script=js, css_extra=PROD_CSS, line_msg=f"สนใจ {name}")
 
 
 # ───────── /member/ (member sign-in · linked from the menu, noindex, no Meta Pixel, no pop-up) ─────────

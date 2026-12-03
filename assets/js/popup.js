@@ -1,5 +1,5 @@
 /* Full-page slide pop-up shown once per session, on the first page opened: the visitor must close it before the site behind it can be used.
-   On phones (≤700px) it is a compact sheet at the bottom of the screen instead: the page behind stays visible and usable.
+   On phones (≤760px) it is a low card above the bottom bar instead, shown after the visitor scrolls or about 4 seconds: the page behind stays visible and usable.
    Each slide is a full picture with its words and buttons floating on top of it. A tick box ("don't show again") hides it on later visits until something new is announced.
    Slides = promotions running today (database function bot_promotions: name + end date only, nothing else is read) + the items an admin lists in /data/popup.json.
    Every promotion gets a picture from "promoImages" (by promotion id, else "default"). Everything is written with textContent / setAttribute;
@@ -92,7 +92,7 @@
       var li = el('li', 'dpop-s'), m = el('figure', 'dpop-m'); li.setAttribute('aria-label', (i + 1) + ' จาก ' + slides.length); lis.push(li);
       if (s.pic) {
         var pc = document.createElement('picture'), im = document.createElement('img');
-        if (s.pic.m) { var so = document.createElement('source'); so.media = '(max-width: 700px)'; so.srcset = s.pic.m; pc.appendChild(so); }
+        if (s.pic.m) { var so = document.createElement('source'); so.media = '(max-width: 760px)'; so.srcset = s.pic.m; pc.appendChild(so); }
         im.src = s.pic.src; im.setAttribute('alt', s.pic.alt); im.decoding = 'async'; if (i) im.loading = 'lazy'; pc.appendChild(im); m.appendChild(pc);
       }
       if (s.bare) li.classList.add('bare');
@@ -145,7 +145,7 @@
       onClose(); setTimeout(function () { root.remove(); }, 350);
     }
     x.addEventListener('click', close); go.addEventListener('click', close); document.addEventListener('keydown', keys);
-    return { root: root, focus: function () { if (sheet) go.focus({ preventScroll: true }); else go.focus(); } };
+    return { root: root, focus: function () { if (!sheet) go.focus(); } };   // the phone card arrives while the visitor is reading: it must not take focus
   }
 
   // course, teacher and shop pages (product pages included) open straight away (owner 1 Dec 2026); nothing is marked as seen there
@@ -162,11 +162,11 @@
     var hidden = skipped();
     if (slides.every(function (s) { return hidden.indexOf(keyOf(s)) >= 0; })) return;   // ticked "don't show again" and nothing new since
     var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = S.src.replace(/popup\.js(\?.*)?$/, '../css/popup.css$1');
-    css.addEventListener('load', function () {
+    function show() {
       if (document.querySelector('.dpop')) return;
       markSeen();
       var before = document.activeElement, held = [], de = document.documentElement, prev = de.style.overflow,
-        sheet = matchMedia('(max-width: 700px)').matches;   // phone: a compact sheet at the bottom that leaves the page usable (no inert, no scroll lock)
+        sheet = matchMedia('(max-width: 760px)').matches;   // phone: a low card at the bottom that leaves the page usable (no inert, no scroll lock)
       var ui = build(slides, function () {   // give the page back
         held.forEach(function (n) { n.inert = false; }); de.style.overflow = prev;
         if (before && before.focus && document.contains(before)) try { before.focus(); } catch (e) { }
@@ -175,6 +175,13 @@
       if (!sheet) de.style.overflow = 'hidden';
       document.body.appendChild(ui.root);
       requestAnimationFrame(function () { requestAnimationFrame(function () { ui.root.classList.add('on'); ui.focus(); }); });
+    }
+    css.addEventListener('load', function () {
+      if (!matchMedia('(max-width: 760px)').matches) return show();
+      var t = setTimeout(go, 4000);   // phone: wait for a scroll or about 4 seconds
+      function go() { clearTimeout(t); window.removeEventListener('scroll', onScroll); show(); }
+      function onScroll() { if (window.scrollY > 200) go(); }
+      window.addEventListener('scroll', onScroll, { passive: true });
     });
     document.head.appendChild(css);
   }).catch(function () { });
