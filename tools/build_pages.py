@@ -1452,7 +1452,7 @@ def home_page():
             fh.write(txt)
         ver[rel] = hashlib.md5(txt.encode("utf-8")).hexdigest()[:8]
     return shell(A.home, title, desc, body, robots=None if live else "noindex,follow", ld=ld, active="",
-                 script='<script src="/assets/js/home.js?v=' + ver["assets/js/home.js"] + '" defer></script>\n',
+                 script='<script src="/assets/js/home.js?v=' + ver["assets/js/home.js"] + '" defer></script>\n' + f'<script src="/assets/js/mobile.js?v={asset_ver("assets/js/mobile.js")}" defer></script>' + chr(10),
                  head_extra='<link rel="stylesheet" href="/assets/css/home.css?v=' + ver["assets/css/home.css"] + '">\n')
 
 
@@ -1624,11 +1624,11 @@ function card(p){
 function chips(){Array.prototype.forEach.call(document.querySelectorAll('.schip[data-cat]'),function(c){var g=c.getAttribute('data-cat');
   c.hidden=g!=='all'&&!ROWS.some(function(p){return p.g===g})})}   /* a category with nothing to show has no button */
 function plain(s){return String(s).toLowerCase().replace(/[\s-]+/g,'')}   /* "ddj flx4" finds DDJ-FLX4 */
-function back(){if(!matchMedia('(max-width:760px)').matches)return;var d=count.getBoundingClientRect().top-184;if(d<0)scrollBy({top:d,behavior:'instant'})}   /* phone: after a filter change show the start of the new list */
+function back(){if(!matchMedia('(max-width:760px)').matches)return;var d=count.getBoundingClientRect().top-(matchMedia('(max-height:500px)').matches?76:184);if(d<0)scrollBy({top:d,behavior:'instant'})}   /* phone: after a filter change show the start of the new list */
 function render(){
   var k=plain(q),rows=ROWS.filter(function(p){return (cat==='all'||p.g===cat)&&(!only||p.in_stock)&&(!k||plain(p.name+' '+brand(p.brand)).indexOf(k)>=0)});
   rows.sort(function(a,b){return sort==='stock'?((b.in_stock?1:0)-(a.in_stock?1:0))||b.price-a.price:sort==='p-desc'?b.price-a.price:sort==='p-asc'?a.price-b.price:a.name.localeCompare(b.name)});
-  var list=rows.slice(0,shown);grid.textContent='';list.forEach(function(p){grid.appendChild(card(p))});
+  var list=rows.slice(0,shown);grid.classList.remove('wait');grid.textContent='';list.forEach(function(p){grid.appendChild(card(p))});
   count.textContent='แสดง '+list.length+' จาก '+rows.length+' รายการ';more.hidden=rows.length<=list.length;
   none.hidden=!(k&&ROWS.length&&!rows.length);if(!none.hidden){count.textContent='';
     none.firstChild.textContent='ไม่พบรุ่น "'+q.trim()+'" '+(only?'ในรายการที่มีของ':'ในรายการ')+' ลองคำอื่น หรือถามทีมงานทาง LINE @djlabsiam';
@@ -1644,10 +1644,10 @@ function fetchAll(off,acc){   /* the API returns at most 100 rows per request: r
   return fetch(REST+'?select=id,name,brand,category,bot_category,price,in_stock,image_path&price=gt.0&order=price.desc,id.asc&limit=100&offset='+off,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
   .then(function(d){if(!Array.isArray(d))throw new Error('bad');acc=acc.concat(d);return d.length<100||off>=900?acc:fetchAll(off+100,acc)})}
-function load(){count.textContent='กำลังโหลดรายการสินค้า…';
+function load(){grid.classList.add('wait');count.textContent='กำลังโหลดรายการสินค้า…';
   load3d().then(function(o){M3=o;return fetchAll(0,[])
   .then(function(d){if(!Array.isArray(d))throw new Error('bad');ROWS=d.filter(function(p){return p&&typeof p.name==='string'&&p.name&&Number(p.price)>0}).map(function(p){p.price=Number(p.price);p.g=group(p);return p});chips();render()})
-  })  .catch(function(){count.textContent='';var e=el('div','serr');e.setAttribute('role','alert');e.appendChild(el('p','','โหลดรายการสินค้าไม่สำเร็จ ลองใหม่อีกครั้ง หรือถามทีมงานทาง LINE @djlabsiam'));
+  })  .catch(function(){grid.classList.remove('wait');count.textContent='';var e=el('div','serr');e.setAttribute('role','alert');e.appendChild(el('p','','โหลดรายการสินค้าไม่สำเร็จ ลองใหม่อีกครั้ง หรือถามทีมงานทาง LINE @djlabsiam'));
     var r=el('button','btn sec sm','ลองใหม่');r.type='button';r.addEventListener('click',function(){e.remove();load()});e.appendChild(r);count.parentNode.insertBefore(e,grid)})}
 load();
 })();
@@ -1689,7 +1689,7 @@ def shop_page():
             f'<label>เรียงตาม <select id="ssort"><option value="stock">พร้อมขายก่อน</option><option value="p-desc">ราคาสูง → ต่ำ</option><option value="p-asc">ราคาต่ำ → สูง</option><option value="m">ชื่อรุ่น</option></select></label></div></div>'
             f'<p class="scount" id="scount" aria-live="polite"></p>'
             f'<div class="snone" id="snone" role="status" hidden><p></p><a class="btn pri sm" href="{LINE_ADD}" rel="noopener"><span class="dot"></span>ถามทาง LINE</a></div>'
-            f'<div class="sgrid" id="sgrid"></div>'
+            f'<div class="sgrid wait" id="sgrid"></div>'
             f'<div style="text-align:center;margin-top:24px"><button class="btn sec" id="smore" type="button" hidden>แสดงเพิ่ม</button></div>'
             f'<p class="snote">ราคารวม VAT 7% แล้ว เป็นราคาปกติที่ร้านใช้ ไม่รวมโปรโมชัน · สอบถามโปรโมชันและสต็อกล่าสุดทาง LINE @djlabsiam · '
             f'ภาพสินค้าบางรุ่นยังไม่มี จึงแสดงเป็นไอคอนประเภทเครื่อง</p></section>'
@@ -1702,7 +1702,7 @@ def shop_page():
     js = SHOP_JS.replace("@@LOCAL3D@@", json.dumps({k: {"f": v["file"], "o": bool(v.get("override"))} for k, v in load(os.path.join(SITE, "data", "shop-3d.json"))["models"].items()})).replace("@@SETS@@", json.dumps([{k: x[k] for k in ("title", "mixer", "file", "items")} for x in sets], ensure_ascii=False)).replace("@@PAGES@@", json.dumps(PRODUCT_PATH if SHOP_CARD_LINKS else {})).replace("@@REST@@", rest).replace("@@KEY@@", key).replace("@@IMG@@", img).replace("@@M3@@", origin + "/storage/v1/object/public/product-3d/")
     desc = "Showroom อุปกรณ์ DJ ที่ DJ LAB SIAM พร้อมราคาจากระบบร้าน รวม VAT ตัวแทนจำหน่าย Pioneer DJ และ AlphaTheta อย่างเป็นทางการ"
     return shell(A.shop, "Showroom อุปกรณ์ DJ พร้อมราคา — DJ LAB SIAM", desc, body, robots=None if live else "noindex,follow",
-                 active="shop", script=js, css_extra=SHOP_CSS, line_msg="สนใจอุปกรณ์ DJ ขอรุ่นและราคา")
+                 active="shop", script=js + f'<script src="/assets/js/mobile.js?v={asset_ver("assets/js/mobile.js")}" defer></script>' + chr(10), css_extra=SHOP_CSS, line_msg="สนใจอุปกรณ์ DJ ขอรุ่นและราคา")
 
 
 # ───────── /shop/<slug>/ product pages (owner 22 Nov 2026) ─────────

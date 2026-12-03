@@ -1,7 +1,23 @@
-/* /courses/ on phones (owner redesign Dec 2026): course details and the compare table start folded. The text stays in the page (desktop and search engines see all of it);
+/* Phones (≤760px): home section order and keyboard focus (both below), and on /courses/ the folding. (owner redesign Dec 2026): course details and the compare table start folded. The text stays in the page (desktop and search engines see all of it);
    these buttons and the folding only have an effect inside the ≤760px rules of assets/css/mobile.css. */
 (function () {
   document.documentElement.classList.add('cfold');
+  var phone = matchMedia('(max-width: 760px)');
+  /* home: assets/css/mobile.css shows the sections in another order on phones; move them the same way so Tab and screen readers follow what is seen */
+  var main = document.querySelector('main'), original = main && document.getElementById('demo') ? [].slice.call(main.children) : null, moved = false;
+  function reorder() {
+    if (!original || (!phone.matches && !moved)) return;
+    var list = original.slice();
+    if (phone.matches) list.sort(function (a, b) { return getComputedStyle(a).order - getComputedStyle(b).order; });
+    list.forEach(function (n) { main.appendChild(n); });
+    moved = phone.matches;
+  }
+  reorder();
+  phone.addEventListener('change', reorder);
+  /* sideways rows (shop categories, teachers): a focused item half off the screen is scrolled fully into view */
+  document.addEventListener('focusin', function (e) {
+    if (phone.matches && e.target.closest('.schips,#teachers .tiles')) e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
   var n = 0;
   function set(b, box, on) { box.classList.toggle('open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.textContent = on ? b.dataset.hide : b.dataset.show; }
   function fold(box, label, hide, after) {
