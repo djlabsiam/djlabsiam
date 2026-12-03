@@ -1,6 +1,6 @@
 /* Phone layout (≤760px), owner's redesign Dec 2026. Hand-written source, linked by tools/build_pages.py after the page CSS.
    Everything above 760px must look exactly as before: only the "hidden on desktop" line below applies there. */
-.mbar{display:none}
+.mbar,.hgo{display:none}
 
 @media (max-width:760px){
   /* ── whole site ── */
@@ -14,5 +14,55 @@
   .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:60px;padding:0 2px;font:700 13px/1.3 var(--font-family-display);text-align:center;text-decoration:none;color:var(--text-primary)}
   .mbar a[aria-current]{color:var(--brand-base);box-shadow:inset 0 3px 0 var(--brand-base)}
   .mbar a.ln{background:var(--brand-base);color:#fff}
-  .mbar a.ln .dot{width:9px;height:9px}
+  body.hasbar .foot-cta{display:none}   /* same invitation + LINE button: the bar is always there */
+  body.hasbar .rackband{padding-top:16px}
+
+  /* ── home ── order on phones: demo, invite, shop 3D, practice room, game, shows, news, visit, FAQ, closing (the page source keeps the desktop order) */
+  main:has(>#demo){display:flex;flex-direction:column}
+  main:has(>#demo)>section{padding-top:24px}
+  main>#demo{order:1;padding-top:16px!important}
+  main>#invite{order:2;margin-top:24px}
+  main>#shop3d{order:3}
+  main>#practice{order:4}
+  main>#gamemember{order:5}
+  main>#podcast{order:6}
+  main>#news{order:7}
+  main>.hsec-visit{order:8}
+  main>#faq{order:9}
+  main>#demo~.endcta{order:10}
+  #demo .hbadge{margin-bottom:8px;padding:6px 12px;font-size:13px}
+  #demo .dm-head h1{font-size:32px;margin-bottom:0}
+  .hgo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:46px 0 14px}
+  .hgo a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:4px;font:700 16px/1.3 var(--font-family-display);text-align:center;text-decoration:none;color:var(--text-primary);background:#fff;border:1.5px solid var(--text-primary);border-radius:14px}
+  .hgo a:active{background:var(--text-primary);color:#fff}
+  #demo .dm-cta-top,#demo .dm-body>.cta{display:none}   /* the same two buttons: LINE is in the bottom bar, courses is a door above */
+  #demo .dm-lead{margin-top:16px}
+  #demo .dm-steps{grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;overscroll-behavior-x:contain}
+  #demo .dm-st{scroll-snap-align:start}
+  #demo .dm-skip{display:none}   /* the cards no longer stack, so there is little to skip */
+  #demo .dm-stage.pin .dm-deck{width:min(100%,calc((100svh - 274px) * .7024))}   /* pinned deck + keys stay above the bottom bar */
+  #demo .dm-ask{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  #invite .dm-inv-in{padding:28px 20px}
+  #invite h2{font-size:26px}
+  #shop3d .h3d{gap:14px}
+  #shop3d .h3d-t{gap:10px}
+  #shop3d .h3d-t p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:15px}
+  #shop3d .h3d-t ul{display:none}
+  #shop3d .h3d-s{aspect-ratio:2/1}
+  #podcast .hlive,#podcast .hpod{padding:18px;gap:12px}
+  #podcast h2{font-size:22px}
+  #podcast .hl-t p{display:none}
+  #gamemember .hgm-c .hgm-v{aspect-ratio:2/1}
+  #gamemember .in{padding:18px;gap:10px}
+  #podcast .acts{gap:8px}
+  #podcast .acts .btn{min-height:44px;padding:4px 14px;font-size:14px}
+  #news .hgm-c{grid-template-columns:104px minmax(0,1fr);align-items:center}
+  #news .hgm-c .hgm-v{aspect-ratio:auto;align-self:stretch;min-height:104px}
+  #news .hgm-c .in{padding:12px 14px;gap:6px}
+  #news h2{font-size:16px}
+  #news .in>p{display:none}
+  #news .btn{min-height:44px;padding:4px 14px;font-size:14px}
+  #news small{font-size:13px}
+  .hsec-visit .ph{aspect-ratio:2/1;overflow:hidden}
+  .hsec-visit .ph img{width:100%;height:100%;object-fit:cover}
 }

@@ -133,6 +133,7 @@ def section_html(line_btn_html):
         '<button type="button" class="lab dm-stick usb hintp" id="dm-stick" aria-label="DJ LAB" aria-describedby="dm-stick-hint"><span>DJ LAB</span><i class="dm-plug" aria-hidden="true"></i>'
         '<em class="dm-tip" aria-hidden="true"><svg class="dm-arr" viewBox="0 0 36 16" width="36" height="16"><path d="M34 8H6M12 2L5 8l7 6" fill="none" stroke="#DD464C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="แตะเพื่อเสียบ"></span></em></button></h1>'
         '<span class="vh" id="dm-stick-hint">แฟลชไดรฟ์ USB แตะเพื่อเสียบเข้า CDJ</span>'
+        '<nav class="hgo" aria-label="ไปที่">' + "".join(f'<a href="{h}">{t}</a>' for h, t in (("/shop/", "ร้าน"), ("/courses/", "คอร์ส"), ("/book/", "ห้องซ้อม"), ("/game/", "เกม"), ("/member/", "สมาชิก"), ("/content/", "วิดีโอ"))) + '</nav>'
         f'<div class="cta dm-cta-top">{line_btn_html}<a class="btn sec" href="/courses/">ดูคอร์สเรียน</a></div></div>'
         '<div class="dm-stage" id="dm-stage">'
         + deck_html() +

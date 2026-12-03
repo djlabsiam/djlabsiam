@@ -242,6 +242,8 @@ if "home" in SRC:
     _lh = lambda m: re.findall(r'href="(https://line\.me/[^"]+)"', m.group(1)) if m else []
     ok(len(_lh(_ct)) == 1 and _lh(_ct) == _lh(_cb), "home: the LINE button above the demo (phone) must exist and use the same link as the one under the demo")
     ok(hs.index('dm-cta-top"') < hs.index('id="dm-stage"'), "home: the phone LINE button must come before the demo stage")
+    _hg = re.search(r'<nav class="hgo" aria-label="ไปที่">(.*?)</nav>', hs, re.S)   # phone: six equal doors under the headline (redesign Dec 2026)
+    ok(_hg is not None and re.findall(r'<a href="([^"]+)">', _hg.group(1)) == ["/shop/", "/courses/", "/book/", "/game/", "/member/", "/content/"] and hs.index('class="hgo"') < hs.index('id="dm-stage"'), "home: six doors (shop, courses, room, game, member, videos) before the demo")
     _ak = re.search(r'<div class="dm-ask" id="dm-ask" hidden><p>(.*?)</p>(.*?)</div>', hs, re.S)   # invite after the first stage of the demo
     ok(_ak is not None and _ak.group(1) == "อยากเล่นแบบนี้? ทัก LINE" and 'href="https://line.me/' in _ak.group(2), "home: demo invite (#dm-ask) must read exactly 'อยากเล่นแบบนี้? ทัก LINE' and carry the LINE button")
     _h1 = re.search(r'<h1>.*?</h1>', hs, re.S)   # the headline's own name must not include the "tap to plug in" hint
@@ -896,7 +898,7 @@ if _node:
 # ---- phone bottom bar + mobile.css (owner redesign Dec 2026): every public generated page has them; the sign-in pages have no bar ----
 _mv = hashlib.md5(io.open(os.path.join(SITE, "assets", "css", "mobile.css"), "rb").read()).hexdigest()[:8]
 _mc = read(os.path.join(SITE, "assets", "css", "mobile.css"))
-ok(".mbar{display:none}" in _mc and "@media (max-width:760px)" in _mc, "mobile.css: the bar must be hidden above 760px")
+ok(re.search(r"^\.mbar(,[.\w-]+)*\{display:none\}$", _mc, re.M) is not None and "@media (max-width:760px)" in _mc, "mobile.css: the bar must be hidden above 760px")
 for _k, _s in list(SRC.items()) + [(r, read(os.path.join(SITE, r.replace("/", os.sep)))) for r in ("game/index.html", "news/sync-2026/index.html")]:
     ok(_s.count(f'<link rel="stylesheet" href="/assets/css/mobile.css?v={_mv}">') == 1, f"{_k}: mobile.css must be linked once with the current version (run tools/build_pages.py)")
     _b = re.findall(r'<nav class="mbar".*?</nav>', _s, re.S)
