@@ -24,8 +24,10 @@
         var a = el('a', ''), d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.endDate || '');
         a.href = 'https://line.me/R/oaMessage/%40djlabsiam/?' + encodeURIComponent('สนใจโปร ' + name);
         a.rel = 'noopener';
-        a.appendChild(el('b', name));
-        if (d) a.appendChild(el('span', 'ถึง ' + (+d[3]) + ' ' + MONTH[+d[2] - 1] + ' ' + (+d[1] + 543)));
+        // a trailing "(… month …)" in the name repeats the end date shown below it; the LINE message keeps the full name so the shop knows which promotion
+        var shown = d ? name.replace(/\s*\([^()]*(?:ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)[^()]*\)\s*$/, '') : name;
+        a.appendChild(el('b', shown || name));
+        a.appendChild(el('span', (d ? 'ถึง ' + (+d[3]) + ' ' + MONTH[+d[2] - 1] + ' ' + (+d[1] + 543) + ' · ' : '') + 'ถามโปรทาง LINE ›'));
         box.appendChild(a);
       }).catch(function () { });
   }

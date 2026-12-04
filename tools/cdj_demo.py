@@ -130,7 +130,7 @@ def section_html(line_btn_html, phone_html=""):   # phone_html: the home page's 
         f'<section class="hero dm{" mh" if phone_html else ""}" id="demo" aria-label="ลองเล่น CDJ-3000X">'
         '<div class="dm-in"><div class="dm-head">'
         '<span class="hbadge"><i></i>ตัวแทนจำหน่ายอย่างเป็นทางการ · Lido Connect สยามสแควร์</span>'
-        + ('<h1>ซื้อ เรียน ซ้อม พร้อม DJ ในที่เดียวกับ ' if phone_html else '<h1>ลองเล่น CDJ-3000X ') +
+        + ('<h1>ซื้อ เรียน ซ้อม พร้อม DJ ในที่เดียวกับ ' if phone_html else '<h1>ลองเล่น <span style="white-space:nowrap">CDJ-3000X</span> ') +
         '<button type="button" class="lab dm-stick usb hintp" id="dm-stick" aria-label="DJ LAB" aria-describedby="dm-stick-hint"><span>DJ LAB</span><i class="dm-plug" aria-hidden="true"></i>'
         '<em class="dm-tip" aria-hidden="true"><svg class="dm-arr" viewBox="0 0 36 16" width="36" height="16"><path d="M34 8H6M12 2L5 8l7 6" fill="none" stroke="#DD464C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="แตะเพื่อเสียบ"></span></em></button></h1>'
         '<span class="vh" id="dm-stick-hint">แฟลชไดรฟ์ USB แตะเพื่อเสียบเข้า CDJ</span>'

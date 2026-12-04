@@ -36,6 +36,6 @@ var L=JSON.parse(v.getAttribute('data-list')||'[]'),i=0,rm=window.matchMedia&&ma
 function go(n){i=(n+L.length)%L.length;v.src=L[i];if(!rm){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
 v.muted=true;v.addEventListener('ended',function(){go(i+1)});go(0);
 if('IntersectionObserver' in window&&!rm)new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}).observe(v)})();
-</script><script src="/assets/js/mobile.js?v=8e73b057" defer></script>
+</script><script src="/assets/js/mobile.js?v=1a8cda6a" defer></script>
 </body>
 </html>
