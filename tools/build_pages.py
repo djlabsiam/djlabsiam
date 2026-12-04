@@ -696,7 +696,7 @@ def courses_page():
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ_RENDERED]}]
     return shell("/courses/", "คอร์สเรียน DJ ตัวต่อตัว — DJ LAB SIAM สยามสแควร์", desc, body, ld=ld, active="courses", line_msg="ขอคำแนะนำเลือกคอร์ส",
-                 script=(CVID_JS if cvid else "") + f'<script src="/assets/js/mobile.js?v={asset_ver("assets/js/mobile.js")}" defer></script>\n', css_extra=CVID_CSS if cvid else "", head_extra="<script>document.documentElement.classList.add('cfold');if(location.hash=='#compare')document.documentElement.classList.add('copen')</script>" + chr(10))
+                 script=(CVID_JS if cvid else "") + f'<script src="/assets/js/mobile.js?v={asset_ver("assets/js/mobile.js")}" defer></script>\n', css_extra=CVID_CSS if cvid else "", head_extra="<script>document.documentElement.classList.add('cfold');if(location.hash=='#compare')document.documentElement.classList.add('copen')</script><script>addEventListener('load',function(){if(!document.querySelector('.cmore'))document.documentElement.classList.remove('cfold','copen')})</script>" + chr(10))
 
 
 # the chooser's short labels: my own abbreviation of each audience text (the owner sees them in the wording list); falls back to the full audience text
