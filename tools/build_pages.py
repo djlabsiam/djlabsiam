@@ -696,7 +696,7 @@ def courses_page():
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ_RENDERED]}]
     return shell("/courses/", "คอร์สเรียน DJ ตัวต่อตัว — DJ LAB SIAM สยามสแควร์", desc, body, ld=ld, active="courses", line_msg="ขอคำแนะนำเลือกคอร์ส",
-                 script=(CVID_JS if cvid else "") + f'<script src="/assets/js/mobile.js?v={asset_ver("assets/js/mobile.js")}" defer></script>\n', css_extra=CVID_CSS if cvid else "")
+                 script=(CVID_JS if cvid else "") + f'<script src="/assets/js/mobile.js?v={asset_ver("assets/js/mobile.js")}" defer></script>\n', css_extra=CVID_CSS if cvid else "", head_extra="<script>document.documentElement.classList.add('cfold');if(location.hash=='#compare')document.documentElement.classList.add('copen')</script>" + chr(10))
 
 
 # the chooser's short labels: my own abbreviation of each audience text (the owner sees them in the wording list); falls back to the full audience text
@@ -1407,13 +1407,17 @@ def home_phone_html():
     cards = "".join(f'<a class="mc" href="{h}"><img src="{src}" width="{w}" height="{ht}" alt="" loading="lazy" decoding="async"><span><b>{E(t)}</b><small>{E(d)}</small></span></a>'
                     for h, src, w, ht, t, d in (
                         (A.shop, "/assets/img/home-shop-800.webp", 800, 600, "ซื้ออุปกรณ์", "Pioneer DJ · AlphaTheta"),
-                        ("/courses/", "/assets/img/course-photo-basic-dj-480.webp", 480, 320, "เรียนตัวต่อตัว", learn),
+                        ("/courses/", "/assets/img/course-photo-basic-dj-800.webp", 800, 533, "เรียนตัวต่อตัว", learn),
                         ("/book/", PRACTICE_POSTER, 1280, 720, "ห้องซ้อม", "จองผ่านเว็บได้เลย")))
     api, key = book_backend()
     api = api.split("/rest/v1/")[0] + "/rest/v1/rpc/bot_promotions"
     return (f'<nav class="mcards" aria-label="ซื้อ เรียน ซ้อม">{cards}</nav>'
             f'<div class="mpromo" data-rpc="{api}" data-key="{key}"></div>'
             '<a class="mdemo" href="/demo/cdj-3000x/"><span><b>ลองเล่น CDJ-3000X</b><small>เสียบ USB เลือกเพลง เล่นได้ในหน้าเว็บ</small></span><i aria-hidden="true">›</i></a>')
+
+
+DEMO_SHORT_JS = ("<script>document.getElementById('dm-stick').addEventListener('click',function(){if(matchMedia('(max-height:500px)').matches)"
+                 "setTimeout(function(){document.getElementById('dm-deck').scrollIntoView({block:'start',behavior:'instant'})},2600)})</script>" + chr(10))
 
 
 def demo_page():
@@ -1423,7 +1427,7 @@ def demo_page():
             cdj_demo.invite_html(line_btn("อยากเริ่มเรียน DJ ที่ DJ LAB SIAM", "ทัก LINE ถามคอร์ส"), len(TEACHERS)))
     return shell("/demo/cdj-3000x/", "ลองเล่น CDJ-3000X — DJ LAB SIAM", "ลองเล่นเครื่อง CDJ-3000X ในหน้าเว็บ เสียบ USB เลือกแนวเพลง แล้วทำตามคำแนะนำ",
                  body, robots="noindex,follow",
-                 script=f'<script src="/assets/js/home.js?v={asset_ver("assets/js/home.js")}" defer></script>' + chr(10),
+                 script=f'<script src="/assets/js/home.js?v={asset_ver("assets/js/home.js")}" defer></script>' + chr(10) + DEMO_SHORT_JS,
                  head_extra=f'<link rel="stylesheet" href="/assets/css/home.css?v={asset_ver("assets/css/home.css")}">' + chr(10))
 
 

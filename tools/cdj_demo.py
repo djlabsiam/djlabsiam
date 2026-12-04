@@ -130,7 +130,7 @@ def section_html(line_btn_html, phone_html=""):   # phone_html: the home page's 
         f'<section class="hero dm{" mh" if phone_html else ""}" id="demo" aria-label="ลองเล่น CDJ-3000X">'
         '<div class="dm-in"><div class="dm-head">'
         '<span class="hbadge"><i></i>ตัวแทนจำหน่ายอย่างเป็นทางการ · Lido Connect สยามสแควร์</span>'
-        '<h1>ซื้อ เรียน ซ้อม พร้อม DJ ในที่เดียวกับ '
+        + ('<h1>ซื้อ เรียน ซ้อม พร้อม DJ ในที่เดียวกับ ' if phone_html else '<h1>ลองเล่น CDJ-3000X ') +
         '<button type="button" class="lab dm-stick usb hintp" id="dm-stick" aria-label="DJ LAB" aria-describedby="dm-stick-hint"><span>DJ LAB</span><i class="dm-plug" aria-hidden="true"></i>'
         '<em class="dm-tip" aria-hidden="true"><svg class="dm-arr" viewBox="0 0 36 16" width="36" height="16"><path d="M34 8H6M12 2L5 8l7 6" fill="none" stroke="#DD464C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="แตะเพื่อเสียบ"></span></em></button></h1>'
         '<span class="vh" id="dm-stick-hint">แฟลชไดรฟ์ USB แตะเพื่อเสียบเข้า CDJ</span>'
@@ -369,6 +369,7 @@ var GS=[
   {k:'tnext',tip:'เพลงถัดไป',t:'TRACK SEARCH',d:'กดปุ่ม ► เพื่อเปลี่ยนไปเพลงถัดไปในรายการ (◄ ก่อนหน้า) ลองฟังอีกแนวหนึ่ง',done:function(){return F.next}},
   {k:'back',sq:1,tip:'กด BACK',t:'BACK · กลับไปเลือกเพลง',d:'กดเพื่อกลับหน้ารายการเพลง (เพลงที่เล่นอยู่ไม่หยุด) — ครบทุกฟังก์ชันหลักแล้ว ลองเล่นอิสระได้เลย',done:function(){return F.back}}
 ];
+if(window.matchMedia&&matchMedia('(pointer: coarse)').matches)GS[0].d=GS[0].d.replace('เลื่อนล้อเมาส์บนปุ่ม หรือลากขึ้น-ลง','ลากขึ้น-ลงบนปุ่ม');
 function hideGuide(){info.hidden=true;ind.hidden=true;shown=-1}
 function placeCard(k,side){
   var t=btn(k),d=deck.getBoundingClientRect(),r=t.getBoundingClientRect();if(!r.width)return;

@@ -47,6 +47,7 @@ var GS=[
   {k:'tnext',tip:'เพลงถัดไป',t:'TRACK SEARCH',d:'กดปุ่ม ► เพื่อเปลี่ยนไปเพลงถัดไปในรายการ (◄ ก่อนหน้า) ลองฟังอีกแนวหนึ่ง',done:function(){return F.next}},
   {k:'back',sq:1,tip:'กด BACK',t:'BACK · กลับไปเลือกเพลง',d:'กดเพื่อกลับหน้ารายการเพลง (เพลงที่เล่นอยู่ไม่หยุด) — ครบทุกฟังก์ชันหลักแล้ว ลองเล่นอิสระได้เลย',done:function(){return F.back}}
 ];
+if(window.matchMedia&&matchMedia('(pointer: coarse)').matches)GS[0].d=GS[0].d.replace('เลื่อนล้อเมาส์บนปุ่ม หรือลากขึ้น-ลง','ลากขึ้น-ลงบนปุ่ม');
 function hideGuide(){info.hidden=true;ind.hidden=true;shown=-1}
 function placeCard(k,side){
   var t=btn(k),d=deck.getBoundingClientRect(),r=t.getBoundingClientRect();if(!r.width)return;

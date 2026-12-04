@@ -31,16 +31,19 @@
   main>#demo.mh{padding-top:12px!important}
   #demo .hbadge{margin-bottom:8px;padding:6px 12px;font-size:14px}
   .dm.mh .dm-head h1{font-size:28px;margin-bottom:12px;max-width:none}
-  .mcards{display:grid;gap:8px}
-  .mc{display:grid;grid-template-columns:42% minmax(0,1fr);gap:12px;align-items:center;height:104px;overflow:hidden;color:var(--text-primary);text-decoration:none;background:#fff;border:1.5px solid var(--text-primary);border-radius:14px}
-  .mc img{width:100%;height:101px;object-fit:cover}
-  .mc span{display:grid;gap:2px;padding-right:8px}
-  .mc b{font:700 19px/1.35 var(--font-family-display)}
-  .mc small{font-size:14px;line-height:1.4;color:var(--text-secondary)}
-  .mpromo{display:block;height:48px;margin-top:12px}   /* height held from the start: the line arriving does not move the page */
-  .mpromo a{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;background:var(--brand-base);color:#fff;font-size:14px;text-decoration:none}
-  .mpromo b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .mpromo span{flex:none}
+  .mcards{display:grid;gap:8px}   /* three picture cards; their height follows the screen so all three stay above the bottom bar */
+  .mc{position:relative;display:block;height:clamp(104px,calc((100svh - 306px) / 3),168px);overflow:hidden;color:#fff;text-decoration:none;background:#0F0F0F;border-radius:14px}
+  .mc img{width:100%;height:100%;object-fit:cover}
+  .mc:nth-child(1) img{object-position:50% 62%}
+  .mc:nth-child(2) img{object-position:50% 35%}
+  .mc:nth-child(3) img{object-position:50% 45%}
+  .mc span{position:absolute;left:0;right:0;bottom:0;display:grid;padding:28px 14px 8px;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.74) 60%,rgba(0,0,0,0))}
+  .mc b{font:700 19px/1.3 var(--font-family-display);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .mc small{font-size:14px;line-height:1.35;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .mpromo{display:block;height:68px;margin-top:12px}   /* height held from the start: the line arriving does not move the page */
+  .mpromo a{display:grid;align-content:center;gap:0;height:68px;padding:0 14px;border:1.5px solid var(--brand-base);border-radius:12px;background:#FDF0F0;color:var(--text-primary);font-size:14px;line-height:1.3;text-decoration:none}
+  .mpromo b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .mpromo span{color:var(--brand-base);font-weight:600}
   .mdemo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:10px 16px;min-height:64px;border-radius:14px;background:#0F0F0F;color:#fff;text-decoration:none}
   .mdemo span{display:grid}
   .mdemo b{font:700 17px/1.4 var(--font-family-display)}
@@ -60,14 +63,15 @@
   #demo .dm-st{scroll-snap-align:start}
   #demo .dm-st small{font-size:14px}
   @media (min-height:501px){#demo .dm-stage.pin .dm-deck{width:min(100%,calc((100svh - 274px) * .7024))}}   /* pinned deck + keys stay above the bottom bar */
-  @media (max-height:500px){#demo .dm-stage.pin{position:static}#demo .dm-deck,#demo .dm-stage.pin .dm-deck{width:min(100%,420px)}}   /* landscape: a full-size deck that scrolls with the page */
+  #demo:not(.mh) .dm-skip{display:none}
+  @media (max-height:500px){#demo .dm-stage.pin{position:static}#demo .dm-deck,#demo .dm-stage.pin .dm-deck{width:min(100%,420px);scroll-margin-top:-18px}#demo .dm-keys:not([hidden]){position:sticky;bottom:62px;z-index:9;margin:0;background:#fff;padding:2px 0}#demo .dm-keys button{min-height:44px}}   /* landscape: a full-size deck that scrolls with the page */
   #demo .dm-ask{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
   #invite .dm-inv-in{padding:28px 20px}
   #invite h2{font-size:26px}
   .dback{width:max-content}
 
   main .d3-n{font-size:14px}
-  @media (max-width:340px){.mc{height:90px}.mc img{height:87px}.dm.mh .dm-head h1{font-size:24px}}
+  @media (max-width:340px){.dm.mh .dm-head h1{font-size:24px}}
 
   /* ── shop ── short head, sticky category row + search, two cards across from 360px */
   .shead{padding-top:20px!important}
@@ -125,7 +129,10 @@
   .course .cmore+*{margin-top:14px}
   .cfold .course:not(.open) .c-b>*:not(.cmore),.cfold .course:not(.open) .c-c,.cfold .course:not(.open) .cimg,.cfold .course:not(.open) .spec>.s1,.cfold .course:not(.open) .spec>.s2,.cfold .course:not(.open) .plus{display:none}
   #compare .cmore{margin-top:12px}
-  .cfold #compare:not(.open)>*:not(h2):not(.cmore){display:none}
+  .cfold:not(.copen) #compare:not(.open)>*:not(h2):not(.cmore){display:none}
+  /* room for the fold buttons before the script adds them, so a link to a section further down does not jump */
+  .cfold .course .c-b:not(:has(.cmore))::before{content:"";display:block;height:48px}
+  .cfold #compare:not(:has(.cmore))>h2{margin-bottom:60px}
   #teachers .tiles{display:grid;grid-auto-flow:column;grid-auto-columns:40%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:8px}
   #teachers .tile{scroll-snap-align:start}
 

@@ -64,7 +64,7 @@
   var cmp = document.getElementById('compare');
   if (!cmp) return;
   var cb = fold(cmp, 'ดูตารางเทียบคอร์ส', 'ซ่อนตารางเทียบ', cmp.querySelector('h2'));
-  function open() { set(cb, cmp, true); }
+  function open() { set(cb, cmp, true); document.documentElement.classList.remove('copen'); }
   if (location.hash === '#compare') open();
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href="#compare"]')) open(); });
   window.addEventListener('hashchange', function () { if (location.hash === '#compare') open(); });
