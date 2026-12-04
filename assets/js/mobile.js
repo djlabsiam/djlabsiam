@@ -1,21 +1,47 @@
-/* Phones (≤760px): home section order and keyboard focus (both below), and on /courses/ the folding. (owner redesign Dec 2026): course details and the compare table start folded. The text stays in the page (desktop and search engines see all of it);
+/* Phones (≤760px): home promotion line, keyboard focus in sideways rows, and on /courses/ the folding and extra questions. (owner redesign Dec 2026): course details and the compare table start folded. The text stays in the page (desktop and search engines see all of it);
    these buttons and the folding only have an effect inside the ≤760px rules of assets/css/mobile.css. */
 (function () {
   document.documentElement.classList.add('cfold');
   var phone = matchMedia('(max-width: 760px)');
-  /* home: assets/css/mobile.css shows the sections in another order on phones; move them the same way so Tab and screen readers follow what is seen */
-  var main = document.querySelector('main'), original = main && document.getElementById('demo') ? [].slice.call(main.children) : null, moved = false;
-  function reorder() {
-    if (!original || (!phone.matches && !moved)) return;
-    var list = original.slice();
-    if (phone.matches) list.sort(function (a, b) { return getComputedStyle(a).order - getComputedStyle(b).order; });
-    var f = document.activeElement, held = f && main.contains(f);   // moving a section drops its focus: give it back and keep it on screen
-    list.forEach(function (n) { main.appendChild(n); });
-    if (held) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center', behavior: 'instant' }); }
-    moved = phone.matches;
+  /* home on phones has no demo: the USB stick in the headline is only a label there */
+  var stick = document.getElementById('dm-stick');
+  function plain() { if (stick && document.querySelector('.dm.mh')) stick.disabled = phone.matches; }
+  plain();
+  phone.addEventListener('change', plain);
+  /* one promotion line: name + end date from the same public function the desktop pop-up uses; nothing running or a failed read = nothing shown */
+  var box = document.querySelector('.mpromo'), asked = false;
+  var MONTH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  function el(t, x) { var e = document.createElement(t); e.textContent = x; return e; }
+  function promo() {
+    if (!box || asked || !phone.matches) return;
+    asked = true;
+    var key = box.dataset.key;
+    fetch(box.dataset.rpc, { method: 'POST', headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (list) {
+        var p = Array.isArray(list) && list[0], name = p && typeof p.name === 'string' ? p.name.trim() : '';
+        if (!name || name.length > 140) return;
+        var a = el('a', ''), d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.endDate || '');
+        a.href = 'https://line.me/R/oaMessage/%40djlabsiam/?' + encodeURIComponent('สนใจโปร ' + name);
+        a.rel = 'noopener';
+        a.appendChild(el('b', name));
+        if (d) a.appendChild(el('span', 'ถึง ' + (+d[3]) + ' ' + MONTH[+d[2] - 1] + ' ' + (+d[1] + 543)));
+        box.appendChild(a);
+      }).catch(function () { });
   }
-  reorder();
-  phone.addEventListener('change', reorder);
+  promo();
+  phone.addEventListener('change', promo);
+  /* /courses/: home-page questions that this page does not already answer (read from the home page, so the words live in one place) */
+  var qs = document.querySelector('article.course') && document.querySelector('#faq .qs');
+  if (qs && phone.matches) {
+    fetch('/').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+      var have = [].map.call(qs.querySelectorAll('summary'), function (n) { return n.textContent; });
+      [].forEach.call(new DOMParser().parseFromString(t, 'text/html').querySelectorAll('#faq details'), function (q) {
+        if (have.indexOf(q.querySelector('summary').textContent) >= 0) return;
+        var c = document.importNode(q, true); c.open = false; qs.appendChild(c);
+      });
+    }).catch(function () { });
+  }
   /* sideways rows (shop categories, teachers): a focused item half off the screen is scrolled fully into view */
   document.addEventListener('focusin', function (e) {
     if (phone.matches && e.target.closest('.schips,#teachers .tiles')) e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });

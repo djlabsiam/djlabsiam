@@ -242,8 +242,8 @@ if "home" in SRC:
     _lh = lambda m: re.findall(r'href="(https://line\.me/[^"]+)"', m.group(1)) if m else []
     ok(len(_lh(_ct)) == 1 and _lh(_ct) == _lh(_cb), "home: the LINE button above the demo (phone) must exist and use the same link as the one under the demo")
     ok(hs.index('dm-cta-top"') < hs.index('id="dm-stage"'), "home: the phone LINE button must come before the demo stage")
-    _hg = re.search(r'<nav class="hgo" aria-label="ไปที่">(.*?)</nav>', hs, re.S)   # phone: six equal doors under the headline (redesign Dec 2026)
-    ok(_hg is not None and re.findall(r'<a href="([^"]+)">', _hg.group(1)) == ["/shop/", "/courses/", "/book/", "/game/", "/member/", "/content/"] and hs.index('class="hgo"') < hs.index('id="dm-stage"'), "home: six doors (shop, courses, room, game, member, videos) before the demo")
+    _hg = re.search(r'<nav class="mcards"[^>]*>(.*?)</nav>', hs, re.S)   # phone: three equal picture cards under the headline (owner 4 Dec 2026)
+    ok(_hg is not None and re.findall(r'<a class="mc" href="([^"]+)">', _hg.group(1)) == ["/shop/", "/courses/", "/book/"] and _hg.group(1).count("<img") == 3 and 'class="mpromo" data-rpc="https://' in hs and 'href="/demo/cdj-3000x/"' in hs and 'media="(max-width:760px)" srcset="data:image/gif' in hs, "home (phone): three picture cards, the promotion line, the demo link, and the device photo not fetched on phones")
     _ak = re.search(r'<div class="dm-ask" id="dm-ask" hidden><p>(.*?)</p>(.*?)</div>', hs, re.S)   # invite after the first stage of the demo
     ok(_ak is not None and _ak.group(1) == "อยากเล่นแบบนี้? ทัก LINE" and 'href="https://line.me/' in _ak.group(2), "home: demo invite (#dm-ask) must read exactly 'อยากเล่นแบบนี้? ทัก LINE' and carry the LINE button")
     _h1 = re.search(r'<h1>.*?</h1>', hs, re.S)   # the headline's own name must not include the "tap to plug in" hint
@@ -252,7 +252,7 @@ if "home" in SRC:
     ok("a[href^=tel]{display:inline-block;padding:10px 0;margin:-10px 0}" in _hc, "home: the phone links in the visit block lost their ≥44px tap area")
     _eq = "สนใจอุปกรณ์ DJ ของ DJ LAB SIAM"   # equipment vs course LINE buttons are separate: pre-filled message lives in the link only
     _ln = lambda frag: [(urllib.parse.unquote(m.group(1)), html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()) for m in re.finditer(r'<a [^>]*href="https://line\.me/R/oaMessage/%40djlabsiam/\?([^"]+)"[^>]*>(.*?)</a>', frag, re.S)]
-    _dm = re.search(r'<section class="hero dm".*?</section>', hs, re.S)
+    _dm = re.search(r'<section class="hero dm(?: mh)?".*?</section>', hs, re.S)
     _dml = _ln(_dm.group(0)) if _dm else []
     ok(len(_dml) >= 3 and all(m == _eq and "คอร์ส" not in m and "คอร์ส" not in l and "อุปกรณ์" in l for m, l in _dml), f"home: every LINE button in the demo must carry the equipment-only message {_eq!r} and an equipment label (no 'คอร์ส') — found {_dml}")
     _sh = re.search(r'<section class="hsec" id="shop3d">.*?</section>', hs, re.S)
@@ -469,14 +469,14 @@ ok("textContent" in pj and "a.protocol === 'https:'" in pj and "!a.username && !
 ok("/^[A-Za-z0-9_-]{1,60}\\.(webp|jpg|png)$/" in pj and "'/assets/img/popup/'" in pj, "popup.js: slide images must come only from /assets/img/popup/ with a plain file name")
 ok("sessionStorage" in pj and "prefers-reduced-motion" in pj and "e.key === 'Escape'" in pj and "e.key !== 'Tab'" in pj, "popup.js: once-per-session, reduced-motion, Esc and focus-trap handling must stay")
 ok("aria-modal" in pj and ".inert = true" in pj and "de.style.overflow = 'hidden'" in pj and "n.inert = false" in pj, "popup.js: the pop-up is a full-page gate — aria-modal, inert page behind it, scroll lock, and everything given back on close")
-ok("sheet = matchMedia('(max-width: 760px)').matches" in pj and "if (!sheet) [].slice.call(document.body.children)" in pj and "if (!sheet) de.style.overflow = 'hidden'" in pj and "aria-modal', sheet ? 'false' : 'true'" in pj, "popup.js: on phones the pop-up is a sheet that must not make the page inert or lock its scroll (the desktop gate stays)")
+ok("sheet = matchMedia('(max-width: 700px)').matches" in pj and "if (!sheet) [].slice.call(document.body.children)" in pj and "if (!sheet) de.style.overflow = 'hidden'" in pj and "aria-modal', sheet ? 'false' : 'true'" in pj, "popup.js: on phones the pop-up is a sheet that must not make the page inert or lock its scroll (the desktop gate stays)")
 _sh = pcss[pcss.find("/* phone sheet"):]
-ok(".dpop.sheet{" in _sh and "pointer-events:none" in _sh and "max-height:150px" in _sh and "@media (max-width:760px)" in _sh and "100dvh" not in _sh, "popup.css: the phone sheet must leave the page behind it touchable and stay a low card of at most 150px above the bottom bar (never full-screen; owner redesign Dec 2026)")
+ok(".dpop.sheet{" in _sh and "pointer-events:none" in _sh and "max-height:45dvh" in _sh and "@media (max-width:700px)" in _sh and "100dvh" not in _sh, "popup.css: the phone sheet must leave the page behind it touchable and stay within 45% of the screen (never full-screen)")
 ok(r"/^\/book\//.test(location.pathname)" in pj, "popup.js must stay off /book/")
-ok("window.innerHeight > 700 ? setTimeout(go, 4000) : 0" in pj and "window.scrollY > 200" in pj and "if (!sheet) go.focus();" in pj, "popup.js: on phones the card must wait for a scroll or ~4 seconds and must not take focus")
 ok(not re.search(r"฿|baht|promoPrice|regularPrice|\.products|\.conditions|\.gift|gifts|\.price", pj), "popup.js must not read or show prices, products, gifts or conditions of a promotion (owner: name + end date only)")
 ok("pic(images[typeof p.id === 'string' ? p.id : '']) || pic(images['default'])" in pj, "popup.js: every promotion slide must get its own picture (by promotion id) or the default picture")
 ok("str(p.name, 140)" in pj and "str(it.title, 90)" in pj, "popup.js: promotion names from the database allow 140 characters (long names are real), admin titles 90")
+ok("if (matchMedia('(max-width: 760px)').matches) return;" in pj, "popup: phones have no pop-up (owner 4 Dec 2026: one promotion line on the home page instead)")
 ok("localStorage.setItem(SKIP" in pj and "localStorage.removeItem(SKIP)" in pj and "hidden.indexOf(keyOf(s)) >= 0" in pj and "ไม่ต้องแสดงอีกในครั้งต่อไป" in pj, "popup.js: the 'don't show again' tick must remember the slides seen and show the pop-up again when a slide is new")
 ok("facebook.com/plugins/video.php?href=" in pj and "pl.addEventListener('click', function () { playVideo(i, false); })" in pj and "FBEMBED.test(it.embed)" in pj and "s.autoplay) playVideo(i, true)" in pj, "popup.js: a Facebook video is embedded only after a press (or muted when the admin sets autoplay), and only for a valid facebook.com video address")
 ok("ไม่เรียกข้อมูลใดจาก Facebook" not in pj and "ก่อนกดเล่น หน้านี้ไม่เรียก" not in pj, "popup.js: must not claim the page calls nothing from Facebook before a press (the Meta Pixel runs on every page) — say only that the Facebook player loads on press")
@@ -898,7 +898,7 @@ if _node:
 # ---- phone bottom bar + mobile.css (owner redesign Dec 2026): every public generated page has them; the sign-in pages have no bar ----
 _mv = hashlib.md5(io.open(os.path.join(SITE, "assets", "css", "mobile.css"), "rb").read()).hexdigest()[:8]
 _mc = read(os.path.join(SITE, "assets", "css", "mobile.css"))
-ok(re.search(r"^\.mbar(,[.\w-]+)*\{display:none\}$", _mc, re.M) is not None and "@media (max-width:760px)" in _mc, "mobile.css: the bar must be hidden above 760px")
+ok(re.search(r"^\.mbar(,[.\w -]+)*\{display:none\}$", _mc, re.M) is not None and "@media (max-width:760px)" in _mc, "mobile.css: the bar must be hidden above 760px")
 for _k, _s in list(SRC.items()) + [(r, read(os.path.join(SITE, r.replace("/", os.sep)))) for r in ("game/index.html", "news/sync-2026/index.html")]:
     ok(_s.count(f'<link rel="stylesheet" href="/assets/css/mobile.css?v={_mv}">') == 1, f"{_k}: mobile.css must be linked once with the current version (run tools/build_pages.py)")
     _b = re.findall(r'<nav class="mbar".*?</nav>', _s, re.S)

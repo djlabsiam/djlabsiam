@@ -78,7 +78,7 @@ def _hs_html():
     return "".join(out)
 
 
-def deck_html():
+def deck_html(lazy_on_phone=False):
     sx, sy, sw, sh = SCREEN
     sl, st = _pct(sx, sy)
     ul, ut = _pct(*USB_SLOT)
@@ -88,7 +88,8 @@ def deck_html():
     knob_l, knob_t = _pct(1028, 533)
     return (
         '<div class="dm-deck" id="dm-deck">'
-        f'<img class="dm-img" src="/assets/img/cdj-full.webp" width="{DW}" height="{DH}" alt="Pioneer DJ CDJ-3000X มุมมองด้านบน ลองเล่นได้ในหน้านี้" decoding="async" fetchpriority="high">'
+        + ('<picture><source media="(max-width:760px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">' if lazy_on_phone else '') +
+        f'<img class="dm-img" src="/assets/img/cdj-full.webp" width="{DW}" height="{DH}" alt="Pioneer DJ CDJ-3000X มุมมองด้านบน ลองเล่นได้ในหน้านี้" decoding="async" fetchpriority="high">' + ('</picture>' if lazy_on_phone else '') +
         f'<div class="dm-scr m-nomedia" id="dm-scr" style="left:{sl:.2f}%;top:{st:.2f}%;width:{sw / DW * 100:.2f}%;height:{sh / DH * 100:.2f}%">'
         '<div class="dm-nm"><b>NO MEDIA</b><span>เสียบ USB ที่ช่อง USB 1 เพื่อเริ่ม</span></div>'
         '<div class="dm-bw"><div class="dm-bh"><b>BROWSE</b><span>USB 1 · DJ LAB DEMO</span><em id="dm-cnt">1/5</em></div>'
@@ -122,21 +123,21 @@ EDU = [  # (tag, title, text) — the left column: why learning DJ matters
 ]
 
 
-def section_html(line_btn_html):
+def section_html(line_btn_html, phone_html=""):   # phone_html: the home page's phone block (cards / promo / demo link); "" = the demo's own page
     steps = "".join(f'<li class="dm-st"><small>{_h.escape(g)}</small><b>{_h.escape(t)}</b><p>{_h.escape(d)}</p></li>'
                     for g, t, d in EDU)
     return (
-        '<section class="hero dm" id="demo" aria-label="ลองเล่น CDJ-3000X">'
+        f'<section class="hero dm{" mh" if phone_html else ""}" id="demo" aria-label="ลองเล่น CDJ-3000X">'
         '<div class="dm-in"><div class="dm-head">'
         '<span class="hbadge"><i></i>ตัวแทนจำหน่ายอย่างเป็นทางการ · Lido Connect สยามสแควร์</span>'
         '<h1>ซื้อ เรียน ซ้อม พร้อม DJ ในที่เดียวกับ '
         '<button type="button" class="lab dm-stick usb hintp" id="dm-stick" aria-label="DJ LAB" aria-describedby="dm-stick-hint"><span>DJ LAB</span><i class="dm-plug" aria-hidden="true"></i>'
         '<em class="dm-tip" aria-hidden="true"><svg class="dm-arr" viewBox="0 0 36 16" width="36" height="16"><path d="M34 8H6M12 2L5 8l7 6" fill="none" stroke="#DD464C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="แตะเพื่อเสียบ"></span></em></button></h1>'
         '<span class="vh" id="dm-stick-hint">แฟลชไดรฟ์ USB แตะเพื่อเสียบเข้า CDJ</span>'
-        '<nav class="hgo" aria-label="ไปที่">' + "".join(f'<a href="{h}">{t}</a>' for h, t in (("/shop/", "ร้านอุปกรณ์"), ("/courses/", "คอร์สเรียน"), ("/book/", "ห้องซ้อม"), ("/game/", "เกม"), ("/member/", "สมาชิก"), ("/content/", "วิดีโอ"))) + '</nav>'
+        + phone_html +
         f'<div class="cta dm-cta-top">{line_btn_html}<a class="btn sec" href="/courses/">ดูคอร์สเรียน</a></div></div>'
         '<div class="dm-stage" id="dm-stage">'
-        + deck_html() +
+        + deck_html(lazy_on_phone=bool(phone_html)) +
         '<div class="dm-keys" id="dm-keys" role="group" aria-label="ปุ่มหลักของเครื่อง" hidden>'
         + "".join(f'<button type="button" data-key="{k}">{t}</button>' for k, t in (("play", "PLAY / PAUSE"), ("cue", "CUE"), ("sync", "BEAT SYNC"), ("loop4", "BEAT LOOP 4"))) +
         '</div>'
@@ -208,6 +209,7 @@ CSS = r"""
 .dm-fly .dm-tip{display:none!important}
 .dm-deck{position:relative;width:min(100%,calc((100svh - 150px) * .7024));aspect-ratio:800/1139;container-type:inline-size;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 26px 30px rgba(15,15,15,.32))}
 .dm-img{display:block;width:100%;height:100%;pointer-events:none}
+.dm-deck>picture{display:contents}
 .dm-scr{position:absolute;background:#05070A;color:#E8ECF2;overflow:hidden;font-family:var(--font-family-body)}
 .dm-nm,.dm-bw{position:absolute;inset:0;display:none}
 .m-nomedia .dm-nm{display:grid;place-content:center;gap:1.4cqw;text-align:center}

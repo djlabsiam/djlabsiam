@@ -524,6 +524,9 @@ GEAR_HERO = ('<div class="gear g-hero" data-gear data-drop data-speed=".06" data
              '<img src="/assets/img/gear-controller.webp" width="647" height="359" alt="" decoding="async"></div>')
 
 
+PHONE_LINKS = '<a class="pm" href="/demo/cdj-3000x/">ลองเล่น CDJ-3000X</a><a class="pm" href="/news/sync-2026/">ข่าว SYNC!</a>'   # shown ≤760px only
+
+
 def mbar(path, msg):
     """phone bottom bar (≤760px, assets/css/mobile.css). THE one place that decides where its contact button goes (owner: LINE, message by page)."""
     here = {A.home: "หน้าแรก", A.shop: "ร้าน", "/courses/": "คอร์ส"}
@@ -542,7 +545,7 @@ def shell(path, title, desc, body, robots=None, ld=None, script="", active="", c
            f'<nav class="tnav" aria-label="เมนูหลัก">{li}</nav>'
            f'<a class="btn pri sm" href="{LINE_ADD}" rel="noopener"><span class="dot"></span><span class="lw">ติดต่อ </span>LINE</a>'
            f'<a class="btn mem sm{" on" if active == "member" else ""}" href="/member/"{" aria-current=page" if active == "member" else ""}>{PERSON}<span class="mn">สมาชิก</span></a>'
-           f'<details class="mnav"><summary>เมนู</summary><nav aria-label="เมนูหลักบนมือถือ">{li}</nav></details>'
+           f'<details class="mnav"><summary>เมนู</summary><nav aria-label="เมนูหลักบนมือถือ">{li}{"" if bare else PHONE_LINKS}</nav></details>'
            f'<span class="xf" aria-hidden="true"><i></i></span></header>')
     foot = ('<footer class="foot"><div class="foot-in">'
             '<div class="foot-cta"><b>อยากได้เครื่อง หรืออยากเริ่มเรียน ทักมาคุยได้เลย</b>'
@@ -1398,6 +1401,32 @@ def news_card_html():
             '<small>ภาพ: Mahajak / AlphaTheta</small></div></article></div></section>')
 
 
+def home_phone_html():
+    """Phone home (≤760px, owner 4 Dec 2026): three equal picture cards, one promotion line, a link to the CDJ demo page. Hidden on wider screens by mobile.css."""
+    learn = f'คอร์สไทย {F0["price"]} / {F0["learn"]}' + chr(160) + 'ชม.' if SHARED_ALL else "ทุกคอร์สเรียนตัวต่อตัว"
+    cards = "".join(f'<a class="mc" href="{h}"><img src="{src}" width="{w}" height="{ht}" alt="" loading="lazy" decoding="async"><span><b>{E(t)}</b><small>{E(d)}</small></span></a>'
+                    for h, src, w, ht, t, d in (
+                        (A.shop, "/assets/img/home-shop-800.webp", 800, 600, "ซื้ออุปกรณ์", "Pioneer DJ · AlphaTheta"),
+                        ("/courses/", "/assets/img/course-photo-basic-dj-480.webp", 480, 320, "เรียนตัวต่อตัว", learn),
+                        ("/book/", PRACTICE_POSTER, 1280, 720, "ห้องซ้อม", "จองผ่านเว็บได้เลย")))
+    api, key = book_backend()
+    api = api.split("/rest/v1/")[0] + "/rest/v1/rpc/bot_promotions"
+    return (f'<nav class="mcards" aria-label="ซื้อ เรียน ซ้อม">{cards}</nav>'
+            f'<div class="mpromo" data-rpc="{api}" data-key="{key}"></div>'
+            '<a class="mdemo" href="/demo/cdj-3000x/"><span><b>ลองเล่น CDJ-3000X</b><small>เสียบ USB เลือกเพลง เล่นได้ในหน้าเว็บ</small></span><i aria-hidden="true">›</i></a>')
+
+
+def demo_page():
+    """The CDJ demo on its own page (phones reach it from the home card and the menu)."""
+    body = ('<a class="dback" href="/">‹ กลับหน้าแรก</a>' +
+            cdj_demo.section_html(line_btn(EQUIP_MSG, "ทัก LINE ถามราคาอุปกรณ์")) +
+            cdj_demo.invite_html(line_btn("อยากเริ่มเรียน DJ ที่ DJ LAB SIAM", "ทัก LINE ถามคอร์ส"), len(TEACHERS)))
+    return shell("/demo/cdj-3000x/", "ลองเล่น CDJ-3000X — DJ LAB SIAM", "ลองเล่นเครื่อง CDJ-3000X ในหน้าเว็บ เสียบ USB เลือกแนวเพลง แล้วทำตามคำแนะนำ",
+                 body, robots="noindex,follow",
+                 script=f'<script src="/assets/js/home.js?v={asset_ver("assets/js/home.js")}" defer></script>' + chr(10),
+                 head_extra=f'<link rel="stylesheet" href="/assets/css/home.css?v={asset_ver("assets/css/home.css")}">' + chr(10))
+
+
 def home_page():
     live = A.home == "/"
     pairs = home_faq_pairs()
@@ -1405,7 +1434,7 @@ def home_page():
     pod = next(x for x in PROGRAMS if x["name"] == "DJ LAB Podcast")
     pod_btns = "".join(f'<a class="btn {"pri" if i == 0 else "sec"}" href="{E(x["url"])}" target="_blank" rel="noopener">{E(x["label"])} {ic("ext", 18)}</a>' for i, x in enumerate(LISTEN))
     body = (
-        cdj_demo.section_html(line_btn(EQUIP_MSG, "ทัก LINE ถามราคาอุปกรณ์")) +
+        cdj_demo.section_html(line_btn(EQUIP_MSG, "ทัก LINE ถามราคาอุปกรณ์"), home_phone_html()) +
         news_card_html() +
         cdj_demo.invite_html(line_btn("อยากเริ่มเรียน DJ ที่ DJ LAB SIAM", "ทัก LINE ถามคอร์ส"), len(TEACHERS)) +
         practice_html() +
@@ -1452,7 +1481,7 @@ def home_page():
             fh.write(txt)
         ver[rel] = hashlib.md5(txt.encode("utf-8")).hexdigest()[:8]
     return shell(A.home, title, desc, body, robots=None if live else "noindex,follow", ld=ld, active="",
-                 script='<script src="/assets/js/home.js?v=' + ver["assets/js/home.js"] + '" defer></script>\n' + f'<script src="/assets/js/mobile.js?v={asset_ver("assets/js/mobile.js")}" defer></script>' + chr(10),
+                 script="<script>(function(){var m=matchMedia('(max-width:760px)'),done=0;function go(){if(done||m.matches)return;done=1;var s=document.createElement('script');s.src='/assets/js/home.js?v=" + ver["assets/js/home.js"] + "';document.body.appendChild(s)}go();m.addEventListener('change',go)})();</script>" + chr(10) + f'<script src="/assets/js/mobile.js?v={asset_ver("assets/js/mobile.js")}" defer></script>' + chr(10),
                  head_extra='<link rel="stylesheet" href="/assets/css/home.css?v=' + ver["assets/css/home.css"] + '">\n')
 
 
@@ -2524,6 +2553,7 @@ made.append(write("/member/", member_page()))
 made.append(write("/account/", account_page()))
 made.append(write("/game/", game_page()))
 made.append(write(A.home, home_page()))
+made.append(write("/demo/cdj-3000x/", demo_page()))   # after the home page: it links the home.js / home.css written there
 made.append(write(A.shop, shop_page()))
 for _sl, _p in SHOP_PRODUCTS.items():
     made.append(write(f"{A.shop}{_sl}/", product_page(_sl, _p)))

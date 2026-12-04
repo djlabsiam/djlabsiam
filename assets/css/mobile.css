@@ -1,12 +1,15 @@
 /* Phone layout (≤760px), owner's redesign Dec 2026. Hand-written source, linked by tools/build_pages.py after the page CSS.
    Everything above 760px must look exactly as before: only the "hidden on desktop" line below applies there. */
-.mbar,.hgo,.cmore{display:none}
+.mbar,.mcards,.mpromo,.mdemo,.cmore,.mnav nav a.pm{display:none}
+.dback{display:inline-block;margin:8px 24px 0;font-weight:700;color:var(--text-primary)}
 
 @media (max-width:760px){
   /* ── whole site ── */
   .topbar{font-size:14px;line-height:1.35}
   .topbar>div{padding:2px 12px}
-  .xf{left:11px;right:11px}   /* the scroll knob (22px) stays inside the screen at both ends */
+  .xf i{display:none}   /* no red scroll knob under the header on phones */
+  .mnav nav a.pm{display:flex}
+  body:has(.dm,#catalog,.courses) .topbar{display:none}
   body.hasbar{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
   html{scroll-padding-bottom:76px}
   .mnav nav{max-height:calc(100svh - 170px);overflow-y:auto;overscroll-behavior:contain}   /* every menu item reachable above the bottom bar */
@@ -21,64 +24,50 @@
   body.hasbar .rackband{padding-top:16px}
   body.hasbar .ap-pin{height:calc(100svh - 144px - env(safe-area-inset-bottom,0px))}   /* story page stage ends above the bar */
 
-  body:has(#demo) .topbar{display:none}   /* the badge under the headline says the same */
-
-  /* ── home ── order on phones: demo, invite, shop 3D, practice room, game, shows, news, visit, FAQ, closing (the page source keeps the desktop order) */
-  main:has(>#demo){display:flex;flex-direction:column;reading-flow:flex-visual}   /* Tab follows what is seen where the browser supports it */
-  main:has(>#demo)>section{padding-top:24px}
-  main>#demo{order:1;padding-top:16px!important}
-  main>#invite{order:2;margin-top:24px}
-  main>#shop3d{order:3}
-  main>#practice{order:4}
-  main>#gamemember{order:5}
-  main>#podcast{order:6}
-  main>#news{order:7}
-  main>.hsec-visit{order:8}
-  main>#faq{order:9}
-  main>#demo~.endcta{order:10}
+  /* ── home ── headline, three picture cards, one promotion line, the demo link, the shop's address (the other sections are reached from the menu) */
+  main:has(>.dm.mh)>section:not(.dm):not(.hsec-visit){display:none}
+  .dm.mh .dm-stage,.dm.mh .dm-body,.dm.mh .dm-cta-top,.dm.mh .dm-tip,.dm.mh .dm-plug{display:none}
+  .dm.mh .dm-stick{pointer-events:none;animation:none;margin-right:0}
+  main>#demo.mh{padding-top:12px!important}
   #demo .hbadge{margin-bottom:8px;padding:6px 12px;font-size:14px}
-  #demo .dm-head h1{font-size:32px;margin-bottom:0}
-  .hgo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:46px 0 14px}
-  .hgo a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:4px;font:700 16px/1.3 var(--font-family-display);text-align:center;text-decoration:none;color:var(--text-primary);background:#fff;border:1.5px solid var(--text-primary);border-radius:14px}
-  .hgo a:active{background:var(--text-primary);color:#fff}
-  #demo .dm-cta-top,#demo .dm-body>.cta{display:none}   /* the same two buttons: LINE is in the bottom bar, courses is a door above */
-  #demo .dm-lead{margin-top:16px}
-  #demo .dm-steps{grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;overscroll-behavior-x:contain}
-  #demo .dm-st{scroll-snap-align:start}
-  #demo .dm-skip{display:none}   /* the cards no longer stack, so there is little to skip */
-  @media (min-height:501px){#demo .dm-stage.pin .dm-deck{width:min(100%,calc((100svh - 274px) * .7024))}}   /* pinned deck + keys stay above the bottom bar; not on short landscape screens, where it would shrink to nothing */
-  #demo .dm-ask{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
-  #invite .dm-inv-in{padding:28px 20px}
-  #invite h2{font-size:26px}
-  #shop3d .h3d{gap:14px}
-  #shop3d .h3d-t{gap:10px}
-  #shop3d .h3d-t p{font-size:15px}
-  #shop3d .h3d-t ul{display:none}
-  #shop3d .h3d-s{aspect-ratio:2/1}
-  #podcast .hlive,#podcast .hpod{padding:18px;gap:12px}
-  #podcast h2{font-size:20px}
-  #podcast .hlp{gap:0}   /* Sunday Live + Podcast read as one low block; the cover pictures are on /content/ */
-  #podcast .cov{display:none}
-  #podcast .hlive{border-radius:var(--radius-lg) var(--radius-lg) 0 0}
-  #podcast .hpod{border-radius:0 0 var(--radius-lg) var(--radius-lg)}
-  #podcast .hp-t p{font-size:14px}
-  #podcast .hl-t p{display:none}
-  #gamemember .hgm-c .hgm-v{aspect-ratio:2/1}
-  #gamemember .in{padding:18px;gap:10px}
-  #podcast .acts{gap:8px}
-  #podcast .acts .btn{min-height:44px;padding:4px 14px;font-size:14px}
-  #news .hgm-c{grid-template-columns:104px minmax(0,1fr);align-items:center}
-  #news .hgm-c .hgm-v{aspect-ratio:auto;align-self:stretch;min-height:104px}
-  #news .hgm-c .in{padding:12px 14px;gap:6px}
-  #news h2{font-size:16px}
-  #news .in>p{display:none}
-  #news .btn{min-height:44px;padding:4px 14px;font-size:14px}
-  #news small{font-size:14px}
+  .dm.mh .dm-head h1{font-size:28px;margin-bottom:12px;max-width:none}
+  .mcards{display:grid;gap:8px}
+  .mc{display:grid;grid-template-columns:42% minmax(0,1fr);gap:12px;align-items:center;height:104px;overflow:hidden;color:var(--text-primary);text-decoration:none;background:#fff;border:1.5px solid var(--text-primary);border-radius:14px}
+  .mc img{width:100%;height:101px;object-fit:cover}
+  .mc span{display:grid;gap:2px;padding-right:8px}
+  .mc b{font:700 19px/1.35 var(--font-family-display)}
+  .mc small{font-size:14px;line-height:1.4;color:var(--text-secondary)}
+  .mpromo{display:block;height:48px;margin-top:12px}   /* height held from the start: the line arriving does not move the page */
+  .mpromo a{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;background:var(--brand-base);color:#fff;font-size:14px;text-decoration:none}
+  .mpromo b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mpromo span{flex:none}
+  .mdemo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:10px 16px;min-height:64px;border-radius:14px;background:#0F0F0F;color:#fff;text-decoration:none}
+  .mdemo span{display:grid}
+  .mdemo b{font:700 17px/1.4 var(--font-family-display)}
+  .mdemo small{font-size:14px;color:#D8D6CF}
+  .mdemo i{font:700 28px/1 var(--font-family-display);font-style:normal}
   .hsec-visit .ph{aspect-ratio:2/1;overflow:hidden}
   .hsec-visit .ph img{width:100%;height:100%;object-fit:cover}
 
-  #demo .dm-st small,main:has(>#demo) .tag,main:has(>#demo) .cap{font-size:14px}
+  /* ── the demo's own page ── */
+  .dback{display:flex;align-items:center;min-height:44px;margin:4px 12px 0;font:700 15px/1.3 var(--font-family-display);color:var(--text-primary)}
+  #demo:not(.mh){padding-top:8px!important}
+  #demo:not(.mh) .dm-head h1{font-size:28px;margin-bottom:48px}
+  #demo .hbadge{margin-top:0}
+  #demo .dm-cta-top,#demo .dm-body>.cta{display:none}   /* the LINE button is in the bottom bar */
+  #demo .dm-lead{margin-top:16px}
+  #demo .dm-steps{grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;overscroll-behavior-x:contain}
+  #demo .dm-st{scroll-snap-align:start}
+  #demo .dm-st small{font-size:14px}
+  @media (min-height:501px){#demo .dm-stage.pin .dm-deck{width:min(100%,calc((100svh - 274px) * .7024))}}   /* pinned deck + keys stay above the bottom bar */
+  @media (max-height:500px){#demo .dm-stage.pin{position:static}#demo .dm-deck,#demo .dm-stage.pin .dm-deck{width:min(100%,420px)}}   /* landscape: a full-size deck that scrolls with the page */
+  #demo .dm-ask{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  #invite .dm-inv-in{padding:28px 20px}
+  #invite h2{font-size:26px}
+  .dback{width:max-content}
+
   main .d3-n{font-size:14px}
+  @media (max-width:340px){.mc{height:90px}.mc img{height:87px}.dm.mh .dm-head h1{font-size:24px}}
 
   /* ── shop ── short head, sticky category row + search, two cards across from 360px */
   .shead{padding-top:20px!important}
@@ -106,7 +95,7 @@
   #catalog .pc .pr{font-size:18px}
   #catalog .pc .bwrap,#catalog .pc .acts3{padding-top:8px;display:block}
   #catalog .pc .bwrap .btn.pri{width:100%;min-height:44px;padding:4px 6px;gap:6px;font-size:14px}
-  #catalog .pc .acts3 button{position:absolute;top:6px;right:6px;min-width:56px;min-height:44px;padding:0 10px;font-size:14px;box-shadow:0 2px 8px rgba(15,15,15,.18)}   /* "view 3D" sits on the picture */
+  #catalog .pc .acts3 button{position:absolute;top:6px;right:6px;min-width:60px;min-height:44px;padding:0 8px;font-size:14px;border:solid transparent;border-width:8px 4px;background:rgba(255,255,255,.94) padding-box;box-shadow:none}   /* "view 3D" sits on the picture: 28px to the eye, 44px to the finger */
   .s3d{padding-top:24px!important}
 
   #catalog .sgrid.wait:empty{min-height:100vh}   /* room held while the list loads, so what follows does not jump */
@@ -134,7 +123,7 @@
   .course .buy{margin-top:10px}
   .course .pre{margin-bottom:10px;padding:10px 14px;font-size:15px}
   .course .cmore+*{margin-top:14px}
-  .cfold .course:not(.open) .c-b>*:not(.pre):not(.cmore),.cfold .course:not(.open) .c-c{display:none}
+  .cfold .course:not(.open) .c-b>*:not(.cmore),.cfold .course:not(.open) .c-c,.cfold .course:not(.open) .cimg,.cfold .course:not(.open) .spec>.s1,.cfold .course:not(.open) .spec>.s2,.cfold .course:not(.open) .plus{display:none}
   #compare .cmore{margin-top:12px}
   .cfold #compare:not(.open)>*:not(h2):not(.cmore){display:none}
   #teachers .tiles{display:grid;grid-auto-flow:column;grid-auto-columns:40%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:8px}
