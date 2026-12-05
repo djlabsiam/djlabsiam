@@ -1637,9 +1637,9 @@ function fit(im){
       if(Math.max(Math.abs(D[t]-bg[0]),Math.abs(D[t+1]-bg[1]),Math.abs(D[t+2]-bg[2]))>90){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}}
     if(x1<0)return;var bu=(x1-x0+1)/w,bv=(y1-y0+1)/h;if(bu*bv<.04)return;
     var r=W/H,wd0=Math.min(1,.75*r),wd=Math.min(.88/bu,.66*r/bv,wd0*3);if(wd<wd0*1.06)return;
-    var hd=wd/r,cu=(x0+x1+1)/2/w,cv=(y0+y1+1)/2/h,s=im.style;
-    s.inset='auto';s.padding='0';s.maxWidth='none';s.objectFit='fill';
-    s.width=(wd*100)+'%';s.height=(hd/.75*100)+'%';s.left=((.5-cu*wd)*100)+'%';s.top=((.375-cv*hd)/.75*100)+'%'}
+    var cu=(x0+x1+1)/2/w,cv=(y0+y1+1)/2/h,s=im.style;   /* height stays auto: the picture keeps its own proportions in a 4:3 or a square frame */
+    s.inset='auto';s.padding='0';s.maxWidth='none';
+    s.width=(wd*100)+'%';s.height='auto';s.left=s.top='50%';s.transform='translate('+(-cu*100)+'%,'+(-cv*100)+'%)'}
   catch(e){}}
 function card(p){
   var a=el('article','pc'),art=el('div','art'),ok=typeof p.image_path==='string'&&/^[A-Za-z0-9._\/-]{5,200}$/.test(p.image_path)&&p.image_path.indexOf('..')<0;
