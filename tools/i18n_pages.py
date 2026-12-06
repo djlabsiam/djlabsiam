@@ -48,6 +48,9 @@ def alts_of(page, live):
 
 I18N_CSS = r"""
 html[lang=ja]{--font-family-body:'Noto Sans Thai',Prompt,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;--font-family-display:Prompt,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif}
+.mbar a{white-space:nowrap}
+html[lang=en] .mbar a{font-size:13px}
+html[lang=ja] .mbar a{font-size:12px}
 html[lang=ja] body{line-break:strict;overflow-wrap:anywhere}
 html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3{word-break:auto-phrase;overflow-wrap:break-word}
 .pgm>.hero.ihero{padding-right:0}
@@ -67,9 +70,9 @@ html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3{word-break:auto-phrase;overfl
 .ic span{position:absolute;left:0;right:0;bottom:0;display:grid;gap:2px;padding:44px 18px 14px;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.7) 55%,rgba(0,0,0,0))}
 .ic b{font:700 22px/1.3 var(--font-family-display);text-shadow:0 1px 6px rgba(0,0,0,.8)}
 .ic small{font-size:15px;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.ipromo{min-height:68px;margin-top:14px}
+.ipromo{margin-top:14px}.ipromo:empty{margin:0}
 .ipromo a{display:flex;align-items:center;min-height:68px;padding:0 16px;border:1.5px solid var(--brand-base);border-radius:12px;background:#FDF0F0;color:var(--text-primary);font-weight:600;line-height:1.4;text-decoration:none}
-.ivisit{display:grid;gap:22px;margin-top:40px}
+.ivisit{display:grid;gap:22px}
 .ivisit .ph img{width:100%;height:auto;display:block;border-radius:16px}
 .ivisit dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
 .ivisit dt{font-weight:700}
@@ -139,7 +142,7 @@ def build(g):
 
         def mbar(page):
             here = {"home": path_of(L, "home"), "shop": path_of(L, "shop"), "courses": path_of(L, "courses")}
-            items = ((path_of(L, "home"), u["nav_home"], "home"), (path_of(L, "shop"), u["nav_shop"], "shop"), (path_of(L, "courses"), u["nav_courses"], "courses"), ("/book/?lang=en", u["nav_book"], "book"))
+            items = ((path_of(L, "home"), u["nav_home"], "home"), (path_of(L, "shop"), u["nav_shop"], "shop"), (path_of(L, "courses"), u["nav_courses"], "courses"), ("/book/?lang=en", u["bar_book"], "book"))
             links = "".join(f'<a href="{h}"{" aria-current=page" if k == page else ""}>{E(t)}</a>' for h, t, k in items)
             return f'<nav class="mbar" aria-label="{E(u["bar_label"])}">{links}<a class="ln" href="{line_url(u["line_general"])}" rel="noopener">{E(u["bar_line"])}</a></nav>\n'
 
@@ -203,7 +206,7 @@ def build(g):
                     f'<div class="s2"><span class="k">{E(lab["hours"])}</span><b>{E(it["hours"])}</b></div>'
                     f'<div class="s3"><span class="k">{E(lab["price"])}</span><b class="price">{intl} THB</b><small>{E(cs["price_intl_short"])}</small>'
                     f'<b class="price">{thai_price} THB</b><small>{E(cs["price_th_short"])}</small></div></div>'
-                    f'<div class="buy">{line_btn(msg, cs["btn_ask"].format(course=c["title"]))}{cnote()}</div></div>'
+                    f'<div class="buy">{line_btn(msg, cs["btn_ask"].format(course=c["title"]))}</div></div>'
                     f'<div class="c-b"><h3>{E(lab["details"])}</h3><ul class="bl">{li}</ul></div></article>')
 
         faq = "".join(f'<details class="q"{" open" if i == 0 else ""}><summary>{E(x["q"])}</summary><p>{E(x["a"].format(**v))}</p></details>' for i, x in enumerate(cs["faq"]))
@@ -254,6 +257,11 @@ def tpl(text, parts):
     return "+".join(out) or "''"
 
 
+THNAME_JS = r"""var THN=@@T@@;
+function thname(n){return String(n).replace(/\(([^()]*[\u0e01-\u0e5b][^()]*)\)/g,function(m,w){return THN[w.trim()]?'('+THN[w.trim()]+')':m})}   /* product names come from the shop database (Thai in a few): known Thai words in brackets are shown in this language, anything else stays as written */
+"""
+
+
 def localize_shop_js(js, sp, u, g):
     """the Thai shop script with every Thai sentence replaced by this language's text (a replacement that finds nothing stops the build: the script changed, update the table)"""
     j = sp["js"]
@@ -281,13 +289,15 @@ def localize_shop_js(js, sp, u, g):
         ("'แบรนด์อื่น'", q(j["other_brand"])),
         ("p.in_stock?'มีของ':'สั่งจอง/สอบถามสต็อก'", f"p.in_stock?{q(j['in_stock'])}:{q(j['out_stock'])}"),
         ("el('a','btn pri sm','ถามทาง LINE')", f"el('a','btn pri sm',{q(sp['ask'])})"),
-        ("encodeURIComponent('สนใจ '+p.name)", f"encodeURIComponent({q(pre)}+p.name+{q(post)})"),
+        ("encodeURIComponent('สนใจ '+p.name)", f"encodeURIComponent({q(pre)}+(p.raw||p.name)+{q(post)})"),
         ("el('button','btn sec sm','ดู 3D')", f"el('button','btn sec sm',{q(j['view3d'])})"),
         ("'ดูโมเดล 3 มิติของ '", q(j["view3d_label"])),
         ("'แสดง '+list.length+' จาก '+rows.length+' รายการ'", tpl(j["showing"], {"a": "list.length", "b": "rows.length"})),
         ("""'ไม่พบรุ่น "'+q.trim()+'" '+(only?'ในรายการที่มีของ':'ในรายการ')+' ลองคำอื่น หรือถามทีมงานทาง LINE @djlabsiam'""", tpl(j["none"], {"q": "q.trim()", "where": f"(only?{q(j['where_stock'])}:{q(j['where_all'])})"})),
         ("encodeURIComponent('สนใจ '+q.trim())", f"encodeURIComponent({q(pre)}+q.trim()+{q(post)})"),
         ("'กำลังโหลดรายการสินค้า…'", q(j["loading"])),
+        ("p.price=Number(p.price);p.g=group(p);return p", "p.price=Number(p.price);p.g=group(p);p.raw=p.name;p.name=thname(p.name);return p"),
+        ("function brand(b){", THNAME_JS.replace("@@T@@", json.dumps(j["product_words"], ensure_ascii=False)) + "function brand(b){"),
         ("'โหลดรายการสินค้าไม่สำเร็จ ลองใหม่อีกครั้ง หรือถามทีมงานทาง LINE @djlabsiam'", q(j["error"])),
         ("el('button','btn sec sm','ลองใหม่')", f"el('button','btn sec sm',{q(j['retry'])})"),
     ]
@@ -295,7 +305,7 @@ def localize_shop_js(js, sp, u, g):
         if old not in js:
             g["die"](f"i18n: the shop script no longer contains {old[:50]!r} — update localize_shop_js() in tools/i18n_pages.py")
         js = js.replace(old, new)
-    rest = [ln for ln in js.split("\n") if "var CATMAP=" not in ln]   # CATMAP keys are the shop database's own (Thai) category names, matched against data — never shown
+    rest = [ln for ln in js.split("\n") if "var CATMAP=" not in ln and not ln.startswith("var THN=")]   # CATMAP keys are the shop database's own (Thai) category names, matched against data — never shown
     left = re.findall(r"[\u0e01-\u0e3a\u0e40-\u0e5b]+", "\n".join(rest))
     if left:
         g["die"](f"i18n: Thai text left in the shop script: {left[:6]} — add it to localize_shop_js()")

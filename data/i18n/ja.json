@@ -5,7 +5,7 @@
     "contact_note": "このページは閲覧用の翻訳です。お問い合わせは英語またはタイ語でお願いします。レッスンはタイ語または英語で行います。",
     "strip_b": "正規販売店", "strip_rest": "Pioneer DJ・AlphaTheta・NEO by OYAIDE", "strip_place": "サイアムスクエア Lido Connect 2階 · 毎日 12:00～20:00（タイ時間）",
     "skip": "本文へスキップ", "logo_alt": "DJ LAB SIAM — ホーム", "nav_label": "メインメニュー", "mnav_label": "モバイル用メインメニュー", "menu": "メニュー", "contact": "お問い合わせ ", "member": "会員<span class=\"vh\">（タイ語）</span>",
-    "nav_home": "ホーム", "nav_shop": "ショップ", "nav_courses": "レッスン", "nav_book": "スタジオ予約", "nav_lang": "言語", "bar_label": "ショートカット", "bar_line": "LINE",
+    "nav_home": "ホーム", "nav_shop": "ショップ", "nav_courses": "レッスン", "nav_book": "スタジオ予約", "nav_lang": "言語", "bar_label": "ショートカット", "bar_line": "LINE", "bar_book": "スタジオ予約",
     "foot_cta": "機材のご相談やレッスンのお申し込みは、お気軽にメッセージください。", "foot_btn": "LINEでメッセージを送る",
     "foot_addr": "DJ LAB SIAM — 〒10330 タイ・バンコク都パトゥムワン区 サイアムスクエア ソイ3 Lido Connect 2階", "foot_open": "毎日 12:00～20:00（タイ時間）",
     "privacy": "プライバシーポリシー（英語）", "privacy_href": "/privacy-en.html", "thai_links": "タイ語のページ", "instructors": "講師", "games": "ゲーム", "videos": "動画", "thai": "（タイ語）",
@@ -91,6 +91,7 @@
     "ask": "LINEで質問", "more": "もっと見る",
     "note": "表示は通常価格（VAT 7%込み）で、キャンペーン価格は含みません。最新のキャンペーンと在庫はLINE @djlabsiam でご確認ください。写真がないモデルは、カテゴリーのアイコンを表示しています。",
     "js": {
+      "product_words": {"พร้อมกระเป๋า": "バッグ付き"},
       "other_brand": "その他のブランド", "in_stock": "在庫あり", "out_stock": "在庫はお問い合わせください", "view3d": "3D表示", "view3d_label": "3Dモデルを見る：", "close": "閉じる",
       "showing": "{b}件中{a}件を表示", "none": "「{q}」{where}は見つかりませんでした。別の語で検索するか、LINE @djlabsiam でお問い合わせください。", "where_stock": "（在庫ありの中）", "where_all": "", "loading": "商品リストを読み込み中…",
       "error": "商品リストを読み込めませんでした。もう一度お試しいただくか、LINE @djlabsiam でお問い合わせください。", "retry": "再試行",

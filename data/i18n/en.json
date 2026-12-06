@@ -4,7 +4,7 @@
     "lang": "en", "locale": "en_US", "name": "English", "draft_banner": "Draft translation — this page is not final.",
     "strip_b": "Authorized dealer", "strip_rest": "Pioneer DJ · AlphaTheta · NEO by OYAIDE", "strip_place": "2nd Floor, Lido Connect, Siam Square · Open daily 12:00–20:00 (Thailand time)",
     "skip": "Skip to main content", "logo_alt": "DJ LAB SIAM — Home", "nav_label": "Main menu", "mnav_label": "Main menu on mobile", "menu": "Menu", "contact": "Contact ", "member": "Members<span class=\"vh\"> (Thai)</span>",
-    "nav_home": "Home", "nav_shop": "Shop", "nav_courses": "Courses", "nav_book": "Book a room", "nav_lang": "Language", "bar_label": "Shortcuts", "bar_line": "LINE",
+    "nav_home": "Home", "nav_shop": "Shop", "nav_courses": "Courses", "nav_book": "Book a room", "nav_lang": "Language", "bar_label": "Shortcuts", "bar_line": "LINE", "bar_book": "Book room",
     "foot_cta": "Looking for gear or ready to start lessons? Message us.", "foot_btn": "Message us on LINE",
     "foot_addr": "DJ LAB SIAM — 2nd Floor, Lido Connect, Siam Square Soi 3, Pathum Wan, Bangkok 10330, Thailand", "foot_open": "Open daily 12:00–20:00 (Thailand time)",
     "privacy": "Privacy policy", "privacy_href": "/privacy-en.html", "thai_links": "Thai pages", "instructors": "Instructors", "games": "Games", "videos": "Videos", "thai": "(Thai)",
@@ -90,6 +90,7 @@
     "ask": "Ask on LINE", "more": "Show more",
     "note": "Regular prices including 7% VAT; promotions not included. Ask on LINE @djlabsiam for current promotions and stock. Some models have no photo yet and show a category icon.",
     "js": {
+      "product_words": {"พร้อมกระเป๋า": "with bag"},
       "other_brand": "Other brands", "in_stock": "In stock", "out_stock": "Ask for availability", "view3d": "View 3D", "view3d_label": "View the 3D model of ", "close": "Close",
       "showing": "Showing {a} of {b}", "none": "No model found for \"{q}\"{where}. Try another word or ask us on LINE @djlabsiam.", "where_stock": " among the models in stock", "where_all": "", "loading": "Loading the product list…",
       "error": "Could not load the product list. Please try again, or ask us on LINE @djlabsiam.", "retry": "Try again",
