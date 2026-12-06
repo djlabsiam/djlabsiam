@@ -11,7 +11,8 @@
 
   var TEXT = {
     th: { off: "ปิดการวัดผลโฆษณา", on: "เปิดการวัดผลโฆษณาอีกครั้ง", stOn: "วัดผลโฆษณาด้วย Meta Pixel: เปิดอยู่", stOff: "วัดผลโฆษณาด้วย Meta Pixel: ปิดอยู่", stSig: "วัดผลโฆษณาด้วย Meta Pixel: ปิดอยู่ ตามการตั้งค่าเบราว์เซอร์ของคุณ (Do Not Track / GPC)" },
-    en: { off: "Turn off ad measurement", on: "Turn ad measurement back on", stOn: "Ad measurement with Meta Pixel: on", stOff: "Ad measurement with Meta Pixel: off", stSig: "Ad measurement with Meta Pixel: off, following your browser setting (Do Not Track / GPC)" }
+    en: { off: "Turn off ad measurement", on: "Turn ad measurement back on", stOn: "Ad measurement with Meta Pixel: on", stOff: "Ad measurement with Meta Pixel: off", stSig: "Ad measurement with Meta Pixel: off, following your browser setting (Do Not Track / GPC)" },
+    ja: { off: "広告効果の測定をオフにする", on: "広告効果の測定を再びオンにする", stOn: "Meta Pixelによる広告効果の測定：オン", stOff: "Meta Pixelによる広告効果の測定：オフ", stSig: "Meta Pixelによる広告効果の測定：オフ（ブラウザーの設定〔Do Not Track／GPC〕に従っています）" }   // machine draft: the owner has not read it yet
   };
 
   var signal = navigator.doNotTrack === "1" || navigator.doNotTrack === "yes" || window.doNotTrack === "1" ||

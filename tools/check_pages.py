@@ -914,6 +914,56 @@ ok(_cp.count(f'<script src="/assets/js/mobile.js?v={hashlib.md5(io.open(os.path.
 ok("innerHTML" not in _cj and "location.hash === '#compare'" in _cj and "ดูรายละเอียดคอร์ส" in _cj, "mobile.js: folding must not write HTML, and the compare link must open the table")
 ok(not re.search(r'<(article class="course"|section class="cmpsec")[^>]*hidden', _cp) and "<details class=\"more\"" not in _cp, "courses: the course details and the compare table must stay open in the HTML itself (folding is added by script, phones only)")
 
+# ---- EN / JA pages (tools/i18n_pages.py · data/i18n/*.json · owner 4 Dec 2026: other languages are for reading only; English is a real contact channel) ----
+_sh = json.loads(read(os.path.join(SITE, "data", "i18n", "shared.json")))
+_sm = read(os.path.join(SITE, "sitemap.xml"))
+_thai_price = re.search(r"\d[\d,]*", COURSES[0]["price"]).group(0)
+for _L in ("en", "ja"):
+    _live = _sh["status"].get(_L) == "live"
+    _ln = json.loads(read(os.path.join(SITE, "data", "i18n", _L + ".json")))
+    _note = _ln["ui"].get("contact_note", "")
+    for _pg, _tp in (("home", "/"), ("courses", "/courses/"), ("shop", "/shop/")):
+        _url = f"/{_L}{_tp}"
+        _fp = os.path.join(SITE, _L, *[x for x in _tp.split("/") if x], "index.html")
+        _t = f"{_url}"
+        if not os.path.exists(_fp):
+            ok(False, f"{_t}: page missing")
+            continue
+        _s = read(_fp)
+        ok(f'<html lang="{_L}"' in _s and f'<link rel="canonical" href="https://djlabsiam.com{_url}">' in _s, f"{_t}: html lang + canonical must be this page's own")
+        _nx = bool(re.search(r'name="robots" content="[^"]*noindex', _s))
+        ok(_nx == (not _live), f"{_t}: draft language = noindex, live language = indexable (status {_sh['status'].get(_L)}, noindex {_nx})")
+        ok((("https://djlabsiam.com" + _url) in _sm) == _live, f"{_t}: listed in sitemap.xml only when the language is live")
+        ok(('rel="alternate" hreflang="' in _s) == _live, f"{_t}: hreflang tags only when the language is live")
+        _vis = re.sub(r'<a [^>]*lang="th"[^>]*>.*?</a>', " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", _s, flags=re.S), flags=re.S)
+        _vis = re.sub(r"<[^>]+>", lambda m: " ".join(re.findall(r'(?:alt|aria-label|title|placeholder)="([^"]*)"', m.group(0))), _vis)
+        _left = re.findall(r"[\u0e01-\u0e3a\u0e40-\u0e5b]+", html.unescape(_vis))
+        ok(not _left, f"{_t}: Thai text left on an {_L} page: {_left[:5]}")
+        _msgs = [urllib.parse.unquote(m) for m in re.findall(r'href="https://line\.me/R/oaMessage/%40djlabsiam/\?([^"]+)"', _s)]
+        ok(_msgs and all(re.fullmatch(r"[\x20-\x7e]+", m) for m in _msgs), f"{_t}: every LINE message is pre-filled in English (the shop team reads English): {[m for m in _msgs if not re.fullmatch(r'[ -~]+', m)][:2]}")
+        ok(len(re.findall(r"line\.me/R/oaMessage", _s)) >= 2 or _pg == "shop", f"{_t}: no LINE contact button")
+        _nums = set(re.findall(r"\b\d{1,3},\d{3}\b", text_of(re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', _s, flags=re.S))))
+        _nums -= {"109,000"}   # none expected; the shop prices are read in the browser
+        ok(_nums <= {_sh["intl_price"], _thai_price}, f"{_t}: a price on the page that is neither the International price (shared.json) nor the Thai price (courses.json): {_nums}")
+        if _L == "ja":
+            ok(_s.count(html.escape(_note)) >= 3 if _pg != "shop" else _s.count(html.escape(_note)) >= 3, f"{_t}: contact.note must stand at every contact point (top, buttons, footer) — found {_s.count(html.escape(_note))}")
+        ok("/privacy-en.html" in _s and 'href="/privacy.html"' not in _s, f"{_t}: privacy link must be the English policy")
+        ok("popup.js" not in _s and 'src="/assets/js/meta-pixel.js"' in _s, f"{_t}: no pop-up; the Pixel script (with its off switch) must be present")
+        ok(not re.search(r"djplus", _s, re.I), f"{_t}: competitor named")
+        ok(all(x.startswith("/") for x in re.findall(r'<script[^>]*\ssrc="([^"]+)"', _s)), f"{_t}: scripts must come from this site")
+    _cs = read(os.path.join(SITE, _L, "courses", "index.html"))
+    _ct = text_of(_cs)
+    ok(_cs.count('<article class="course"') == len(COURSES), f"/{_L}/courses/: one card per course")
+    ok(f"{_sh['intl_price']} THB" in _ct and f"{_thai_price} THB" in _ct, f"/{_L}/courses/: both prices must be shown")
+    ok(not re.search(r"Tibass|Maniac|Leonie|Alldayz|Zlex|Nutty", _cs), f"/{_L}/courses/: no instructor names (it would read as if every one of them teaches in English)")
+    ok(all(c["title"] in _cs for c in COURSES), f"/{_L}/courses/: every course name")
+    ok("20 hours" in _cs or "20時間" in _cs, f"/{_L}/courses/: Basic DJ must say it includes 20 practice hours")
+
+# the Thai pages never point at a draft language
+for _k in ("home", "courses", "shop"):
+    if _k in SRC:
+        ok("hreflang=" not in SRC[_k] or any(_sh["status"].get(x) == "live" for x in ("en", "ja")), f"{_k}: hreflang on a Thai page while both languages are drafts")
+
 print(f"check_pages: {passes} passed, {len(fails)} failed · courses.json md5 {md5}")
 for f in fails:
     print("  FAIL", f)

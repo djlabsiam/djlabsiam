@@ -1,0 +1,102 @@
+{
+  "_note": "English text of the EN pages (SPEC-i18n in Marketing Analytic/Agent Team/Content Creator/projects/web-i18n-dec26). Prices are NOT written here: the Thai price comes from bots/bot/shared/courses.json, the International price from shared.json.",
+  "ui": {
+    "lang": "en", "locale": "en_US", "name": "English", "draft_banner": "Draft translation — this page is not final.",
+    "strip_b": "Authorized dealer", "strip_rest": "Pioneer DJ · AlphaTheta · NEO by OYAIDE", "strip_place": "2nd Floor, Lido Connect, Siam Square · Open daily 12:00–20:00 (Thailand time)",
+    "skip": "Skip to main content", "logo_alt": "DJ LAB SIAM — Home", "nav_label": "Main menu", "mnav_label": "Main menu on mobile", "menu": "Menu", "contact": "Contact ", "member": "Members<span class=\"vh\"> (Thai)</span>",
+    "nav_home": "Home", "nav_shop": "Shop", "nav_courses": "Courses", "nav_book": "Book a room", "nav_lang": "Language", "bar_label": "Shortcuts", "bar_line": "LINE",
+    "foot_cta": "Looking for gear or ready to start lessons? Message us.", "foot_btn": "Message us on LINE",
+    "foot_addr": "DJ LAB SIAM — 2nd Floor, Lido Connect, Siam Square Soi 3, Pathum Wan, Bangkok 10330, Thailand", "foot_open": "Open daily 12:00–20:00 (Thailand time)",
+    "privacy": "Privacy policy", "privacy_href": "/privacy-en.html", "thai_links": "Thai pages", "instructors": "Instructors", "games": "Games", "videos": "Videos", "thai": "(Thai)",
+    "pixel": "Turn off ad measurement", "skyline": "Line drawing of Siam Square with MBK, Lido Connect and BTS Siam",
+    "credit": "DJ equipment images are decorated renders from a 3D model: controller \"3D_DJ_Mixer0011\" by Pravin 9271 (CC BY 4.0, modified), and spec-based shapes — not photos of the actual product.",
+    "line_general": "Hello DJ LAB SIAM, I have a question. (from the English page)",
+    "line_course": "Hello, I'm interested in the {course} (International Program).",
+    "line_product": "Hello, I'm interested in {model}.",
+    "line_promo": "Hello, please tell me about the current promotion.",
+    "line_btn": "Message us on LINE", "call": "Call"
+  },
+  "home": {
+    "title": "DJ LAB SIAM Bangkok — DJ Lessons & Authorized Pioneer DJ Dealer",
+    "description": "One-on-one DJ lessons, a practice room, and an authorized Pioneer DJ / AlphaTheta dealer at Lido Connect, Siam Square, Bangkok.",
+    "h1": "Buy, learn and practise — all at DJ LAB.",
+    "shop_t": "Shop DJ gear", "shop_d": "Pioneer DJ and AlphaTheta, with prices in Thai baht",
+    "learn_t": "One-on-one lessons", "learn_d": "English-speaking teacher {intl} THB · Thai-language course {thai} THB · {hours} hours",
+    "room_t": "Practice room", "room_d": "Book online (English available)",
+    "promo": "Current promotion until {date} — ask us on LINE", "promo_nodate": "Current promotion — ask us on LINE",
+    "visit_h2": "Visit the shop", "visit_map": "Open map", "visit_call": "Call", "visit_addr": "Address", "visit_open": "Open", "visit_tel": "Phone",
+    "room_alt": "The practice room at DJ LAB SIAM", "shop_alt": "DJ gear at DJ LAB SIAM", "learn_alt": "A one-on-one DJ lesson", "photo_alt": "The DJ LAB SIAM shop at Lido Connect, 2nd floor"
+  },
+  "courses": {
+    "title": "One-on-one DJ Lessons in Bangkok (in English) — DJ LAB SIAM",
+    "description": "Four one-on-one DJ courses: Basic DJ, Advance DJ, Basic Scratch, Advance Scratch. 12 hours. English-speaking teacher {intl} THB, Thai-language course {thai} THB. Siam Square.",
+    "h1": "One-on-one DJ courses", "intro": "Learn from working DJs. Choose your day, time and equipment.", "facts": "1-on-1 only · {hours} hours per course",
+    "price_intl": "International Program — English-speaking teacher: {intl} THB per course", "price_th": "Thai-language course (taught in Thai): {thai} THB per course",
+    "instructor_note": "We will match you with a suitable instructor.",
+    "btn_ask": "Ask about {course} on LINE", "btn_top": "Ask us on LINE which course to choose", "btn_faq": "Questions and answers",
+    "labels": {"for": "Who it's for", "prereq": "Before you start", "tracks": "Tracks", "content": "What you'll learn", "equipment": "Equipment", "schedule": "Schedule", "hours": "Hours", "price": "Price", "format": "Format", "details": "Course details"},
+    "format": "One-on-one", "none": "None", "faq_h2": "Course questions", "end_h2": "Not sure yet? Message us first.", "price_intl_short": "English-speaking teacher", "price_th_short": "Thai-language course",
+    "items": {
+      "Basic DJ Class": {
+        "for": "Everyone, especially beginners starting from zero", "prereq": "None",
+        "hours": "12 hours of lessons (6 sessions × 2 hours) plus 20 hours of practice-room time with equipment — 32 hours in total",
+        "equipment": "CDJ + Mixer / Controller / Turntable + Mixer", "content": "Basic mixing, equipment introduction, basic software (rekordbox / Serato)",
+        "schedule": "Choose your days and times; at least one session a week. Course valid for 3 months from your first class.", "tracks": []
+      },
+      "Advance DJ Class": {
+        "for": "DJs who want to develop their skills, go past their current limits, or bring their technique up to a proper standard to build on",
+        "prereq": "At least one Basic DJ Class, or a one-on-one skills check with an instructor first",
+        "hours": "12 hours (6 sessions × 2 hours)",
+        "equipment": "CDJ + Mixer / Controller / Turntable + Mixer", "content": "Effects, trick mixing, basic scratching for mixing, advanced hardware and software use",
+        "schedule": "Choose your days and times; at least one session a week. Valid for 3 months.",
+        "tracks": [["", "Chosen around you: Open Format, CDJ set, deep controller work, or topics you request"]]
+      },
+      "Basic Scratch Class": {
+        "for": "Anyone interested in scratching", "prereq": "Basic DJ Class is recommended, but not required for the Scratch for Battle track",
+        "hours": "12 hours (6 sessions × 2 hours)",
+        "equipment": "Controller / CDJ / Turntable (for turntable you need your own stylus, sold at the shop)", "content": "",
+        "schedule": "Choose your days and times. Valid for 3 months.",
+        "tracks": [["Scratch for Mixing", "Basic scratches to use while mixing, such as releasing a baby scratch on beat, basic combos that sound pro, and practice methods that give beginners results quickly"],
+                   ["Scratch for Battle", "A more intensive foundation that treats the turntable as an instrument: understand scratching properly, keep developing on your own, and join scratch jams with other DJs"]]
+      },
+      "Advance Scratch Class": {
+        "for": "DJs who already use basic scratching; content is tailored to each student's level", "prereq": "Basic-level scratch skills",
+        "hours": "12 hours (6 sessions × 2 hours)",
+        "equipment": "Turntable only", "content": "Patterns and combos, Orbit style, trick mixing with scratch",
+        "schedule": "Choose your days and times. Valid for 3 months.",
+        "tracks": [["Scratch for Mixing", "Applying scratch techniques inside your mixes"],
+                   ["Scratch for Battle", "Level up your patterns and combos, with a focus on understanding Orbit scratching"]]
+      }
+    },
+    "faq": [
+      {"q": "How much are the courses?", "a": "Each course (Basic DJ, Advance DJ, Basic Scratch, Advance Scratch) is 12 hours of one-on-one lessons. International Program with an English-speaking teacher: {intl} THB. Thai-language course: {thai} THB. Basic DJ also includes 20 hours of practice-room time with equipment (32 hours in total). For turntable scratching you need your own stylus, sold at the shop."},
+      {"q": "Private or group lessons?", "a": "All courses are one-on-one: one instructor, one student. We do not offer group classes."},
+      {"q": "Do I need my own equipment?", "a": "No. You learn on the school's equipment and can choose the type you want (see each course)."},
+      {"q": "How are sessions scheduled?", "a": "Six sessions of 2 hours. Choose any day. Standard slots are 13:00–15:00, 15:00–17:00 and 17:00–19:00 (Thailand time); other times may be arranged with your instructor. Each course is valid for 3 months from the first class."},
+      {"q": "How do I pay?", "a": "Cash at the shop or bank transfer, in full before the first class. Instalments are not available. The fee is per course, not per hour, so it cannot be refunded if you stop partway. Ask for the shop's account number only through LINE @djlabsiam or by phone."},
+      {"q": "Can I reschedule?", "a": "Yes, if you tell us at least 3 days before the session; no reason needed. A change requested on the day counts as a used session."},
+      {"q": "Can I choose my instructor?", "a": "We match you with a suitable instructor for your course and schedule. If you have a preference, tell us."},
+      {"q": "Can I visit before signing up?", "a": "Yes, you are welcome to see the room first. We are on the 2nd floor of Lido Connect, Siam Square Soi 3, open daily 12:00–20:00."}
+    ]
+  },
+  "shop": {
+    "title": "DJ Gear Showroom & Prices — DJ LAB SIAM Bangkok",
+    "description": "DJ gear showroom at DJ LAB SIAM in Bangkok, with prices from the shop system in Thai baht (VAT included). Authorized Pioneer DJ and AlphaTheta dealer.",
+    "h1": "DJ gear showroom", "lede": "Prices come directly from our shop system, in Thai baht, including 7% VAT. Come and try the gear in person.",
+    "btn_line": "Ask about models and prices on LINE", "btn_courses": "See the lessons", "aria_catalog": "Products", "aria_cats": "Product types",
+    "cats": {"all": "All", "player": "CDJ / Player", "mixer": "Mixer", "all-in-one": "All-in-one", "controller": "Controller", "turntable": "Turntable", "headphones": "Headphones", "speaker": "Speakers", "cable": "Cables", "accessory": "Accessories"},
+    "search": "Search model", "placeholder": "e.g. DDJ-FLX4", "stock_only": "In stock only", "sort": "Sort by",
+    "sorts": {"stock": "In stock first", "p-desc": "Price: high to low", "p-asc": "Price: low to high", "m": "Model name"},
+    "ask": "Ask on LINE", "more": "Show more",
+    "note": "Regular prices including 7% VAT; promotions not included. Ask on LINE @djlabsiam for current promotions and stock. Some models have no photo yet and show a category icon.",
+    "js": {
+      "other_brand": "Other brands", "in_stock": "In stock", "out_stock": "Ask for availability", "view3d": "View 3D", "view3d_label": "View the 3D model of ", "close": "Close",
+      "showing": "Showing {a} of {b}", "none": "No model found for \"{q}\"{where}. Try another word or ask us on LINE @djlabsiam.", "where_stock": " among the models in stock", "where_all": "", "loading": "Loading the product list…",
+      "error": "Could not load the product list. Please try again, or ask us on LINE @djlabsiam.", "retry": "Try again",
+      "m3_title": "3D model: ", "m3_alt": "3D model of ", "m3_alt_set": "3D model of the set ", "ar": "Place it in your room (AR)", "ar_set": "Place the whole set in your room (AR)",
+      "m3_hint": "Drag to rotate · pinch or scroll to zoom", "m3_arhint": "To see the real size in your room: open this page on a phone or tablet, press \"Place it in your room (AR)\" and point the camera at the floor or a table.",
+      "single": "Single", "set": "Set ", "set_unknown": "Ask on LINE for the price of the whole set", "total": "Total ", "set_note": "Regular prices including 7% VAT; not a set promotion price. Ask the team for the real set price and stock.", "set_quote": "Ask for a quote for the whole set on LINE",
+      "line_set": "Hello, I'm interested in the set ", "logo_alt": "DJ LAB SIAM logo in 3D", "logo_ar": "Place it in your room (AR)"
+    }
+  }
+}

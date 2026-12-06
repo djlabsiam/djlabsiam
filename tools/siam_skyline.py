@@ -6,8 +6,8 @@ def _windows(x0, y0, cols, rows, dx, dy, w, h):
     return "".join(f'<rect x="{x0 + c * dx}" y="{y0 + r * dy}" width="{w}" height="{h}" rx="1.5"/>' for r in range(rows) for c in range(cols))
 
 
-def svg():
-    o = ['<svg class="rack" viewBox="0 0 1200 176" fill="none" role="img" aria-label="ภาพเส้นสยามสแควร์ มี MBK ลิโด้ และ BTS สยาม" preserveAspectRatio="xMidYMax meet">']
+def svg(label="ภาพเส้นสยามสแควร์ มี MBK ลิโด้ และ BTS สยาม"):
+    o = ['<svg class="rack" viewBox="0 0 1200 176" fill="none" role="img" aria-label="' + label + '" preserveAspectRatio="xMidYMax meet">']
     # ground
     o.append('<path class="rk-g" d="M0 168H1200"/>')
     # --- trees

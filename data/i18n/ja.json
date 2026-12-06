@@ -1,0 +1,103 @@
+{
+  "_note": "日本語は機械翻訳の下書きです。オーナーが確認するまで noindex と「下書き」バナーを外しません。料金はここに書かず、タイ語コースの料金は bots/bot/shared/courses.json、インターナショナルは shared.json から読みます。",
+  "ui": {
+    "lang": "ja", "locale": "ja_JP", "name": "日本語", "draft_banner": "これは機械翻訳による下書きです。内容は確定していません。",
+    "contact_note": "このページは閲覧用の翻訳です。お問い合わせは英語またはタイ語でお願いします。レッスンはタイ語または英語で行います。",
+    "strip_b": "正規販売店", "strip_rest": "Pioneer DJ・AlphaTheta・NEO by OYAIDE", "strip_place": "サイアムスクエア Lido Connect 2階 · 毎日 12:00～20:00（タイ時間）",
+    "skip": "本文へスキップ", "logo_alt": "DJ LAB SIAM — ホーム", "nav_label": "メインメニュー", "mnav_label": "モバイル用メインメニュー", "menu": "メニュー", "contact": "お問い合わせ ", "member": "会員<span class=\"vh\">（タイ語）</span>",
+    "nav_home": "ホーム", "nav_shop": "ショップ", "nav_courses": "レッスン", "nav_book": "スタジオ予約", "nav_lang": "言語", "bar_label": "ショートカット", "bar_line": "LINE",
+    "foot_cta": "機材のご相談やレッスンのお申し込みは、お気軽にメッセージください。", "foot_btn": "LINEでメッセージを送る",
+    "foot_addr": "DJ LAB SIAM — 〒10330 タイ・バンコク都パトゥムワン区 サイアムスクエア ソイ3 Lido Connect 2階", "foot_open": "毎日 12:00～20:00（タイ時間）",
+    "privacy": "プライバシーポリシー（英語）", "privacy_href": "/privacy-en.html", "thai_links": "タイ語のページ", "instructors": "講師", "games": "ゲーム", "videos": "動画", "thai": "（タイ語）",
+    "pixel": "広告効果の測定をオフにする", "skyline": "MBK、Lido Connect、BTSサイアム駅を描いたサイアムスクエアの線画",
+    "credit": "DJ機材の画像は、3Dモデルから作成したレンダリングです。コントローラー「3D_DJ_Mixer0011」（作者：Pravin 9271、CC BY 4.0、改変）とスペックに基づく形状であり、実際の製品の写真ではありません。",
+    "line_general": "Hello DJ LAB SIAM, I have a question. (from the Japanese page)",
+    "line_course": "Hello, I'm interested in the {course} (International Program).",
+    "line_product": "Hello, I'm interested in {model}.",
+    "line_promo": "Hello, please tell me about the current promotion.",
+    "line_btn": "LINEでメッセージを送る", "call": "電話する"
+  },
+  "home": {
+    "title": "DJ LAB SIAM（バンコク）— DJレッスン・Pioneer DJ正規販売店",
+    "description": "バンコク・サイアムスクエアのLido Connectにある、マンツーマンDJレッスン、練習スタジオ、Pioneer DJ／AlphaTheta正規販売店。",
+    "h1": "買う・学ぶ・練習する。すべてDJ LABで。",
+    "shop_t": "DJ機材を買う", "shop_d": "Pioneer DJ・AlphaTheta製品（価格はタイバーツ）",
+    "learn_t": "マンツーマンレッスン", "learn_d": "英語を話す講師のコース {intl}バーツ・タイ語のコース {thai}バーツ・{hours}時間",
+    "room_t": "練習スタジオ", "room_d": "オンライン予約（予約ページは英語）",
+    "promo": "キャンペーン実施中（{date}まで）— LINEでお問い合わせください", "promo_nodate": "キャンペーン実施中 — LINEでお問い合わせください",
+    "visit_h2": "ご来店", "visit_map": "地図を開く", "visit_call": "電話する", "visit_addr": "住所", "visit_open": "営業時間", "visit_tel": "電話",
+    "room_alt": "DJ LAB SIAMの練習スタジオ", "shop_alt": "DJ LAB SIAMのDJ機材", "learn_alt": "マンツーマンのDJレッスン", "photo_alt": "Lido Connect 2階のDJ LAB SIAM店舗"
+  },
+  "courses": {
+    "title": "バンコクのマンツーマンDJレッスン（英語）— DJ LAB SIAM",
+    "description": "マンツーマンDJコース全4種（Basic DJ／Advance DJ／Basic Scratch／Advance Scratch）。12時間。英語を話す講師 {intl}バーツ、タイ語のコース {thai}バーツ。サイアムスクエア。",
+    "h1": "マンツーマンDJコース", "intro": "現役のプロDJから学びます。曜日・時間・機材はご希望に合わせて選べます。", "facts": "マンツーマンのみ・各コース{hours}時間",
+    "price_intl": "インターナショナルプログラム（英語を話す講師）：1コース{intl}バーツ", "price_th": "タイ語コース（レッスンはタイ語）：1コース{thai}バーツ",
+    "instructor_note": "ご希望のコースに合った講師を当スクールで手配します。",
+    "btn_ask": "{course}についてLINEで問い合わせる", "btn_top": "どのコースか、LINEで相談する", "btn_faq": "よくある質問",
+    "labels": {"for": "対象", "prereq": "受講条件", "tracks": "コース内の方向性", "content": "内容", "equipment": "使用機材", "schedule": "日程", "hours": "時間", "price": "料金", "format": "形式", "details": "コース詳細"},
+    "format": "マンツーマン", "none": "なし", "faq_h2": "コースについてのご質問", "end_h2": "まだ迷っていますか？まずはメッセージをどうぞ。", "price_intl_short": "英語を話す講師", "price_th_short": "タイ語のコース",
+    "items": {
+      "Basic DJ Class": {
+        "for": "どなたでも。特にまったくの初心者の方におすすめ", "prereq": "なし",
+        "hours": "レッスン12時間（2時間×6回）＋機材付き練習スタジオ20時間（合計32時間）",
+        "equipment": "CDJ＋ミキサー／コントローラー／ターンテーブル＋ミキサー", "content": "基本のミキシング、機材の紹介、基本ソフトウェア（rekordbox／Serato）",
+        "schedule": "日時は自由に選べます（週1回以上）。有効期間は初回レッスンから3か月です。", "tracks": []
+      },
+      "Advance DJ Class": {
+        "for": "スキルを伸ばしたい方、今の壁を超えたい方、土台となる正しい技術を身につけ直したいDJ",
+        "prereq": "Basic DJ Classを1回以上修了、または事前に講師とのマンツーマン実技確認",
+        "hours": "12時間（2時間×6回）",
+        "equipment": "CDJ＋ミキサー／コントローラー／ターンテーブル＋ミキサー", "content": "エフェクト、トリックミキシング、ミックスで使う基本スクラッチ、機材とソフトの応用操作",
+        "schedule": "日時は自由（週1回以上）。有効期間3か月。",
+        "tracks": [["", "受講者に合わせて選択：オープンフォーマット、CDJセット、コントローラーの応用、またはご希望のテーマ"]]
+      },
+      "Basic Scratch Class": {
+        "for": "スクラッチに興味のある方", "prereq": "Basic DJ Classの受講を推奨（Scratch for Battleコースは必須ではありません）",
+        "hours": "12時間（2時間×6回）",
+        "equipment": "コントローラー／CDJ／ターンテーブル（ターンテーブルの場合は交換針をご自身で用意。当店で販売しています）", "content": "",
+        "schedule": "日時は自由。有効期間3か月。",
+        "tracks": [["Scratch for Mixing", "ミックスで使える基本スクラッチ（ベイビースクラッチをリズムに合わせてリリースするなど）、プロらしく聞こえる基本コンボ、初心者が早く上達する練習法"],
+                   ["Scratch for Battle", "ターンテーブルを楽器として扱う本格的な基礎。スクラッチを正しく理解し、自分で発展させ、他のDJとのスクラッチジャムに参加することを目指します"]]
+      },
+      "Advance Scratch Class": {
+        "for": "基本スクラッチをすでに使えるDJ。内容は一人ひとりのレベルに合わせます", "prereq": "基本レベルのスクラッチ技術",
+        "hours": "12時間（2時間×6回）",
+        "equipment": "ターンテーブルのみ", "content": "パターン＆コンボ、オービットスタイル、スクラッチを使ったトリックミキシング",
+        "schedule": "日時は自由。有効期間3か月。",
+        "tracks": [["Scratch for Mixing", "スクラッチ技術をミックスに応用"],
+                   ["Scratch for Battle", "パターンとコンボのレベルアップ。オービットスクラッチの理解を重視"]]
+      }
+    },
+    "faq": [
+      {"q": "コースの料金はいくらですか？", "a": "各コース（Basic DJ／Advance DJ／Basic Scratch／Advance Scratch）はマンツーマンレッスン12時間です。英語を話す講師のインターナショナルプログラムは{intl}バーツ、タイ語コースは{thai}バーツです。Basic DJには機材付き練習スタジオ20時間も含まれます（合計32時間）。ターンテーブルでスクラッチを学ぶ場合は交換針をご自身でご用意ください（当店で販売しています）。"},
+      {"q": "個人レッスンですか、グループレッスンですか？", "a": "すべてのコースは講師1名・受講者1名のマンツーマンです。グループレッスンはありません。"},
+      {"q": "自分の機材は必要ですか？", "a": "不要です。スクールの機材で学べます。機材の種類はコースごとに選べます。"},
+      {"q": "日程はどう決まりますか？", "a": "2時間×6回です。曜日は自由に選べます。通常の時間帯は13:00～15:00、15:00～17:00、17:00～19:00（タイ時間）で、他の時間は講師との相談になります。有効期間は初回レッスンから3か月です。"},
+      {"q": "支払い方法は？", "a": "店頭での現金払い、または銀行振込で、初回レッスン前に全額をお支払いください。分割払いはできません。料金は時間単位ではなくコース単位のため、途中でやめた場合の返金はできません。振込先口座は、LINE @djlabsiam またはお電話でのみご確認ください。"},
+      {"q": "日程を変更できますか？", "a": "レッスン日の3日前までにご連絡いただければ変更できます（理由は不要です）。当日の変更依頼は、1回分を受講したものとして扱います。"},
+      {"q": "講師を選べますか？", "a": "コースと日程に合う講師を当スクールで手配します。ご希望があればお知らせください。"},
+      {"q": "申し込み前に見学できますか？", "a": "はい、お申し込み前の見学を歓迎します。サイアムスクエア ソイ3のLido Connect 2階、毎日12:00～20:00営業です。"}
+    ]
+  },
+  "shop": {
+    "title": "DJ機材ショールーム・価格 — DJ LAB SIAM（バンコク）",
+    "description": "バンコクのDJ LAB SIAMのDJ機材ショールーム。価格は店舗システムから表示（タイバーツ、VAT込み）。Pioneer DJ・AlphaTheta正規販売店。",
+    "h1": "DJ機材ショールーム", "lede": "価格は店舗システムから直接表示しています（タイバーツ、VAT 7%込み）。ぜひ店頭で実機をお試しください。",
+    "btn_line": "モデルと価格をLINEで質問", "btn_courses": "レッスンを見る", "aria_catalog": "商品一覧", "aria_cats": "商品の種類",
+    "cats": {"all": "すべて", "player": "CDJ／プレーヤー", "mixer": "ミキサー", "all-in-one": "オールインワン", "controller": "コントローラー", "turntable": "ターンテーブル", "headphones": "ヘッドホン", "speaker": "スピーカー", "cable": "ケーブル", "accessory": "アクセサリー"},
+    "search": "モデル名で検索", "placeholder": "例：DDJ-FLX4", "stock_only": "在庫ありのみ", "sort": "並び替え",
+    "sorts": {"stock": "在庫あり優先", "p-desc": "価格が高い順", "p-asc": "価格が安い順", "m": "モデル名順"},
+    "ask": "LINEで質問", "more": "もっと見る",
+    "note": "表示は通常価格（VAT 7%込み）で、キャンペーン価格は含みません。最新のキャンペーンと在庫はLINE @djlabsiam でご確認ください。写真がないモデルは、カテゴリーのアイコンを表示しています。",
+    "js": {
+      "other_brand": "その他のブランド", "in_stock": "在庫あり", "out_stock": "在庫はお問い合わせください", "view3d": "3D表示", "view3d_label": "3Dモデルを見る：", "close": "閉じる",
+      "showing": "{b}件中{a}件を表示", "none": "「{q}」{where}は見つかりませんでした。別の語で検索するか、LINE @djlabsiam でお問い合わせください。", "where_stock": "（在庫ありの中）", "where_all": "", "loading": "商品リストを読み込み中…",
+      "error": "商品リストを読み込めませんでした。もう一度お試しいただくか、LINE @djlabsiam でお問い合わせください。", "retry": "再試行",
+      "m3_title": "3Dモデル：", "m3_alt": "3Dモデル：", "m3_alt_set": "セットの3Dモデル：", "ar": "お部屋に置いて確認（AR）", "ar_set": "セット全体をお部屋に置いて確認（AR）",
+      "m3_hint": "ドラッグで回転・ピンチまたはスクロールでズーム", "m3_arhint": "お部屋での実寸を確認するには、スマートフォンまたはタブレットでこのページを開き、「お部屋に置いて確認（AR）」を押して、カメラを床やテーブルに向けてください。",
+      "single": "単品", "set": "セット ", "set_unknown": "セット全体の合計価格はLINEでお問い合わせください", "total": "合計 ", "set_note": "表示は通常価格（VAT 7%込み）で、セットのキャンペーン価格ではありません。実際のセット価格と在庫はスタッフにご確認ください。", "set_quote": "セット全体のお見積りをLINEで依頼",
+      "line_set": "Hello, I'm interested in the set ", "logo_alt": "DJ LAB SIAMの3Dロゴ", "logo_ar": "お部屋に置いて確認（AR）"
+    }
+  }
+}

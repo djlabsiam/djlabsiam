@@ -535,45 +535,51 @@ def mbar(path, msg):
     return f'<nav class="mbar" aria-label="ทางลัด">{links}<a class="ln" href="{line_url(msg)}" rel="noopener">ทัก LINE</a></nav>\n'
 
 
-def shell(path, title, desc, body, robots=None, ld=None, script="", active="", css_extra="", head_extra="", bare=False, main_cls="pgm", line_msg="ขอคำแนะนำจาก DJ LAB SIAM"):   # bare = no Meta Pixel and no pop-up (member sign-in page)
-    li = "".join(f'<a href="{h}"{" class=on aria-current=page" if k == active else ""}>{t}</a>' for t, h, k in NAV)
-    strip = ('<div class="topbar"><div><span><b>ตัวแทนจำหน่ายอย่างเป็นทางการ</b> Pioneer DJ · AlphaTheta · NEO by OYAIDE</span>'
+I18N_ALTS = {}   # {thai page path: [(hreflang, absolute url), ...]} — only languages the owner approved (status "live" in data/i18n/shared.json) appear here; filled by tools/i18n_pages.py
+
+
+def shell(path, title, desc, body, robots=None, ld=None, script="", active="", css_extra="", head_extra="", bare=False, main_cls="pgm", line_msg="ขอคำแนะนำจาก DJ LAB SIAM", ui=None):   # bare = no Meta Pixel and no pop-up (member sign-in page) · ui = the text of an EN/JA page (tools/i18n_pages.py); None = the Thai page, byte for byte as before
+    U = ui or {}
+    li = "".join(f'<a href="{h}"{" class=on aria-current=page" if k == active else ""}>{t}</a>' for t, h, k in (U.get("nav") or NAV)) + U.get("langbar", "")
+    strip = U.get("strip") or ('<div class="topbar"><div><span><b>ตัวแทนจำหน่ายอย่างเป็นทางการ</b> Pioneer DJ · AlphaTheta · NEO by OYAIDE</span>'
              '<span>Lido Connect ชั้น 2 สยามสแควร์ · เปิดทุกวัน 12:00–20:00</span></div></div>')
-    top = (f'<a class="skip" href="#main">ข้ามไปเนื้อหาหลัก</a>{strip}'
-           f'<header class="top"><a class="logo" href="/"><img src="/assets/img/logo-ink-252.png" srcset="/assets/img/logo-ink-252.png 1x, /assets/img/logo-ink-504.png 2x" '
-           f'width="126" height="42" alt="DJ LAB SIAM — หน้าแรก"></a>'
-           f'<nav class="tnav" aria-label="เมนูหลัก">{li}</nav>'
-           f'<a class="btn pri sm" href="{LINE_ADD}" rel="noopener"><span class="dot"></span><span class="lw">ติดต่อ </span>LINE</a>'
-           f'<a class="btn mem sm{" on" if active == "member" else ""}" href="/member/"{" aria-current=page" if active == "member" else ""}>{PERSON}<span class="mn">สมาชิก</span></a>'
-           f'<details class="mnav"><summary>เมนู</summary><nav aria-label="เมนูหลักบนมือถือ">{li}{"" if bare else PHONE_LINKS}</nav></details>'
+    top = (f'<a class="skip" href="#main">{U.get("skip", "ข้ามไปเนื้อหาหลัก")}</a>{strip}'
+           f'<header class="top"><a class="logo" href="{U.get("home", "/")}"><img src="/assets/img/logo-ink-252.png" srcset="/assets/img/logo-ink-252.png 1x, /assets/img/logo-ink-504.png 2x" '
+           f'width="126" height="42" alt="{U.get("logo_alt", "DJ LAB SIAM — หน้าแรก")}"></a>'
+           f'<nav class="tnav" aria-label="{U.get("nav_label", "เมนูหลัก")}">{li}</nav>'
+           f'<a class="btn pri sm" href="{LINE_ADD}" rel="noopener"><span class="dot"></span><span class="lw">{U.get("contact", "ติดต่อ ")}</span>LINE</a>'
+           f'<a class="btn mem sm{" on" if active == "member" else ""}" href="/member/"{" aria-current=page" if active == "member" else ""}>{PERSON}<span class="mn">{U.get("member", "สมาชิก")}</span></a>'
+           f'<details class="mnav"><summary>{U.get("menu", "เมนู")}</summary><nav aria-label="{U.get("mnav_label", "เมนูหลักบนมือถือ")}">{li}{"" if bare or U else PHONE_LINKS}</nav></details>'
            f'<span class="xf" aria-hidden="true"><i></i></span></header>')
-    foot = ('<footer class="foot"><div class="foot-in">'
+    foot = (U.get("foot") or ('<footer class="foot"><div class="foot-in">'
             '<div class="foot-cta"><b>อยากได้เครื่อง หรืออยากเริ่มเรียน ทักมาคุยได้เลย</b>'
             f'<a class="btn pri" href="{LINE_ADD}" rel="noopener"><span class="dot"></span>ทักหาเราทาง LINE</a></div>'
             f'<div class="rackband">{RACK}</div>'
             '<div class="foot-cols"><div><b>DJ LAB SIAM</b><p>Lido Connect ชั้น 2, Siam Square Soi 3<br>ปทุมวัน กรุงเทพฯ 10330</p></div>'
             '<div><p>เปิด 12:00–20:00 น. ทุกวัน<br>02-252-5868 · 088-656-0464<br>LINE @djlabsiam</p></div>'
             '<div><a href="/privacy.html">นโยบายความเป็นส่วนตัว</a></div></div>' + ('' if bare else PIXEL_ROW) +
-            f'<p class="credit">{CREDIT}</p></div></footer>')
+            f'<p class="credit">{CREDIT}</p></div></footer>')).replace("@@PIXEL@@", PIXEL_ROW.replace("ปิดการวัดผลโฆษณา", U.get("pixel", "ปิดการวัดผลโฆษณา")) if not bare else "")
+    alts = U.get("alts") if U else I18N_ALTS.get(path)
+    hreflang = "".join(f'<link rel="alternate" hreflang="{h}" href="{u}">\n' for h, u in (alts or []))
     ldj = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>' for x in (ld or []))
     mob_css = f'<link rel="stylesheet" href="/assets/css/mobile.css?v={asset_ver("assets/css/mobile.css")}">'   # not on the sign-in pages (spec: they stay exactly as before)
     og = (f'<meta property="og:type" content="website"><meta property="og:url" content="{ORIGIN}{path}"><meta property="og:title" content="{E(title)}">'
-          f'<meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{ORIGIN}/og_image.png"><meta property="og:locale" content="th_TH">'
+          f'<meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{ORIGIN}/og_image.png"><meta property="og:locale" content="{U.get("locale", "th_TH")}">'
           f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}">'
           f'<meta name="twitter:image" content="{ORIGIN}/og_image.png">')
     fader = ("<script>(function(){var k=document.querySelector('.xf i');if(!k)return;function u(){var m=document.documentElement.scrollHeight-innerHeight;"
              "k.style.left=(m>0?Math.min(1,Math.max(0,scrollY/m))*100:0)+'%'}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();</script>\n")
     return (f'<!DOCTYPE html>\n<!-- generated by tools/build_pages.py from bots/bot/shared/courses.json (md5 {MD5}) — do not edit by hand -->\n'
-            f'<html lang="th" data-surface="light">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+            f'<html lang="{U.get("lang", "th")}" data-surface="light">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
             f'<title>{E(title)}</title>\n<meta name="description" content="{E(desc)}">\n'
             + (f'<meta name="robots" content="{robots}">\n' if robots else '')
-            + f'<link rel="canonical" href="{ORIGIN}{path}">\n{og}\n<meta name="theme-color" content="#FFFFFF">\n'
+            + f'<link rel="canonical" href="{ORIGIN}{path}">\n{hreflang}{og}\n<meta name="theme-color" content="#FFFFFF">\n'
             f'<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" href="/favicon-512.png" type="image/png" sizes="512x512">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
             f'<link rel="preload" href="/book/fonts/noto-sans-thai-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="preload" href="/book/fonts/noto-sans-thai-thai.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<style>\n{minify_css(FONTS + TOKENS + CSS + css_extra)}\n</style>\n{head_extra}{"" if bare else mob_css}{ldj}\n</head>\n'
-            + ('<body>' if bare else '<body class="hasbar">') + f'\n{top}\n<main id="main" class="{main_cls}">{body}</main>\n{foot}\n{"" if bare else mbar(path, line_msg)}{"" if bare else PIXEL_SCRIPT}'
-            f'{fader}<script src="/assets/js/decor.js" defer></script>\n{hdr_tag()}{"" if bare else popup_tag()}{script}</body>\n</html>\n')
+            + ('<body>' if bare else '<body class="hasbar">') + f'\n{top}\n<main id="main" class="{main_cls}">{body}</main>\n{foot}\n{"" if bare else U.get("mbar") or mbar(path, line_msg)}{"" if bare else PIXEL_SCRIPT}'
+            f'{fader}<script src="/assets/js/decor.js" defer></script>\n{hdr_tag()}{"" if bare or U else popup_tag()}{script}</body>\n</html>\n')
 
 
 # ───────── /courses/ ─────────
@@ -1701,6 +1707,16 @@ SHOP_SYMBOLS = (
     '</svg>')
 
 
+def shop_js():
+    """the shop script with the public addresses and the 3D/set lists filled in (the Thai /shop/ page and the EN/JA shop pages share it)"""
+    api, key = book_backend()
+    origin = re.match(r"https://[a-z0-9.-]+\.supabase\.co", api).group(0)
+    rest = origin + "/rest/v1/web_products"
+    img = origin + "/storage/v1/object/public/product-images/"
+    sets = load(os.path.join(SITE, "data", "shop-sets.json"))["sets"]
+    return SHOP_JS.replace("@@LOCAL3D@@", json.dumps({k: {"f": v["file"], "o": bool(v.get("override"))} for k, v in load(os.path.join(SITE, "data", "shop-3d.json"))["models"].items()})).replace("@@SETS@@", json.dumps([{k: x[k] for k in ("title", "mixer", "file", "items")} for x in sets], ensure_ascii=False)).replace("@@PAGES@@", json.dumps(PRODUCT_PATH if SHOP_CARD_LINKS else {})).replace("@@REST@@", rest).replace("@@KEY@@", key).replace("@@IMG@@", img).replace("@@M3@@", origin + "/storage/v1/object/public/product-3d/")
+
+
 def shop_page():
     live = A.shop == "/shop/"
     api, key = book_backend()
@@ -1732,7 +1748,7 @@ def shop_page():
             f'<span class="d3-t">ลองหมุน 3D · วางในห้องด้วย AR</span></button>'
             f'<p class="d3-n">ตัวอย่างฟังก์ชัน 3D: โลโก้ DJ LAB SIAM แบบ 3 มิติ ลองหมุน ซูม หรือวางในห้องของคุณด้วย AR (สินค้าจริงจะมีโมเดลทยอยเพิ่ม)</p></div>'
             f'</section>')
-    js = SHOP_JS.replace("@@LOCAL3D@@", json.dumps({k: {"f": v["file"], "o": bool(v.get("override"))} for k, v in load(os.path.join(SITE, "data", "shop-3d.json"))["models"].items()})).replace("@@SETS@@", json.dumps([{k: x[k] for k in ("title", "mixer", "file", "items")} for x in sets], ensure_ascii=False)).replace("@@PAGES@@", json.dumps(PRODUCT_PATH if SHOP_CARD_LINKS else {})).replace("@@REST@@", rest).replace("@@KEY@@", key).replace("@@IMG@@", img).replace("@@M3@@", origin + "/storage/v1/object/public/product-3d/")
+    js = shop_js()
     desc = "Showroom อุปกรณ์ DJ ที่ DJ LAB SIAM พร้อมราคาจากระบบร้าน รวม VAT ตัวแทนจำหน่าย Pioneer DJ และ AlphaTheta อย่างเป็นทางการ"
     return shell(A.shop, "Showroom อุปกรณ์ DJ พร้อมราคา — DJ LAB SIAM", desc, body, robots=None if live else "noindex,follow",
                  active="shop", script=js + f'<script src="/assets/js/mobile.js?v={asset_ver("assets/js/mobile.js")}" defer></script>' + chr(10), css_extra=SHOP_CSS, line_msg="สนใจอุปกรณ์ DJ ขอรุ่นและราคา")
@@ -2548,6 +2564,8 @@ def write(path, text):
     return full, len(text.encode("utf-8"))
 
 
+import i18n_pages   # EN/JA pages: the languages the owner approved get hreflang on the Thai pages (none while they are drafts)
+I18N_ALTS.update(i18n_pages.alts_for_thai_pages())
 made = [write("/courses/", courses_page())]
 for t in TEACHERS:
     made.append(write(f"/teachers/{slug(t['name'])}/", teacher_page(t)))
@@ -2561,6 +2579,7 @@ made.append(write("/demo/cdj-3000x/", demo_page()))   # after the home page: it 
 made.append(write(A.shop, shop_page()))
 for _sl, _p in SHOP_PRODUCTS.items():
     made.append(write(f"{A.shop}{_sl}/", product_page(_sl, _p)))
+made += i18n_pages.build(globals())   # EN/JA pages (data/i18n/*.json), after everything else: they reuse the helpers above
 for p, n in made:
     print(f"{n / 1024:6.1f} KB  {os.path.relpath(p, A.out)}")
 print(f"courses.json md5 {MD5} · {len(COURSES)} courses · {len(TEACHERS)} teachers")
