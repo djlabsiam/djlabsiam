@@ -75,7 +75,7 @@ for k, s in SRC.items():
     ok(bool(re.search(r'<html lang="th"[ >]', s)), f"{k}: missing lang=th")
     ok('rel="canonical"' in s, f"{k}: missing canonical")
     ok('class="skip"' in s and 'id="main"' in s, f"{k}: missing skip link / main landmark")
-    _lim = 90 if k == "home" else 82 if k == "courses" else 80   # courses 82: the menu links (member, game) pushed it 20 bytes past 80 · home carries the demo markup + Sunday Live slides (its CSS/JS are external files); gzip ~ a quarter of this
+    _lim = 90 if k == "home" else 83 if k == "courses" else 80   # courses 83: the Basic Scratch practice-room line (7 Dec) took it 55 bytes past 82 · earlier 82:the menu links (member, game) pushed it 20 bytes past 80 · home carries the demo markup + Sunday Live slides (its CSS/JS are external files); gzip ~ a quarter of this
     ok(len(s.encode("utf-8")) < _lim * 1024, f"{k}: page is {len(s.encode('utf-8')) // 1024} KB (limit {_lim} KB)")
     # 3. banned words / placeholders (visible text only)
     vis = text_of(s)
@@ -957,7 +957,7 @@ for _L in ("en", "ja", "my", "zh", "hi"):
     ok(f"{_sh['intl_price']} THB" in _ct and f"{_thai_price} THB" in _ct, f"/{_L}/courses/: both prices must be shown")
     ok(not re.search(r"Tibass|Maniac|Leonie|Alldayz|Zlex|Nutty", _cs), f"/{_L}/courses/: no instructor names (it would read as if every one of them teaches in English)")
     ok(all(c["title"] in _cs for c in COURSES), f"/{_L}/courses/: every course name")
-    ok("20 hours" in _cs or "20時間" in _cs or "20 နာရီ" in _cs or "20 小时" in _cs or "20 घंटे" in _cs, f"/{_L}/courses/: Basic DJ must say it includes 20 practice hours")
+    ok(len(re.findall(r"24 hours|24時間|24 နာရီ|24 小时|24 घंटे", _ct)) >= 2, f"/{_L}/courses/: Basic DJ and Basic Scratch must say they include 24 practice hours")
 
 # the Thai pages never point at a draft language
 for _k in ("home", "courses", "shop"):

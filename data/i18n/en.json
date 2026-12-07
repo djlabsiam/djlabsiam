@@ -39,7 +39,7 @@
     "items": {
       "Basic DJ Class": {
         "for": "Everyone, especially beginners starting from zero", "prereq": "None",
-        "hours": "12 hours of lessons (6 sessions × 2 hours) plus 20 hours of practice-room time with equipment — 32 hours in total",
+        "hours": "12 hours of lessons (6 sessions × 2 hours) plus 24 hours of practice-room time with equipment — 36 hours in total",
         "equipment": "CDJ + Mixer / Controller / Turntable + Mixer", "content": "Basic mixing, equipment introduction, basic software (rekordbox / Serato)",
         "schedule": "Choose your days and times; at least one session a week. Course valid for 3 months from your first class.", "tracks": []
       },
@@ -53,7 +53,7 @@
       },
       "Basic Scratch Class": {
         "for": "Anyone interested in scratching", "prereq": "Basic DJ Class is recommended, but not required for the Scratch for Battle track",
-        "hours": "12 hours (6 sessions × 2 hours)",
+        "hours": "12 hours of lessons (6 sessions × 2 hours) plus 24 hours of practice-room time with equipment — 36 hours in total",
         "equipment": "Controller / CDJ / Turntable (for turntable you need your own stylus, sold at the shop)", "content": "",
         "schedule": "Choose your days and times. Valid for 3 months.",
         "tracks": [["Scratch for Mixing", "Basic scratches to use while mixing, such as releasing a baby scratch on beat, basic combos that sound pro, and practice methods that give beginners results quickly"],
@@ -69,7 +69,7 @@
       }
     },
     "faq": [
-      {"q": "How much are the courses?", "a": "Each course (Basic DJ, Advance DJ, Basic Scratch, Advance Scratch) is 12 hours of one-on-one lessons. International Program with an English-speaking teacher: {intl} THB. Thai-language course: {thai} THB. Basic DJ also includes 20 hours of practice-room time with equipment (32 hours in total). For turntable scratching you need your own stylus, sold at the shop."},
+      {"q": "How much are the courses?", "a": "Each course (Basic DJ, Advance DJ, Basic Scratch, Advance Scratch) is 12 hours of one-on-one lessons. International Program with an English-speaking teacher: {intl} THB. Thai-language course: {thai} THB. Basic DJ and Basic Scratch also include 24 hours of practice-room time with equipment (36 hours in total). For turntable scratching you need your own stylus, sold at the shop."},
       {"q": "Private or group lessons?", "a": "All courses are one-on-one: one instructor, one student. We do not offer group classes."},
       {"q": "Do I need my own equipment?", "a": "No. You learn on the school's equipment and can choose the type you want (see each course)."},
       {"q": "How are sessions scheduled?", "a": "Six sessions of 2 hours. Choose any day. Standard slots are 13:00–15:00, 15:00–17:00 and 17:00–19:00 (Thailand time); other times may be arranged with your instructor. Each course is valid for 3 months from the first class."},

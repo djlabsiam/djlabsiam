@@ -137,8 +137,10 @@ F = {c["title"]: facts(c) for c in COURSES}
 teaches = {t["name"]: [c["title"] for c in COURSES if t["name"] in c["instructors"]] for t in TEACHERS}
 SHARED_ALL = all(len({str(F[t][k]) for t in F}) == 1 for k in ("learn", "sessions", "per", "price"))
 F0 = F[COURSES[0]["title"]]
-PRACTICE_COURSE = next((c["title"] for c in COURSES if F[c["title"]]["practice"]), None)
-FP = F[PRACTICE_COURSE] if PRACTICE_COURSE else None
+PRACTICE_COURSES = [c["title"] for c in COURSES if F[c["title"]]["practice"]]
+if len({(F[t]["learn"], F[t]["practice"]) for t in PRACTICE_COURSES}) > 1:
+    die("the price FAQ states one practice-room figure, but the courses with practice time differ in courses.json")
+FP = F[PRACTICE_COURSES[0]] if PRACTICE_COURSES else None
 needle = ""
 for c in COURSES:
     m = re.search(r"\(([^)]*ปลายเข็ม[^)]*)\)", F[c["title"]]["equip"])
@@ -153,7 +155,7 @@ def faq_text(a):
         die("the payment FAQ states one course life (e.g. '3 เดือน') for all courses, but courses.json has none or differing ones")
     vals = dict(
         course_names=", ".join(short(c["title"]) for c in COURSES), price=F0["price"], learn=F0["learn"], sessions=F0["sessions"], per=F0["per"],
-        practice_course=PRACTICE_COURSE or "", practice=FP["practice"] if FP else 0, total=(FP["learn"] + FP["practice"]) if FP else 0,
+        practice_course=" และ ".join(PRACTICE_COURSES), practice=FP["practice"] if FP else 0, total=(FP["learn"] + FP["practice"]) if FP else 0,
         needle_note=needle, life=F0["life"], life_months=life_m.group(0), teacher_count=len(TEACHERS),
         weekly_courses=" และ ".join(short(c["title"]) for c in COURSES if F[c["title"]]["weekly"]),
         equip_sentence=" · ".join(f"{short(c['title'])}: {F[c['title']]['equip']}" for c in COURSES if F[c["title"]]["equip"]))
