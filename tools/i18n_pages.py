@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""English and Japanese pages (home · courses · shop) — owner 4 Dec 2026, spec: Marketing Analytic/Agent Team/Content Creator/projects/web-i18n-dec26/SPEC-i18n.md
+"""English, Japanese and Burmese pages (home · courses · shop) — owner 4 Dec 2026, spec: Marketing Analytic/Agent Team/Content Creator/projects/web-i18n-dec26/SPEC-i18n.md
 
 Called from tools/build_pages.py (it passes its own globals, so the page shell, the shop script and the LINE helpers are the Thai site's own).
-All words live in data/i18n/en.json and data/i18n/ja.json; data/i18n/shared.json holds the one number that is not in courses.json (the International price),
+All words live in data/i18n/<code>.json (en · ja · my); data/i18n/shared.json holds the one number that is not in courses.json (the International price),
 the status of each language and a fingerprint of the Thai course text each translation was written from.
 
  · adding a language = a new data/i18n/<code>.json + its code in LANGS (+ its font line in I18N_CSS) — no other code changes
@@ -14,7 +14,7 @@ import hashlib, io, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 DATA = os.path.join(SITE, "data", "i18n")
-LANGS = ["en", "ja"]
+LANGS = ["en", "ja", "my"]
 PAGES = {"home": "/", "courses": "/courses/", "shop": "/shop/"}   # the Thai page each translated page stands next to
 ORIGIN = "https://djlabsiam.com"
 
@@ -51,6 +51,14 @@ html[lang=ja]{--font-family-body:'Noto Sans Thai',Prompt,"Hiragino Kaku Gothic P
 .mbar a{white-space:nowrap}
 html[lang=en] .mbar a{font-size:13px}
 html[lang=ja] .mbar a{font-size:12px}
+html[lang=my]{--font-family-body:'Noto Sans Myanmar','Myanmar Text','Myanmar Sangam MN','Padauk',Prompt,'Noto Sans Thai',sans-serif;--font-family-display:'Noto Sans Myanmar','Myanmar Text','Myanmar Sangam MN','Padauk',Prompt,sans-serif}
+html[lang=my] body{line-height:1.85;overflow-wrap:anywhere}
+html[lang=my] h1,html[lang=my] h2,html[lang=my] h3,html[lang=my] .ic b{line-height:1.6;overflow-wrap:break-word}
+html[lang=my] h1{font-size:clamp(28px,5.4vw,50px)}
+html[lang=my] .topbar{line-height:1.8}
+html[lang=my] .topbar>div{padding-top:5px;padding-bottom:5px}
+html[lang=my] .btn,html[lang=my] .schip,html[lang=my] summary,html[lang=my] .lng a,html[lang=my] .mnav a,html[lang=my] label{line-height:1.7}
+html[lang=my] .mbar a{font-size:12px;white-space:normal;line-height:1.5;text-align:center}
 html[lang=ja] body{line-break:strict;overflow-wrap:anywhere}
 html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3{word-break:auto-phrase;overflow-wrap:break-word}
 .pgm>.hero.ihero{padding-right:0}
@@ -168,12 +176,16 @@ def build(g):
                             (path_of(L, "shop"), "/assets/img/home-shop-800.webp", 800, 600, h["shop_alt"], h["shop_t"], h["shop_d"]),
                             (path_of(L, "courses"), "/assets/img/course-photo-basic-dj-800.webp", 800, 533, h["learn_alt"], h["learn_t"], h["learn_d"].format(**v)),
                             ("/book/?lang=en", g["PRACTICE_POSTER"], 1280, 720, h["room_alt"], h["room_t"], h["room_d"])))
+        if h.get("date_fmt"):   # a language with its own numeric date pattern ({d} {m} {y}); en/ja keep their own wording below
+            datejs = "'" + h["date_fmt"].replace("{d}", "'+(+m[3])+'").replace("{m}", "'+(+m[2])+'").replace("{y}", "'+m[1]+'") + "'"
+        else:
+            datejs = "L==='ja'?(+m[1])+'年'+(+m[2])+'月'+(+m[3])+'日':(+m[3])+' '+M[+m[2]-1]+' '+m[1]"
         promo_js = ("<script>(function(){var b=document.querySelector('.ipromo');if(!b)return;var k=b.dataset.key,L=" + json.dumps(L) + ",T=" + json.dumps(h["promo"], ensure_ascii=False) + ",T2=" + json.dumps(h["promo_nodate"], ensure_ascii=False) +
                     ",M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];"
                     "fetch(b.dataset.rpc,{method:'POST',headers:{apikey:k,Authorization:'Bearer '+k,'Content-Type':'application/json'},body:'{}'}).then(function(r){if(!r.ok)throw 0;return r.json()})"
                     ".then(function(l){var p=Array.isArray(l)&&l[0];if(!p||typeof p.name!=='string'||!p.name.trim())return;var m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(p.endDate||''),a=document.createElement('a');"
                     "a.href='https://line.me/R/oaMessage/%40djlabsiam/?'+encodeURIComponent(" + json.dumps(u["line_promo"]) + ");a.rel='noopener';"   # the promotion's Thai name is never shown or sent
-                    "a.textContent=m?T.replace('{date}',L==='ja'?(+m[1])+'年'+(+m[2])+'月'+(+m[3])+'日':(+m[3])+' '+M[+m[2]-1]+' '+m[1]):T2;b.appendChild(a)}).catch(function(){})})();</script>\n")
+                    "a.textContent=m?T.replace('{date}'," + datejs + "):T2;b.appendChild(a)}).catch(function(){})})();</script>\n")
         body = (f'<section class="hero ihero"><h1>{E(h["h1"])}</h1>'
                 f'<nav class="icards" aria-label="{E(h["h1"])}">{cards}</nav>'
                 f'<div class="ipromo" data-rpc="{E(rpc)}" data-key="{E(key)}"></div></section>'
