@@ -1356,18 +1356,6 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e){e[0].is
 </script>"""
 
 
-H3D_JS = """<script>
-(function(){var b=document.getElementById('h3d-go');if(!b)return;
-b.addEventListener('click',function(){var s=document.getElementById('h3d-s'),sc=document.createElement('script');sc.type='module';sc.src='/assets/vendor/model-viewer.min.js';document.head.appendChild(sc);
-var v=document.createElement('model-viewer');v.setAttribute('src','@@M3@@b919dcc5-187e-4d4c-b3d8-b4b9d3b084d1.glb');v.setAttribute('alt','โมเดล 3 มิติของ DDJ-FLX4');
-['camera-controls','auto-rotate','ar'].forEach(function(a){v.setAttribute(a,'')});v.setAttribute('shadow-intensity','1');v.setAttribute('camera-orbit','-30deg 70deg 85%');
-v.setAttribute('ar-modes','webxr scene-viewer quick-look');v.setAttribute('ar-scale','fixed');v.setAttribute('ar-placement','floor');
-var a=document.createElement('button');a.type='button';a.slot='ar-button';a.className='h3d-ar';a.textContent='วางเครื่องในห้องของคุณ (AR)';v.appendChild(a);
-v.addEventListener('error',function(){v.remove();b.hidden=false;b.textContent='เปิดดู 3D ที่ SHOP';b.onclick=function(){location.href='/shop/'}});
-b.hidden=true;s.appendChild(v)})})();
-</script>"""
-
-
 EQUIP_MSG = "สนใจอุปกรณ์ DJ ของ DJ LAB SIAM"   # equipment-only pre-filled LINE message (courses use their own per-course message)
 
 
@@ -1386,27 +1374,6 @@ if(rm){v.loop=false;b.hidden=false}
 else if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting){v.muted=true;snd();play()}else v.pause()}).observe(v);
 else b.hidden=false})();
 </script>"""
-
-
-def practice_html():
-    """Practice-room section: text + landscape video on one row. No prices/hours/opening times here - those live in the booking system and FAQ."""
-    return (f'<section class="hsec" id="practice" aria-labelledby="pr-h"><div class="hpr"><div class="hpr-t"><h2 id="pr-h">ห้องซ้อม DJ</h2>'
-            f'<p>ห้องซ้อมของ DJ LAB SIAM ที่ Lido Connect สยามสแควร์ จองผ่านเว็บได้เลย เลือกวัน เวลา และ Set up ที่ต้องการได้ที่หน้าจองห้อง</p>'
-            f'<div class="acts"><a class="btn pri" href="/book/">จองห้องซ้อม</a></div></div>'
-            f'<div class="hpr-v"><video id="pr-v" muted loop playsinline preload="none" poster="{PRACTICE_POSTER}" width="1280" height="720" aria-label="วิดีโอแนะนำห้องซ้อม DJ ของ DJ LAB SIAM">'
-            f'<source src="{PRACTICE_VIDEO}" type="video/mp4"></video>'
-            f'<button type="button" class="hpr-go" id="pr-go" hidden aria-label="เล่นวิดีโอห้องซ้อม">{ic("play", 30)}</button>'
-            f'<button type="button" class="hpr-snd" id="pr-snd" aria-pressed="false" aria-label="เปิดเสียงวิดีโอ"><span class="s-off">{ic("mute", 22)}</span><span class="s-on">{ic("vol", 22)}</span></button></div></div></section>')
-
-
-def news_card_html():
-    """Home page news card: the latest report (/news/sync-2026/), picture only - the clip is on the report page (nothing is preloaded here)."""
-    return ('<section class="hsec" id="news" aria-labelledby="nw-h"><div class="hgm"><article class="hgm-c"><div class="hgm-v">'
-            '<img src="/news/sync-2026/booth-800.webp" width="800" height="534" alt="โต๊ะ AlphaTheta ในงาน มีมอนิเตอร์สปีกเกอร์ แท็บเล็ต และ DJ Controller วางบนโต๊ะ" loading="lazy" decoding="async"></div>'
-            '<div class="in"><span class="tag">กิจกรรมจบแล้ว</span><h2 id="nw-h">เปิด SYNC! ลองมิกซ์เพลงครั้งแรกในชีวิตด้วย DJ Controller</h2>'
-            '<p>กิจกรรมฟรีวันที่ 7–8 พฤศจิกายน 2569 ที่ Siam Square One ทางลาดหน้า Shop FILA ไม่ต้องมีพื้นฐาน มี Staff และ DJ Instructor แนะนำทีละสเต็ป</p>'
-            '<div class="acts"><a class="btn pri" href="/news/sync-2026/">ดูภาพและคลิปจากงาน</a></div>'
-            '<small>ภาพ: Mahajak / AlphaTheta</small></div></article></div></section>')
 
 
 # phone home: the models in the swipe window (id in web_products · name · kind). Price, picture and "still sold" are read live in the browser (assets/js/mobile.js)
@@ -1431,8 +1398,9 @@ def phone_teacher(name):
             f'style="width:{s * 100:.1f}%;left:{left / 3.2:.1f}%;top:{(132 - ey * s) / 4:.1f}%"><span>{E(name)}</span></li>')
 
 
-def home_phone_html():
-    """Phone home (≤760px, owner's mock-up A, 8 Dec 2026): shop first (swipe window, categories, promotions), then courses, teachers, questions, practice room, visit. Hidden on wider screens by mobile.css."""
+def home_blocks_html(faq):
+    """The home page, all widths (owner's mock-ups, 8 Dec 2026): shop first (products, categories, promotions), then courses, teachers, the CDJ demo, practice room, more, visit.
+    Phone layout = mobile.css · computer layout = home-desk.css · class "mdesk" = computer only, "mfaq" / "mphone" = phone only."""
     basics = [c["title"] for c in COURSES if c["title"].startswith("Basic")]
     if not (SHARED_ALL and FP and basics == PRACTICE_COURSES):
         die("phone home says every basic course has the same total hours and all courses one price, but courses.json no longer does")
@@ -1447,28 +1415,49 @@ def home_phone_html():
     podcast = (f'<a class="mnews" data-pod href="https://youtu.be/{E(ep["yt"])}" target="_blank" rel="noopener"><span class="pic"><img src="/assets/img/podcast/{E(ep["img"])}" width="960" height="540" alt="" loading="lazy" decoding="async"></span>'
                f'<span class="txt"><em>Podcast</em><b>{E(ep["alt"].replace("DJ LAB Podcast ", ""))}</b><small>ออนไลน์แล้วบน YouTube</small><u>ดูตอนนี้ {ic("arrow", 18)}</u></span></a>')
     courses = "".join(
-        f'<li><a href="/courses/#{cid(c["title"])}"><img src="/assets/img/course-photo-{cid(c["title"]).replace("-class", "")}-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async">'
+        f'<li><a href="/courses/#{cid(c["title"])}"><img src="/assets/img/course-photo-{cid(c["title"]).replace("-class", "")}-480.webp" srcset="/assets/img/course-photo-{cid(c["title"]).replace("-class", "")}-480.webp 480w, /assets/img/course-photo-{cid(c["title"]).replace("-class", "")}-800.webp 800w" sizes="(min-width:761px) 30vw, 72px" width="480" height="320" alt="" loading="lazy" decoding="async">'
         f'<span><b>{E(c["title"])}</b><small>{E(PHONE_COURSE_LINE[c["title"]])}</small></span>{ic("arrow", 18)}</a></li>' for c in COURSES)
-    faq = "".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ_RENDERED[1:4])
+    short_faq = "".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ_RENDERED[1:4])
     price = re.search(r"\d[\d,]*", F0["price"]).group(0)
     course_msg = "อยากเริ่มเรียน DJ ที่ DJ LAB SIAM"
     ask = lambda msg, label: f' data-line="{line_url(msg)}" data-label="{label}"'
     shop_bar, course_bar = ask(EQUIP_MSG, "ถามราคา"), ask(course_msg, "ถามคอร์ส")
+    pod = next(x for x in PROGRAMS if x["name"] == "DJ LAB Podcast")
+    ext = ' target="_blank" rel="noopener"'
+    more = "".join(
+        f'<article><img src="{src}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async"{cls}><h3>{E(t)}</h3><a href="{E(url)}"{ext if url.startswith("http") else ""}>{E(label)} {ic("arrow", 18)}</a></article>'
+        for src, w, h, cls, t, url, label in (
+            ("/assets/img/pc-ddj-flx4.webp", 640, 384, ' class="light"', "ดูเครื่อง 3 มิติ และวางในห้องด้วย AR", A.shop, "ไปที่ SHOP"),
+            ("/assets/img/game-signal-flow-640.webp", 640, 360, "", "เกม Signal Flow ฝึกต่อสายเครื่องเสียง", "/game/", "ไปที่หน้าเกม"),
+            (f'/assets/img/sunday/{E(SUNDAY[0]["img"])}', 960, 540, "", "Sunday Live ทุกวันอาทิตย์ 18:30 น.", "https://www.facebook.com/PioneerDjLabSiam/", "ติดตามบน Facebook"),
+            (f'/assets/img/podcast/{E(ep["img"])}', 960, 540, "", pod["name"], LISTEN[0]["url"], LISTEN[0]["label"])))
+    visit_faq = "".join(f'<details class="q"{" open" if i == 0 else ""}><summary>{E(q)}</summary><p>{E(a)}</p></details>' for i, (q, a) in enumerate(faq))
     return (f'<div class="mhome" data-rest="{origin}/rest/v1/" data-img="{origin}/storage/v1/object/public/product-images/" data-key="{key}">'
-            f'<section class="mstagesec" aria-label="สินค้าแนะนำ"{shop_bar}><div class="mstage">{slides}</div><div class="mticks" aria-hidden="true"></div></section>'
+            f'<section class="mstagesec"{shop_bar}><div class="mlead"><h1>ร้านอุปกรณ์ DJ<br>กลางสยาม</h1>'
+            f'<p>ตัวแทนจำหน่ายอย่างเป็นทางการ Pioneer DJ, AlphaTheta, NEO by OYAIDE<span class="mdesk"> มีโรงเรียนและห้องซ้อมอยู่ที่เดียวกัน</span></p>'
+            f'<div class="mrow mdesk"><a class="mbtn ink" href="{A.shop}">ดูสินค้าและราคาทั้งหมด</a><a class="mbtn red" href="{line_url(EQUIP_MSG)}" rel="noopener">ทัก LINE ถามราคา</a></div></div>'
+            f'<div class="mshow"><div class="mstage">{slides}</div><div class="mticks" aria-hidden="true"></div><div class="mrail mdesk" role="group" aria-label="เลือกรุ่น"></div></div></section>'
             f'<section class="mshelf"{shop_bar}><nav class="mcats" aria-label="หมวดสินค้า">{cats}</nav>'
-            f'<a class="mbtn ink" href="{A.shop}">ดูสินค้าและราคาทั้งหมด</a><p class="mnote">ราคาปกติรวม VAT 7% ไม่ใช่ราคาโปรโมชัน</p>'
-            f'<h2 class="mnh">โปรโมชั่นและอัปเดต</h2><div class="mfeed" tabindex="0" aria-label="โปรโมชั่นและอัปเดตจากร้าน ปัดเพื่อดูต่อ">{podcast}</div><div class="mticks ft" aria-hidden="true"></div></section>'
+            f'<a class="mbtn ink mall" href="{A.shop}">ดูสินค้าและราคาทั้งหมด</a><p class="mnote">ราคาปกติรวม VAT 7% ไม่ใช่ราคาโปรโมชัน<span class="mdesk"> · จำหน่ายอุปกรณ์ UDG ด้วย</span></p>'
+            f'<h2 class="mnh">โปรโมชั่นและอัปเดต</h2><div class="mfeed" tabindex="0" aria-label="โปรโมชั่นและอัปเดตจากร้าน">{podcast}</div><div class="mticks ft" aria-hidden="true"></div></section>'
             f'<section class="mlearn"{course_bar}><img class="wide" src="/assets/img/course-photo-basic-dj-800.webp" width="800" height="533" alt="มือกำลังหมุนปุ่มบนเครื่อง DJ" loading="lazy" decoding="async">'
-            f'<h2>ไม่เคยจับเครื่อง<br>ก็เริ่มได้</h2><p>สอนตัวต่อตัวโดย DJ มืออาชีพ บนอุปกรณ์มาตรฐาน Pioneer DJ/AlphaTheta ยังไม่ต้องมีเครื่องก็เรียนได้</p>'
-            f'<p class="fee"><b>{price}</b> บาท ต่อคอร์ส<br><span>คอร์ส {FP["learn"] + FP["practice"]} ชั่วโมง (เรียน+ซ้อม) ทุกคอร์สพื้นฐาน</span></p>'
-            f'<ul class="mcourses">{courses}</ul><a class="mbtn red" href="{line_url(course_msg)}" rel="noopener">ถามคอร์สทาง LINE</a></section>'
+            f'<div class="msay"><h2>ไม่เคยจับเครื่อง<br>ก็เริ่มได้</h2><p>สอนตัวต่อตัวโดย DJ มืออาชีพ บนอุปกรณ์มาตรฐาน Pioneer DJ/AlphaTheta ยังไม่ต้องมีเครื่องก็เรียนได้</p>'
+            f'<p class="fee"><b>{price}</b> บาท ต่อคอร์ส<br><span>คอร์ส {FP["learn"] + FP["practice"]} ชั่วโมง (เรียน+ซ้อม) ทุกคอร์สพื้นฐาน</span></p></div>'
+            f'<ul class="mcourses">{courses}</ul><div class="mrow"><a class="mbtn red" href="{line_url(course_msg)}" rel="noopener">ถามคอร์สทาง LINE</a><a class="mbtn line mdesk" href="/courses/">ดูรายละเอียดคอร์ส</a></div></section>'
             f'<section class="mcrew"{course_bar}><h2>สอนโดย DJ มืออาชีพ</h2><ul>{"".join(phone_teacher(t["name"]) for t in TEACHERS)}</ul></section>'
-            f'<section class="mfaq"{course_bar}><h2>ก่อนตัดสินใจ</h2>{faq}</section>'
-            f'<section class="mroom"><img src="{PRACTICE_POSTER}" width="1280" height="720" alt="ห้องซ้อม DJ ของร้าน" loading="lazy" decoding="async"><div><h2>ห้องซ้อม</h2><p>เลือกวัน เวลา อุปกรณ์ จองผ่านเว็บได้เลย</p><a class="mbtn white" href="/book/">จองห้องซ้อม</a></div></section>'
-            f'<section class="mvisit"><h2>มาลองเครื่องจริง<br>ที่สยามสแควร์</h2><img class="wide" src="/assets/img/location-wide.webp" width="1600" height="587" alt="หน้าร้าน DJ LAB SIAM ที่ Lido Connect ชั้น 2" loading="lazy" decoding="async">'
-            f'<p>Lido Connect ชั้น 2 สยามสแควร์ ซอย 3<br>เปิดทุกวัน 12:00–20:00</p>'
-            f'<div class="two"><a class="mbtn ink" href="https://maps.google.com/?cid=14947686714332238791" target="_blank" rel="noopener">เปิดแผนที่</a><a class="mbtn line" href="tel:0886560464">โทรหาร้าน</a></div></section></div>')
+            f'<section class="mfaq"{course_bar}><h2>ก่อนตัดสินใจ</h2>{short_faq}</section>'
+            + cdj_demo.section_html(line_btn(EQUIP_MSG, "ทัก LINE ถามราคาอุปกรณ์"), home=True) +
+            f'<section class="mroom" id="practice"><img class="mphone" src="{PRACTICE_POSTER}" width="1280" height="720" alt="ห้องซ้อม DJ ของร้าน" loading="lazy" decoding="async">'
+            f'<div class="hpr-v mdesk"><video id="pr-v" muted loop playsinline preload="none" poster="{PRACTICE_POSTER}" width="1280" height="720" aria-label="วิดีโอแนะนำห้องซ้อม DJ ของ DJ LAB SIAM">'
+            f'<source src="{PRACTICE_VIDEO}" type="video/mp4"></video>'
+            f'<button type="button" class="hpr-go" id="pr-go" hidden aria-label="เล่นวิดีโอห้องซ้อม">{ic("play", 30)}</button>'
+            f'<button type="button" class="hpr-snd" id="pr-snd" aria-pressed="false" aria-label="เปิดเสียงวิดีโอ"><span class="s-off">{ic("mute", 22)}</span><span class="s-on">{ic("vol", 22)}</span></button></div>'
+            f'<div class="mrt"><h2>ห้องซ้อม</h2><p>เลือกวัน เวลา อุปกรณ์ จองผ่านเว็บได้เลย</p><a class="mbtn white" href="/book/">จองห้องซ้อม</a></div></section>'
+            f'<section class="mmore mdesk" aria-label="อื่นๆ จาก DJ LAB SIAM">{more}</section>'
+            f'<section class="mvisit"><div class="mvin"><h2>มาลองเครื่องจริง<br>ที่สยามสแควร์</h2><img class="wide" src="/assets/img/location-wide.webp" width="1600" height="587" alt="หน้าร้าน DJ LAB SIAM ที่ Lido Connect ชั้น 2" loading="lazy" decoding="async">'
+            f'<p>Lido Connect ชั้น 2 สยามสแควร์ ซอย 3<br>เปิดทุกวัน 12:00–20:00<span class="mdesk"><br>02-252-5868 · 088-656-0464</span></p>'
+            f'<div class="two"><a class="mbtn ink" href="https://maps.google.com/?cid=14947686714332238791" target="_blank" rel="noopener">เปิดแผนที่</a><a class="mbtn line" href="tel:0886560464">โทรหาร้าน</a></div></div>'
+            f'<div class="mvfaq faq mdesk" id="faq"><h2>คำถามที่พบบ่อย</h2><div class="qs">{visit_faq}</div></div></section></div>')
 
 
 DEMO_SHORT_JS = ("<script>document.getElementById('dm-stick').addEventListener('click',function(){if(matchMedia('(max-height:500px)').matches)"
@@ -1489,40 +1478,7 @@ def demo_page():
 def home_page():
     live = A.home == "/"
     pairs = home_faq_pairs()
-    faq = "".join(f'<details class="q"{" open" if i == 0 else ""}><summary>{E(q)}</summary><p>{E(a)}</p></details>' for i, (q, a) in enumerate(pairs))
-    pod = next(x for x in PROGRAMS if x["name"] == "DJ LAB Podcast")
-    pod_btns = "".join(f'<a class="btn {"pri" if i == 0 else "sec"}" href="{E(x["url"])}" target="_blank" rel="noopener">{E(x["label"])} {ic("ext", 18)}</a>' for i, x in enumerate(LISTEN))
-    body = (
-        cdj_demo.section_html(line_btn(EQUIP_MSG, "ทัก LINE ถามราคาอุปกรณ์"), phone=True) + home_phone_html() +
-        news_card_html() +
-        cdj_demo.invite_html(line_btn("อยากเริ่มเรียน DJ ที่ DJ LAB SIAM", "ทัก LINE ถามคอร์ส"), len(TEACHERS)) +
-        practice_html() +
-        f'<section class="hsec" id="shop3d"><div class="h3d"><div class="h3d-t"><h2>ดูเครื่องแบบ 3 มิติ แล้ววางในห้องคุณด้วย AR</h2>'
-        f'<p>ตัวแทนจำหน่ายอย่างเป็นทางการของ Pioneer DJ, AlphaTheta และ NEO by OYAIDE · จำหน่ายอุปกรณ์ UDG ด้วย · เลือกอุปกรณ์ที่ SHOP แล้วกด "ดู 3D" เพื่อหมุนดูทุกมุม บนมือถือหรือแท็บเล็ตกด AR เพื่อวางเครื่องบนโต๊ะหรือพื้นที่จริงของคุณ เห็นขนาดจริงก่อนตัดสินใจ</p>'
-        f'<ul><li>หมุนและซูมดูรายละเอียดเครื่อง</li><li>วางด้วย AR ในห้องหรือสตูดิโอของคุณ</li><li>ดูราคาและสถานะสินค้าในหน้าเดียว</li></ul>'
-        f'<div class="acts"><a class="btn pri" href="/shop/">ไปที่ SHOP</a>{line_btn(EQUIP_MSG, "ทัก LINE ถามเรื่องอุปกรณ์", "sec")}</div></div>'
-        f'<div class="h3d-s" id="h3d-s"><img src="/assets/img/pc-ddj-flx4.webp" width="640" height="384" alt="Pioneer DJ DDJ-FLX4" loading="lazy" decoding="async">'
-        f'<button type="button" class="btn sec" id="h3d-go">ลองหมุน 3D</button></div></div></section>'
-        f'<section class="hsec" id="gamemember"><div class="hgm">'
-        f'<article class="hgm-c" aria-labelledby="hgm-g"><div class="hgm-v">{game_cover_img("signal-flow", "ภาพจากเกม Signal Flow: โต๊ะดีเจที่ต่อสายสัญญาณครบ มีเครื่องเล่นดีเจ มิกเซอร์ เครื่องเล่นแผ่นเสียง และลำโพง", sizes="(min-width:1200px) 640px, (min-width:960px) 54vw, 100vw")}<span class="cap">ภาพจากตัวเกม · โมเดลจำลองตามสเปก ไม่ใช่รูปสินค้าจริง</span></div><div class="in"><span class="tag">เกม</span><h2 id="hgm-g">เล่นเกม Signal Flow</h2>'
-        f'<p>ต่อสายสัญญาณให้ถูกเส้นทางจากต้นทางไปยังเครื่องผสมเสียง เปิดให้เล่นแล้ว</p>'
-        f'<ul><li>Phase 1–2 เล่นฟรีทุกคน</li><li>Phase 3 (14 ด่าน) เฉพาะสมาชิก</li><li>Phase 4 ยังไม่เปิดให้เล่น</li></ul>'
-        f'<div class="acts"><a class="btn pri" href="/game/">ไปที่หน้าเกม</a></div></div></article>'
-        f'</div></section>'
-        f'<section class="hsec" id="podcast"><div class="hlp"><div class="hlive"><div class="hl-t"><h2>Sunday Live ทุกวันอาทิตย์ 18:30 น.</h2>'
-        f'<p>ไลฟ์สดคุยเรื่อง DJ ทุกมิติ เทคนิค อุปกรณ์ วงการ และตอบคำถามกับทีม DJ LAB SIAM ทาง Facebook Page</p>'
-        f'<div class="acts"><a class="btn pri" href="https://www.facebook.com/PioneerDjLabSiam/" target="_blank" rel="noopener">ติดตามบน Facebook {ic("ext", 18)}</a>'
-        f'<a class="btn sec" href="/content/">ดูรายการทั้งหมด</a></div></div>{cover_slider()}</div>'
-        f'<div class="hpod"><div class="hp-t"><span class="tag">PODCAST</span><h2>{E(pod["name"])}</h2>'
-        f'<p>{E(pod["when"])}</p><div class="acts">{pod_btns}</div></div>{cover_slider(PODCAST_EPS, "podcast", "ปกตอนของ DJ LAB Podcast เรียงจากตอนล่าสุด")}</div></div></section>'
-        f'<section class="hsec hsec-visit"><div class="hvisit"><div class="ph"><img src="/assets/img/location-wide.webp" width="1600" height="587" alt="หน้าร้าน DJ LAB SIAM ที่ Lido Connect ชั้น 2" loading="lazy" decoding="async"></div>'
-        f'<div><h2>แวะมาที่ร้านได้เลย</h2><dl><dt>ที่อยู่</dt><dd>Lido Connect ชั้น 2, Siam Square Soi 3 ปทุมวัน กรุงเทพฯ 10330</dd>'
-        f'<dt>เปิด</dt><dd>ทุกวัน 12:00–20:00 น.</dd><dt>โทร</dt><dd><a href="tel:022525868">02-252-5868</a> · <a href="tel:0886560464">088-656-0464</a></dd></dl>'
-        f'<div class="cta"><a class="btn pri" href="https://maps.google.com/?cid=14947686714332238791" target="_blank" rel="noopener">เปิดแผนที่ {ic("ext", 18)}</a>'
-        f'<a class="btn sec" href="/book/">จองห้องซ้อม</a></div></div></div></section>'
-        f'<section class="hsec faq" id="faq"><h2>คำถามที่พบบ่อย</h2><div class="qs">{faq}</div></section>'
-        f'<section class="endcta"><h2>อยากได้เครื่อง หรืออยากเริ่มเรียน ทักมาคุยได้เลย</h2><div class="cta">{line_btn("ขอคำแนะนำจาก DJ LAB SIAM", "ทักหา LINE @djlabsiam")}'
-        f'<a class="btn sec" href="tel:022525868">{ic("phone", 18)} โทร 02-252-5868</a></div></section>')
+    body = home_blocks_html(pairs)
     graph = [SITE_ORG, SITE_LOCAL, SITE_WEB]
     ld = [{"@context": "https://schema.org", "@graph": graph},
           {"@context": "https://schema.org", "@type": "FAQPage", "@id": ORIGIN + "/#faqpage",
@@ -1530,7 +1486,7 @@ def home_page():
     title = "DJ LAB SIAM — โรงเรียนสอน DJ & Authorized Pioneer DJ Dealer"
     desc = "เรียน DJ จากมืออาชีพตัวจริง ตัวแทนจำหน่ายอุปกรณ์ Pioneer DJ และ AlphaTheta อย่างเป็นทางการ Lido Connect Siam Square"
     # the interactive demo's CSS/JS are large: serve them as cached static files (page HTML stays small), cache-busted by content hash
-    js_src = re.sub(r"</?script>", "", cdj_demo.js_html() + COV_JS + PRACTICE_JS + H3D_JS.replace("@@M3@@", re.match(r"https://[a-z0-9.-]+\.supabase\.co", book_backend()[0]).group(0) + "/storage/v1/object/public/product-3d/"))
+    js_src = re.sub(r"</?script>", "", cdj_demo.js_html() + PRACTICE_JS)
     css_src = minify_css(HOME_CSS)
     ver = {}
     for rel, txt in (("assets/js/home.js", js_src), ("assets/css/home.css", css_src)):
@@ -1541,7 +1497,7 @@ def home_page():
         ver[rel] = hashlib.md5(txt.encode("utf-8")).hexdigest()[:8]
     return shell(A.home, title, desc, body, robots=None if live else "noindex,follow", ld=ld, active="",
                  script="<script>(function(){var m=matchMedia('(max-width:760px)'),done=0;function go(){if(done||m.matches)return;done=1;var s=document.createElement('script');s.src='/assets/js/home.js?v=" + ver["assets/js/home.js"] + "';document.body.appendChild(s)}go();m.addEventListener('change',go)})();</script>" + chr(10) + f'<script src="/assets/js/mobile.js?v={asset_ver("assets/js/mobile.js")}" defer></script>' + chr(10),
-                 head_extra='<link rel="stylesheet" href="/assets/css/home.css?v=' + ver["assets/css/home.css"] + '">\n')
+                 head_extra='<link rel="stylesheet" href="/assets/css/home.css?v=' + ver["assets/css/home.css"] + '">\n' + f'<link rel="stylesheet" href="/assets/css/home-desk.css?v={asset_ver("assets/css/home-desk.css")}">\n')
 
 
 

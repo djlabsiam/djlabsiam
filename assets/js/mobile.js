@@ -3,7 +3,7 @@
 (function () {
   document.documentElement.classList.add('cfold');
   var phone = matchMedia('(max-width: 760px)');
-  /* home (≤760px): live prices and pictures in the swipe window, the promotions-and-updates slider, and the bottom bar's button following the section on screen.
+  /* home: live prices and pictures of the featured models (phones: swipe; computers: one large + a row of buttons), the promotions-and-updates cards, and on phones the bottom bar's button following the section on screen.
      Prices and pictures come from web_products, promotions from bot_promotions (name + end date only), updates from /data/popup.json. A failed read hides what it would have filled. */
   var home = document.querySelector('.mhome'), started = false;
   var MONTH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -13,7 +13,7 @@
     box.textContent = '';
     [].forEach.call(row.children, function () { box.appendChild(el('i')); });
     var mark = function () {
-      var first = row.children[0]; if (!first) return 0;
+      var first = row.children[0]; if (!first || !phone.matches) return 0;
       var i = Math.round(row.scrollLeft / (first.offsetWidth + 12));
       if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4 && row.scrollLeft > 0) i = row.children.length - 1;
       [].forEach.call(row.children, function (n, k) { n.classList.toggle('on', k === i); });
@@ -32,11 +32,11 @@
   }
   function picture(o) { return o && typeof o.img === 'string' && /^[A-Za-z0-9_-]{1,60}\.(webp|jpg|png)$/.test(o.img) ? '/assets/img/popup/' + o.img : ''; }
   function start() {
-    if (!home || started || !phone.matches) return;
+    if (!home || started) return;
     started = true;
     var rest = home.dataset.rest, auth = { apikey: home.dataset.key, Authorization: 'Bearer ' + home.dataset.key };
     function json(url, opt) { return fetch(url, opt).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
-    var stage = home.querySelector('.mstage'), sec = stage.parentNode;
+    var stage = home.querySelector('.mstage'), sec = stage.parentNode, rail = home.querySelector('.mrail');
     var ids = [].map.call(stage.children, function (s) { return s.dataset.id; });
     var sm = dots(stage, sec.querySelector('.mticks'));
     stage.addEventListener('scroll', sm, { passive: true });
@@ -48,9 +48,25 @@
         s.querySelector('img').src = home.dataset.img + p.image_path;
         s.querySelector('.meta b').textContent = '฿' + Number(p.price).toLocaleString('en-US');
       });
-      if (!stage.children.length) { sec.hidden = true; return; }
+      if (!stage.children.length) { sec.classList.add('noprice'); return; }
       sm = dots(stage, sec.querySelector('.mticks'));
-    }).catch(function () { sec.hidden = true; });
+      pickers();
+    }).catch(function () { sec.classList.add('noprice'); });
+    function pickers() {   /* computers: one button per model; the chosen one is shown large */
+      var cards = [].slice.call(stage.children);
+      function choose(i) {
+        cards.forEach(function (s, k) { s.classList.toggle('pick', k === i); });
+        [].forEach.call(rail.children, function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      }
+      cards.forEach(function (s, i) {
+        var b = el('button'), im = el('img');
+        b.type = 'button'; im.src = s.querySelector('img').src; im.alt = ''; b.appendChild(im);
+        b.appendChild(el('b', '', s.querySelector('h2').textContent)); b.appendChild(el('span', '', s.querySelector('.meta b').textContent));
+        b.addEventListener('click', function () { choose(i); });
+        rail.appendChild(b);
+      });
+      choose(0);
+    }
 
     var feed = home.querySelector('.mfeed'), marks = feed.nextElementSibling, pod = feed.querySelector('[data-pod]'), at = 0;
     var fm = dots(feed, marks);
@@ -85,7 +101,7 @@
     feed.addEventListener('scroll', function () { at = fm(); }, { passive: true });
     var auto = still ? 0 : setInterval(function () {   /* moves on by itself only while on screen; the first touch stops it for good */
       var r = feed.getBoundingClientRect(), n = feed.children.length;
-      if (n < 2 || r.bottom < 0 || r.top > innerHeight || document.hidden) return;
+      if (!phone.matches || n < 2 || r.bottom < 0 || r.top > innerHeight || document.hidden) return;
       at = (at + 1) % n;
       feed.scrollTo({ left: at * (feed.children[0].offsetWidth + 12), behavior: 'smooth' });
     }, 5000);
@@ -97,7 +113,7 @@
     function follow() {
       if (!phone.matches) return;
       var on = null;
-      [].forEach.call(sections, function (s) { if (!s.hidden && s.getBoundingClientRect().top < innerHeight * 0.55) on = s; });
+      [].forEach.call(sections, function (s) { if (s.offsetParent && s.getBoundingClientRect().top < innerHeight * 0.55) on = s; });
       var href = on && on.dataset.line || home0, label = on && on.dataset.label || 'ทัก LINE';
       if (bar.getAttribute('href') !== href) { bar.href = href; bar.textContent = label; }
     }
@@ -105,7 +121,6 @@
     follow();
   }
   start();
-  phone.addEventListener('change', start);
   /* /courses/: home-page questions that this page does not already answer (read from the home page, so the words live in one place) */
   var qs = document.querySelector('article.course') && document.querySelector('#faq .qs');
   if (qs && phone.matches) {

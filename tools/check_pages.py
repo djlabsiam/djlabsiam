@@ -224,27 +224,14 @@ if "home" in SRC:
     types = [n.get("@type") for n in graph]
     ok("Organization" in types and ["MusicSchool", "Store"] in types and "WebSite" in types, "home: JSON-LD Organization / MusicSchool+Store / WebSite missing")
     ok("02-252-5868" in hs and "https://maps.google.com/?cid=14947686714332238791" in hs, "home: phone / map link missing")
-    ok(hs.count("<h1") == 1 and "ซื้อ เรียน ซ้อม พร้อม DJ" in hs, "home: h1 missing")
-    _lp = re.search(r'<section class="hsec" id="podcast">.*?</section>', hs, re.S)   # Sunday Live + Podcast live in ONE section
-    ok(_lp is not None and _lp.group(0).count('class="hlive"') == 1 and _lp.group(0).count('class="hpod"') == 1, "home: Sunday Live and Podcast must be two panels of the single #podcast section")
-    ok(hs.count('class="hlive"') == 1 and hs.count('class="hpod"') == 1, "home: Sunday Live / Podcast blocks must not be duplicated or split into separate sections")
-    if _lp:
-        ok("Sunday Live ทุกวันอาทิตย์ 18:30 น." in _lp.group(0) and "DJ LAB Podcast" in _lp.group(0), "home: Sunday Live / Podcast headings missing")
-        ok("https://www.facebook.com/PioneerDjLabSiam/" in _lp.group(0) and 'href="/content/"' in _lp.group(0), "home: Sunday Live Facebook / content links missing")
-        ok(_lp.group(0).count('class="cov"') == 2 and 'class="btn pri"' in _lp.group(0).split('class="hpod"')[1], "home: Podcast listen button / two cover sliders missing")
-        _sv = json.load(open(os.path.join(SITE, "data", "sunday-covers.json"), encoding="utf-8"))["items"]   # Sunday Live slider holds Sunday covers only: no Podcast episode (same YouTube id, image or title) and the counter matches the data
-        _pe = json.load(open(os.path.join(SITE, "data", "podcast-episodes.json"), encoding="utf-8"))["items"]
-        _hl = _lp.group(0).split('class="hpod"')[0]
-        ok(not ({x.get("yt") for x in _sv} & {x.get("yt") for x in _pe if x.get("yt")}) and not any("podcast" in x["img"].lower() or "podcast" in x["alt"].lower() for x in _sv), "data/sunday-covers.json: a Podcast episode is mixed into the Sunday Live slider")
-        ok(_hl.count('class="cv') - _hl.count('class="cv-') == len(_sv) and f'<span class="cv-i">1</span> / {len(_sv)}<' in _hl and all(x["img"] in _hl for x in _sv) and not any(x["img"] in _hl for x in _pe), "home: Sunday Live slides / counter must match data/sunday-covers.json (and carry no Podcast cover)")
-    _ct = re.search(r'<div class="cta dm-cta-top">(.*?)</div>', hs, re.S)   # phone: LINE button above the demo, same link as the one under it
-    _cb = re.search(r'<div class="dm-body">.*?<div class="cta">(.*?)</div>', hs, re.S)
-    _lh = lambda m: re.findall(r'href="(https://line\.me/[^"]+)"', m.group(1)) if m else []
-    ok(len(_lh(_ct)) == 1 and _lh(_ct) == _lh(_cb), "home: the LINE button above the demo (phone) must exist and use the same link as the one under the demo")
-    ok(hs.index('dm-cta-top"') < hs.index('id="dm-stage"'), "home: the phone LINE button must come before the demo stage")
+    ok(hs.count("<h1") == 1 and "<h1>ร้านอุปกรณ์ DJ<br>กลางสยาม</h1>" in hs, "home: h1 missing")
+    _sv = json.load(open(os.path.join(SITE, "data", "sunday-covers.json"), encoding="utf-8"))["items"]
+    _pe = json.load(open(os.path.join(SITE, "data", "podcast-episodes.json"), encoding="utf-8"))["items"]
+    ok(not ({x.get("yt") for x in _sv} & {x.get("yt") for x in _pe if x.get("yt")}) and not any("podcast" in x["img"].lower() or "podcast" in x["alt"].lower() for x in _sv), "data/sunday-covers.json: a Podcast episode is mixed into the Sunday Live covers")
     _mh = re.search(r'<div class="mhome" data-rest="https://.*?</section></div>', hs, re.S)   # phone home = owner's mock-up A (8 Dec 2026)
     _mh = _mh.group(0) if _mh else ""
     ok(re.findall(r'<section class="(\w+)"', _mh) == ["mstagesec", "mshelf", "mlearn", "mcrew", "mfaq", "mroom", "mvisit"], "home (phone): the seven blocks of mock-up A, in order")
+    ok(all(x in _mh for x in ('class="mcrew"', 'id="demo"', 'class="mroom"', 'class="mmore mdesk"', 'class="mvisit"')) and _mh.index('class="mcrew"') < _mh.index('id="demo"') < _mh.index('class="mroom"') < _mh.index('class="mmore mdesk"') < _mh.index('class="mvisit"'), "home: the blocks of the computer mock-up, in order")
     ok(_mh.count('class="mslide"') == 6 and "฿" not in _mh and 'class="meta"><div><h2>' in _mh, "home (phone): six models in the swipe window and no price written into the page (prices are read live)")
     ok("ร้านอุปกรณ์ DJ<br>กลางสยาม" in hs and "คอร์ส 36 ชั่วโมง (เรียน+ซ้อม) ทุกคอร์สพื้นฐาน" in _mh and "สอนโดย DJ มืออาชีพ" in _mh and "เลือกวัน เวลา อุปกรณ์ จองผ่านเว็บได้เลย" in _mh and 'media="(max-width:760px)" srcset="data:image/gif' in hs,
        "home (phone): the owner's wording, and the device photo not fetched on phones")
@@ -253,28 +240,25 @@ if "home" in SRC:
        "home (phone): mobile.js reads live prices and promotion name + end date only, writes no HTML, and is on the page once")
     _ak = re.search(r'<div class="dm-ask" id="dm-ask" hidden><p>(.*?)</p>(.*?)</div>', hs, re.S)   # invite after the first stage of the demo
     ok(_ak is not None and _ak.group(1) == "อยากเล่นแบบนี้? ทัก LINE" and 'href="https://line.me/' in _ak.group(2), "home: demo invite (#dm-ask) must read exactly 'อยากเล่นแบบนี้? ทัก LINE' and carry the LINE button")
-    _h1 = re.search(r'<h1>.*?</h1>', hs, re.S)   # the headline's own name must not include the "tap to plug in" hint
-    ok(_h1 is not None and "แตะเพื่อเสียบ" not in re.sub(r"<[^>]+>", "", _h1.group(0)) and 'aria-label="DJ LAB"' in _h1.group(0), "home: the hint 'แตะเพื่อเสียบ' must stay out of the H1 text and the stick's name")
+    _h1 = re.search(r'<h2>ลองเล่น CDJ-3000X.*?</h2>', hs, re.S)   # the demo heading's own name must not include the "tap to plug in" hint
+    ok(_h1 is not None and "แตะเพื่อเสียบ" not in re.sub(r"<[^>]+>", "", _h1.group(0)) and 'aria-label="DJ LAB"' in _h1.group(0), "home: the hint 'แตะเพื่อเสียบ' must stay out of the demo heading and the stick's name")
     _hc = read(os.path.join(SITE, "assets", "css", "home.css"))   # phone numbers in the visit block: tap area ≥44px tall (10px padding top+bottom on the line)
     ok("a[href^=tel]{display:inline-block;padding:10px 0;margin:-10px 0}" in _hc, "home: the phone links in the visit block lost their ≥44px tap area")
     _eq = "สนใจอุปกรณ์ DJ ของ DJ LAB SIAM"   # equipment vs course LINE buttons are separate: pre-filled message lives in the link only
     _ln = lambda frag: [(urllib.parse.unquote(m.group(1)), html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()) for m in re.finditer(r'<a [^>]*href="https://line\.me/R/oaMessage/%40djlabsiam/\?([^"]+)"[^>]*>(.*?)</a>', frag, re.S)]
-    _dm = re.search(r'<section class="hero dm(?: mh)?".*?</section>', hs, re.S)
+    _dm = re.search(r'<section class="hero dm mh".*?</section>', hs, re.S)
     _dml = _ln(_dm.group(0)) if _dm else []
-    ok(len(_dml) >= 3 and all(m == _eq and "คอร์ส" not in m and "คอร์ส" not in l and "อุปกรณ์" in l for m, l in _dml), f"home: every LINE button in the demo must carry the equipment-only message {_eq!r} and an equipment label (no 'คอร์ส') — found {_dml}")
-    _sh = re.search(r'<section class="hsec" id="shop3d">.*?</section>', hs, re.S)
-    _shl = _ln(_sh.group(0)) if _sh else []
-    ok(len(_shl) == 1 and _shl[0][0] == _eq and "อุปกรณ์" in _shl[0][1] and "คอร์ส" not in _shl[0][1], "home: #shop3d must have one LINE button with the equipment-only message and label")
-    _iv = re.search(r'<section class="dm-inv".*?</section>', hs, re.S)
-    _ivl = _ln(_iv.group(0)) if _iv else []
-    ok(len(_ivl) == 1 and "อุปกรณ์" not in _ivl[0][0] and "อุปกรณ์" not in _ivl[0][1] and "คอร์ส" in _ivl[0][1], "home: the course LINE button under the demo must not mention equipment")
+    ok(len(_dml) == 1 and _dml[0][0] == _eq and "อุปกรณ์" in _dml[0][1] and "คอร์ส" not in _dml[0][1], f"home: the demo's LINE button must carry the equipment-only message {_eq!r} and an equipment label — found {_dml}")
+    ok("news/sync-2026" not in re.sub(r'<details class="mnav">.*?</details>', "", hs, flags=re.S) and 'class="endcta"' not in hs, "home: the ended SYNC! card and the second contact band were removed (owner 8 Dec 2026)")
+    _hd = read(os.path.join(SITE, "assets", "css", "home-desk.css"))
+    ok("@media (min-width:761px)" in _hd and hs.count(f'/assets/css/home-desk.css?v={hashlib.md5(io.open(os.path.join(SITE, "assets", "css", "home-desk.css"), "rb").read()).hexdigest()[:8]}') == 1, "home: computer styles must be linked once with the current version and apply from 761px only")
     _vis = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</(script|style)>", "", hs, flags=re.S)))   # UDG is a small sub-dealer line: never next to official/partner wording, never in the course strip; 10K+ not cleared
     _ud = [c for c in re.split(r"[·|.\n]", _vis) if "UDG" in c]
     ok(len(_ud) >= 1 and not any(re.search(r"เป็นทางการ|official|พาร์ทเนอร์|partner", c, re.I) for c in _ud), f"home: UDG must appear (as a sub-dealer line) and never in a clause with official/partner wording — {_ud}")
     ok("10K+" not in _vis, "home: 10K+ is not cleared for the site")
     ok('id="coursebar"' not in hs and not re.search(r"cb-[a-z]+", hs) and "cb-" not in read(os.path.join(SITE, "assets", "css", "home.css")), "home: the course price strip (#coursebar / cb-*) was cut by the owner on 2 Nov — it must not come back")   # prices stay in FAQ and /courses/
-    _pr = re.search(r'<section class="hsec" id="practice".*?</section>', hs, re.S)   # practice-room section: text + landscape video, no money/hours claims, light video file
-    ok(_pr is not None and hs.index('id="invite"') < hs.index('id="practice"') < hs.index('id="shop3d"'), "home: #practice missing or out of order (demo invite -> practice -> shop3d)")
+    _pr = re.search(r'<section class="mroom" id="practice">.*?</section>', hs, re.S)   # practice-room section: text + landscape video, no money/hours claims, light video file
+    ok(_pr is not None, "home: #practice missing")
     if _pr:
         _pv = re.search(r"<video[^>]*>", _pr.group(0)); _pvt = _pv.group(0) if _pv else ""
         ok(all(x in _pvt for x in (" muted", " playsinline", ' preload="none"', " loop", "poster=", "aria-label=")) and _pr.group(0).count("<video") == 1, "home: #practice video needs muted playsinline loop preload=none poster and a Thai aria-label")
@@ -287,18 +271,9 @@ if "home" in SRC:
         ok(bool(_pp) and os.path.exists(os.path.join(SITE, _pp.group(1).lstrip("/"))), "home: #practice poster file missing")
         _prt = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<video.*?</video>|<button.*?</button>", "", _pr.group(0), flags=re.S)))
         ok('href="/book/"' in _pr.group(0) and "ห้องซ้อม" in _prt and not re.search(r"฿|บาท|\d|ชม|ชั่วโมง|โปร|ส่วนลด|ฟรี|น\.|เปิด|ปิด|Pioneer|CDJ|DDJ|PLX", _prt), f"home: #practice must link /book/ and carry no price/hours/promotion/opening-time text — {_prt.strip()[:120]}")
-        ok("จองผ่านเว็บ" in _prt and "Set up" in _prt, "home: #practice text must say it can be booked on the web and that the Set up can be chosen (owner 3 Nov) — no model names or hours")
+        ok("เลือกวัน เวลา อุปกรณ์ จองผ่านเว็บได้เลย" in _prt, "home: #practice text must be the owner's wording (8 Dec) — no model names or hours")
         ok("pr-v" in read(os.path.join(SITE, "assets", "js", "home.js")) and "prefers-reduced-motion" in read(os.path.join(SITE, "assets", "js", "home.js")), "home: practice video script (play on view, reduced-motion) missing from home.js")
-    _gm = re.search(r'<section class="hsec" id="gamemember">.*?</section>', hs, re.S)   # member card was cut by the owner on 2 Nov: only the Signal Flow card remains
-    ok(_gm is not None and 'href="/game/"' in _gm.group(0) and 'href="/member/"' not in _gm.group(0), "home: #gamemember must link /game/ and must not carry the member card (cut on 2 Nov)")
-    if _gm:
-        _t = re.sub(r"<[^>]+>", " ", _gm.group(0))
-        ok(_gm.group(0).count('class="hgm-c"') == 1 and "เล่นเกม Signal Flow" in _t and "hgm-m" not in _gm.group(0), "home: #gamemember must hold exactly the one Signal Flow card")
-        ok("<svg" not in _gm.group(0) and 'src="/assets/img/game-signal-flow-960.webp"' in _gm.group(0) and "game-signal-flow-640.webp 640w" in _gm.group(0) and "game-signal-flow-1280.webp 1280w" in _gm.group(0) and 'width="1280" height="720"' in _gm.group(0) and 'loading="lazy"' in _gm.group(0) and 'alt="ภาพจากเกม Signal Flow' in _gm.group(0) and "ภาพจากตัวเกม · โมเดลจำลองตามสเปก ไม่ใช่รูปสินค้าจริง" in _gm.group(0), "home: the game card must use the real Signal Flow cover (srcset, size attributes, Thai alt, lazy, no SVG) with the 'simulated model, not the real product' caption")
-        ok(not any(p in _t for p in ("ได้ครบ Phase 3", "ขึ้นกระดานคะแนน", "เลือกอวาตาร์ประจำบัญชี")) and "สิทธิ์และประโยชน์สมาชิก" not in _t, "home: member perks must not be listed in #gamemember")
-        ok(not re.search(r"ส่วนลด|แต้ม|คูปอง|ระดับ|Silver|Gold|ตัวอย่าง|แบบร่าง", _t), "home: game section carries a forbidden word")
-        ok(hs.index('id="invite"') < hs.index('id="practice"') < hs.index('id="shop3d"') < hs.index('id="gamemember"') < hs.index('id="podcast"'), "home: order must be demo invite -> practice -> shop3d -> game -> podcast")
-        ok("Open Format Contest" not in hs and "hevent" not in hs and "hevent" not in read(os.path.join(SITE, "assets", "css", "home.css")) and "ผู้จัดการแข่งขัน DJ ระดับประเทศ" not in hs, "home: the Open Format Contest section was cut by the owner on 3 Nov — it must not come back")
+    ok('href="/game/"' in hs and "Open Format Contest" not in hs and "ผู้จัดการแข่งขัน DJ ระดับประเทศ" not in hs, "home: game link present; the contest section (cut 3 Nov) must not come back")
 
 # ---- shop: prices come live from the web view only; DB text is never HTML; no 3D files; VAT wording ----
 sh = SRC.get("shop", "")
@@ -759,7 +734,6 @@ if os.path.exists(os.path.join(_np, "index.html")):
     ok(all(x in _nh for x in ("7–8 พฤศจิกายน 2569", "15:00–19:00 น.", "Shop FILA", "DDJ-FLX2", "DDJ-FLX4")), "news/sync-2026: date, time, place and the two models must be there")
     ok(not re.search(r"ผู้เข้าร่วม\s*\d|\d+\s*(คน|ชิ้น|เครื่อง)|ยอดขาย|ลด\s*\d+\s*%|\d+\s*%|ราคา|บาท|฿|DJplus|DJ Plus|เคลม", re.sub(r'href="https://line\.me/[^"]*"', " ", _nt)), "news/sync-2026: no head-count, sales figure, price, discount, rival name or claim wording (not confirmed by the shop)")
     ok(all(re.search(r"<img [^>]*width=\"\d+\" height=\"\d+\" alt=\"[^\"]+\"", m) for m in re.findall(r"<img [^>]*>", _nt) if "/news/" in m), "news/sync-2026: every picture needs width, height and alt")
-    ok('href="/news/sync-2026/"' in read(os.path.join(SITE, "index.html")) and read(os.path.join(SITE, "index.html")).count('id="news"') == 1 and "ภาพ: Mahajak / AlphaTheta" in read(os.path.join(SITE, "index.html")), "news/sync-2026: the real home page (index.html, not next/) must have the one news card (id=news, linking to it, with the picture credit)")
     ok(all(k in pop.get("promoImages", {}) and pop["promoImages"][k].get("img") == "promo-beginner-10off.webp" for k in ("beginner-promo-2026-11", "beginner-10off-2026-11")), "data/popup.json: the 10% beginner promotion (the live code beginner-promo-2026-11, and the unused duplicate draft beginner-10off-2026-11; 7-16 Nov) needs its own picture key, else it shows the CDJ-3000X default")
     ok("starter-pack-2026-11" in pop.get("promoImages", {}), "data/popup.json: the Starter Pack promotion of Nov 2026 (code starter-pack-2026-11) needs its own picture key, else it shows the CDJ-3000X default")
     ok("<video " in _nh and 'preload="none"' in _nh and 'poster="/news/sync-2026/workshop-poster.jpg"' in _nh, "news/sync-2026: the video must not preload and must have its poster")

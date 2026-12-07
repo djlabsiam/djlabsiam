@@ -64,7 +64,8 @@
     list.slice(0, 3).forEach(function (p) {
       var name = p && str(p.name, 140); if (!name) return;
       var until = thDate(p.endDate);
-      out.push({ tag: TAGS.promo, title: name, text: (until ? 'ถึง ' + until + ' · ' : '') + 'รายละเอียดและเงื่อนไขสอบถามทีมงาน',
+      var shown = until ? name.replace(/\s*\([^()]*(?:ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)[^()]*\)\s*$/, '') : name;
+      out.push({ tag: TAGS.promo, title: shown || name, text: (until ? 'ถึง ' + until + ' · ' : '') + 'รายละเอียดและเงื่อนไขสอบถามทีมงาน',
         pic: pic(images[typeof p.id === 'string' ? p.id : '']) || pic(images['default']), embed: '', autoplay: false, play: false, link: '/shop/', cta: 'ดูสินค้าที่ร้าน' });
     });
     return out;

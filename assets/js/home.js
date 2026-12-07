@@ -283,17 +283,6 @@ window.addEventListener('resize',function(){if(S.mode==='browse')showList();W=0;
 lights();capPos();showList();stage();requestAnimationFrame(frame);
 })();
 
-[].forEach.call(document.querySelectorAll('.cov'),function(c){var L=[].slice.call(c.querySelectorAll('.cv')),i=0,n=c.querySelector('.cv-i'),t=null,
-rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function go(k){L[i].classList.remove('on');i=(k+L.length)%L.length;L[i].classList.add('on');n.textContent=i+1;
-  var a=L[i].querySelector('a');L.forEach(function(x){var q=x.querySelector('a');if(q)q.tabIndex=x===L[i]?0:-1})}
-function auto(){stop();if(!rm)t=setInterval(function(){go(i+1)},4200)}function stop(){if(t){clearInterval(t);t=null}}
-c.querySelector('.cv-b.p').addEventListener('click',function(){go(i-1);auto()});c.querySelector('.cv-b.n').addEventListener('click',function(){go(i+1);auto()});
-c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',auto);c.addEventListener('focusin',stop);c.addEventListener('focusout',auto);
-var sx=null;c.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;stop()},{passive:true});
-c.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(i+(d<0?1:-1));sx=null;auto()});
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){e[0].isIntersecting?auto():stop()}).observe(c);else auto()});
-
 (function(){var v=document.getElementById('pr-v'),b=document.getElementById('pr-go'),m=document.getElementById('pr-snd');if(!v||!b)return;
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function snd(){if(!m)return;var on=!v.muted;m.setAttribute('aria-pressed',on?'true':'false');m.setAttribute('aria-label',on?'ปิดเสียงวิดีโอ':'เปิดเสียงวิดีโอ');m.classList.toggle('on',on)}
@@ -305,12 +294,3 @@ v.addEventListener('play',function(){b.hidden=true});v.addEventListener('pause',
 if(rm){v.loop=false;b.hidden=false}
 else if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting){v.muted=true;snd();play()}else v.pause()}).observe(v);
 else b.hidden=false})();
-
-(function(){var b=document.getElementById('h3d-go');if(!b)return;
-b.addEventListener('click',function(){var s=document.getElementById('h3d-s'),sc=document.createElement('script');sc.type='module';sc.src='/assets/vendor/model-viewer.min.js';document.head.appendChild(sc);
-var v=document.createElement('model-viewer');v.setAttribute('src','https://vvtefgjseihadsmvuntd.supabase.co/storage/v1/object/public/product-3d/b919dcc5-187e-4d4c-b3d8-b4b9d3b084d1.glb');v.setAttribute('alt','โมเดล 3 มิติของ DDJ-FLX4');
-['camera-controls','auto-rotate','ar'].forEach(function(a){v.setAttribute(a,'')});v.setAttribute('shadow-intensity','1');v.setAttribute('camera-orbit','-30deg 70deg 85%');
-v.setAttribute('ar-modes','webxr scene-viewer quick-look');v.setAttribute('ar-scale','fixed');v.setAttribute('ar-placement','floor');
-var a=document.createElement('button');a.type='button';a.slot='ar-button';a.className='h3d-ar';a.textContent='วางเครื่องในห้องของคุณ (AR)';v.appendChild(a);
-v.addEventListener('error',function(){v.remove();b.hidden=false;b.textContent='เปิดดู 3D ที่ SHOP';b.onclick=function(){location.href='/shop/'}});
-b.hidden=true;s.appendChild(v)})})();

@@ -1,6 +1,6 @@
 /* Phone layout (≤760px), owner's redesign Dec 2026. Hand-written source, linked by tools/build_pages.py after the page CSS.
    Everything above 760px must look exactly as before: only the "hidden on desktop" line below applies there. */
-.mbar,.mhome,.h1m,.cmore,.mnav nav a.pm{display:none}
+.mbar,.cmore,.mnav nav a.pm{display:none}
 .dback{display:inline-block;margin:8px 24px 0;font-weight:700;color:var(--text-primary)}
 
 @media (max-width:760px){
@@ -24,16 +24,9 @@
   body.hasbar .rackband{padding-top:16px}
   body.hasbar .ap-pin{height:calc(100svh - 144px - env(safe-area-inset-bottom,0px))}   /* story page stage ends above the bar */
 
-  /* ── home ── owner's mock-up A (8 Dec 2026): badge + headline, then the phone block .mhome; the desktop sections are hidden (their pages are in the menu) */
-  main:has(>.dm.mh)>section:not(.dm){display:none}
-  main:has(>.dm.mh){padding:0;background:#fff}   /* the bands run edge to edge on plain white */
-  .dm.mh .dm-stage,.dm.mh .dm-body,.dm.mh .dm-cta-top,.dm.mh .h1d{display:none}
-  main>#demo.mh{padding:20px 20px 0!important;margin:0}
-  .dm.mh .dm-head{display:flex;flex-direction:column}
-  .dm.mh .h1m{display:block}
-  .dm.mh .dm-head h1{order:1;font-size:clamp(32px,10.5vw,44px);line-height:1.28;margin:0;max-width:none}
-  #demo.mh .hbadge{order:2;display:block;margin:8px 0 0;padding:0;background:none;color:var(--text-secondary);font-size:13px;line-height:1.55;text-wrap:balance}
-  #demo.mh .hbadge i{display:none}
+  /* ── home ── owner's mock-up A (8 Dec 2026). Computer-only parts (.mdesk, the CDJ demo) are hidden here */
+  main:has(>.mhome){padding:0;background:#fff}   /* the bands run edge to edge on plain white */
+  .mhome .mdesk,.mhome .dm{display:none}
   .mhome{display:block;overflow-x:clip}
   .mhome section{padding:0 20px;margin:56px 0 0}
   .mhome h2{font:700 30px/1.35 var(--font-family-display);margin:0 0 12px}
@@ -45,7 +38,10 @@
   .mbtn.ink{background:var(--text-primary);color:#fff}
   .mbtn.white{background:#fff;color:var(--text-primary)}
   .mbtn.line{border-color:var(--text-primary);color:var(--text-primary)}
-  .mhome .mstagesec{margin-top:20px}
+  .mhome .mstagesec{margin-top:0;padding-top:20px}
+  .mshow.noprice{display:none}
+  .mlead h1{font-size:clamp(32px,10.5vw,44px);line-height:1.28;margin:0;max-width:none}
+  .mlead p{margin:8px 0 20px;color:var(--text-secondary);font-size:13px;line-height:1.55;text-wrap:balance}
   .mstage,.mfeed{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
   .mstage::-webkit-scrollbar,.mfeed::-webkit-scrollbar{display:none}
   .mslide{flex:0 0 86%;scroll-snap-align:start;border:1.5px solid var(--lab-line);border-radius:20px;padding:14px;background:#fff}
@@ -105,7 +101,7 @@
   .mfaq p{margin:0;padding-bottom:16px;font-size:15px;color:var(--text-secondary)}
   .mhome .mroom{padding:0;background:var(--brand-base);color:#fff}
   .mroom>img{width:100%;height:220px;object-fit:cover}
-  .mroom>div{padding:20px}
+  .mroom>.mrt{padding:20px}
   .mhome .mroom h2{margin-bottom:4px;color:#fff}
   .mroom p{margin:0 0 16px}
   .mhome .mvisit{margin-bottom:40px}
