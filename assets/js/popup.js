@@ -28,9 +28,10 @@
     var a; try { a = new URL(u); } catch (e) { return ''; }
     return a.protocol === 'https:' && !a.username && !a.password && !a.port && HOSTS.indexOf(a.hostname) >= 0 ? a.href : '';
   }
-  function pic(o) {   // {img, imgM, alt} from the admin file -> safe paths or nothing
+  function pic(o) {   // {img, imgM, imgAnim, alt} from the admin file -> safe paths or nothing
     if (!o || typeof o.img !== 'string' || !IMGRE.test(o.img)) return null;
-    return { src: '/assets/img/popup/' + o.img, m: typeof o.imgM === 'string' && IMGRE.test(o.imgM) ? '/assets/img/popup/' + o.imgM : '', alt: str(o.alt, 160) };
+    var anim = typeof o.imgAnim === 'string' && IMGRE.test(o.imgAnim) && !matchMedia('(prefers-reduced-motion: reduce)').matches;   // moving picture, still one for reduced motion
+    return { src: '/assets/img/popup/' + (anim ? o.imgAnim : o.img), m: typeof o.imgM === 'string' && IMGRE.test(o.imgM) ? '/assets/img/popup/' + o.imgM : '', alt: str(o.alt, 160) };
   }
   function thDate(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? (+m[3]) + ' ' + MONTH[+m[2] - 1] + ' ' + (+m[1] + 543) : ''; }
   function seen() { try { return sessionStorage.getItem(SESSION) === '1'; } catch (e) { return false; } }

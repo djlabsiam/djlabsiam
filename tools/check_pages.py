@@ -499,10 +499,16 @@ _sf = [i for i in pop["items"] if i.get("link") == "/game/"]
 ok(len(_sf) == 1 and _sf[0].get("type") == "update" and not _sf[0].get("bare") and not _sf[0].get("embed") and not _sf[0].get("autoplay") and all(os.path.exists(os.path.join(SITE, "assets", "img", "popup", str(_sf[0].get(k, "")))) for k in ("img", "imgM")) and bool(str(_sf[0].get("alt", "")).strip()) and "until" not in _sf[0], "data/popup.json: the Signal Flow slide (link /game/) must be one plain update slide with both pictures, alt text, no embed/autoplay and no end date")
 _gm = {i.get("link"): i for i in pop["items"] if i.get("link") in ("/game/rim/", "/game/resonance/")}
 ok(set(_gm) == {"/game/rim/", "/game/resonance/"} and all(i.get("type") == "update" and not i.get("bare") and not i.get("embed") and not i.get("autoplay") and not i.get("until") and str(i.get("alt", "")).strip() and all(os.path.exists(os.path.join(SITE, "assets", "img", "popup", str(i.get(k, "")))) for k in ("img", "imgM")) for i in _gm.values()), "data/popup.json: RIM and Resonance game slides (type update, own picture in both sizes with alt, link to the game page, no embed/autoplay/until) must stay")
-_e8 = [i for i in pop["items"] if i.get("link") == "https://youtu.be/LF3sctk_rao"]
-ok(len(_e8) == 1 and _e8[0].get("type") == "podcast" and _e8[0].get("bare") is True and _e8[0].get("until") == "2026-12-03" and pop["items"][0] is not None and pop["items"].index(_e8[0]) == 0 and all(os.path.exists(os.path.join(SITE, "assets", "img", "popup", str(_e8[0].get(k, "")))) and os.path.getsize(os.path.join(SITE, "assets", "img", "popup", str(_e8[0].get(k, "")))) <= 300 * 1024 for k in ("img", "imgM")), "data/popup.json: the Podcast EP.8 slide (youtu.be/LF3sctk_rao, bare, until 2026-12-03, first in the file, both pictures <= 300 KB) must stay until it expires")
+_e9 = [i for i in pop["items"] if i.get("link") == "https://youtu.be/uQnwuHt5G8k"]
+ok(len(_e9) == 1 and _e9[0].get("type") == "podcast" and _e9[0].get("bare") is True and _e9[0].get("until") == "2026-12-14" and pop["items"][0] is not None and pop["items"].index(_e9[0]) == 0 and all(os.path.exists(os.path.join(SITE, "assets", "img", "popup", str(_e9[0].get(k, "")))) and os.path.getsize(os.path.join(SITE, "assets", "img", "popup", str(_e9[0].get(k, "")))) <= 300 * 1024 for k in ("img", "imgM")), "data/popup.json: the Podcast EP.9 slide (youtu.be/uQnwuHt5G8k, bare, until 2026-12-14, first in the file, both pictures <= 300 KB) must stay until it expires")
 ok(_gm.get("/game/rim/", {}).get("desktopOnly") is True and "if (it.desktopOnly === true && !COMPUTER) return;" in pj and "(hover: hover) and (pointer: fine)" in pj, "pop-up: the RIM slide plays on a computer only — keep desktopOnly in data/popup.json and the filter in popup.js (owner 1 Dec 2026)")
 ok(not any("sync" in str(i.get("img", "")) or i.get("link") == "/news/sync-2026/" for i in pop["items"]), "data/popup.json: the SYNC! slides were removed by the owner on 19 Nov 2026")
+for _it in pop["items"]:
+    _an = _it.get("imgAnim")
+    if _an is None: continue
+    _ap = os.path.join(SITE, "assets", "img", "popup", str(_an))
+    ok(bool(re.fullmatch(r"[A-Za-z0-9_-]{1,60}\.webp", str(_an))) and os.path.exists(_ap) and os.path.getsize(_ap) <= 700 * 1024 and bool(_it.get("img")), f"data/popup.json: imgAnim {_an} must be an existing .webp <= 700 KB next to a still img")
+ok("prefers-reduced-motion" in pj.split("function pic(o)")[1][:500], "popup.js: a moving slide picture must fall back to the still one for reduced motion")
 pim = pop.get("promoImages", {})
 ok(isinstance(pim, dict) and "default" in pim, "data/popup.json: promoImages must exist and have a \"default\" picture (every promotion needs one)")
 for pk, pv in (pim.items() if isinstance(pim, dict) else []):

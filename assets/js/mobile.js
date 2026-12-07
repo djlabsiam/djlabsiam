@@ -30,7 +30,11 @@
     t.appendChild(el('em', '', tag)); t.appendChild(el('b', '', title)); t.appendChild(el('small', '', line)); t.appendChild(el('u', '', cta + ' ›'));
     a.appendChild(pic); a.appendChild(t); return a;
   }
-  function picture(o) { return o && typeof o.img === 'string' && /^[A-Za-z0-9_-]{1,60}\.(webp|jpg|png)$/.test(o.img) ? '/assets/img/popup/' + o.img : ''; }
+  function picture(o) {
+    var name = /^[A-Za-z0-9_-]{1,60}\.(webp|jpg|png)$/;
+    if (!o || typeof o.img !== 'string' || !name.test(o.img)) return '';
+    return '/assets/img/popup/' + (!still && typeof o.imgAnim === 'string' && name.test(o.imgAnim) ? o.imgAnim : o.img);
+  }
   function start() {
     if (!home || started) return;
     started = true;
