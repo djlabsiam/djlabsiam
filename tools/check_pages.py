@@ -75,7 +75,7 @@ for k, s in SRC.items():
     ok(bool(re.search(r'<html lang="th"[ >]', s)), f"{k}: missing lang=th")
     ok('rel="canonical"' in s, f"{k}: missing canonical")
     ok('class="skip"' in s and 'id="main"' in s, f"{k}: missing skip link / main landmark")
-    _lim = 90 if k == "home" else 83 if k == "courses" else 80   # courses 83: the Basic Scratch practice-room line (7 Dec) took it 55 bytes past 82 · earlier 82:the menu links (member, game) pushed it 20 bytes past 80 · home carries the demo markup + Sunday Live slides (its CSS/JS are external files); gzip ~ a quarter of this
+    _lim = 100 if k == "home" else 83 if k == "courses" else 80   # courses 83: the Basic Scratch practice-room line (7 Dec) took it 55 bytes past 82 · earlier 82:the menu links (member, game) pushed it 20 bytes past 80 · home carries the demo markup + Sunday Live slides + the phone home (8 Dec, +~9 KB) (its CSS/JS are external files); gzip ~ a quarter of this
     ok(len(s.encode("utf-8")) < _lim * 1024, f"{k}: page is {len(s.encode('utf-8')) // 1024} KB (limit {_lim} KB)")
     # 3. banned words / placeholders (visible text only)
     vis = text_of(s)
@@ -242,8 +242,15 @@ if "home" in SRC:
     _lh = lambda m: re.findall(r'href="(https://line\.me/[^"]+)"', m.group(1)) if m else []
     ok(len(_lh(_ct)) == 1 and _lh(_ct) == _lh(_cb), "home: the LINE button above the demo (phone) must exist and use the same link as the one under the demo")
     ok(hs.index('dm-cta-top"') < hs.index('id="dm-stage"'), "home: the phone LINE button must come before the demo stage")
-    _hg = re.search(r'<nav class="mcards"[^>]*>(.*?)</nav>', hs, re.S)   # phone: three equal picture cards under the headline (owner 4 Dec 2026)
-    ok(_hg is not None and re.findall(r'<a class="mc" href="([^"]+)">', _hg.group(1)) == ["/shop/", "/courses/", "/book/"] and _hg.group(1).count("<img") == 3 and 'class="mpromo" data-rpc="https://' in hs and 'href="/demo/cdj-3000x/"' in hs and 'media="(max-width:760px)" srcset="data:image/gif' in hs, "home (phone): three picture cards, the promotion line, the demo link, and the device photo not fetched on phones")
+    _mh = re.search(r'<div class="mhome" data-rest="https://.*?</section></div>', hs, re.S)   # phone home = owner's mock-up A (8 Dec 2026)
+    _mh = _mh.group(0) if _mh else ""
+    ok(re.findall(r'<section class="(\w+)"', _mh) == ["mstagesec", "mshelf", "mlearn", "mcrew", "mfaq", "mroom", "mvisit"], "home (phone): the seven blocks of mock-up A, in order")
+    ok(_mh.count('class="mslide"') == 6 and "฿" not in _mh and 'class="meta"><div><h2>' in _mh, "home (phone): six models in the swipe window and no price written into the page (prices are read live)")
+    ok("ร้านอุปกรณ์ DJ<br>กลางสยาม" in hs and "คอร์ส 36 ชั่วโมง (เรียน+ซ้อม) ทุกคอร์สพื้นฐาน" in _mh and "สอนโดย DJ มืออาชีพ" in _mh and "เลือกวัน เวลา อุปกรณ์ จองผ่านเว็บได้เลย" in _mh and 'media="(max-width:760px)" srcset="data:image/gif' in hs,
+       "home (phone): the owner's wording, and the device photo not fetched on phones")
+    _mj = read(os.path.join(SITE, "assets", "js", "mobile.js"))
+    ok("innerHTML" not in _mj and "rpc/bot_promotions" in _mj and "web_products?select=id,price,image_path" in _mj and not re.search(r"promoPrice|regularPrice|\.conditions|\.gift", _mj) and hs.count('<script src="/assets/js/mobile.js?v=') == 1,
+       "home (phone): mobile.js reads live prices and promotion name + end date only, writes no HTML, and is on the page once")
     _ak = re.search(r'<div class="dm-ask" id="dm-ask" hidden><p>(.*?)</p>(.*?)</div>', hs, re.S)   # invite after the first stage of the demo
     ok(_ak is not None and _ak.group(1) == "อยากเล่นแบบนี้? ทัก LINE" and 'href="https://line.me/' in _ak.group(2), "home: demo invite (#dm-ask) must read exactly 'อยากเล่นแบบนี้? ทัก LINE' and carry the LINE button")
     _h1 = re.search(r'<h1>.*?</h1>', hs, re.S)   # the headline's own name must not include the "tap to plug in" hint

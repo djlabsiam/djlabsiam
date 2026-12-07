@@ -1,6 +1,6 @@
 /* Phone layout (≤760px), owner's redesign Dec 2026. Hand-written source, linked by tools/build_pages.py after the page CSS.
    Everything above 760px must look exactly as before: only the "hidden on desktop" line below applies there. */
-.mbar,.mcards,.mpromo,.mdemo,.cmore,.mnav nav a.pm{display:none}
+.mbar,.mhome,.h1m,.cmore,.mnav nav a.pm{display:none}
 .dback{display:inline-block;margin:8px 24px 0;font-weight:700;color:var(--text-primary)}
 
 @media (max-width:760px){
@@ -24,34 +24,94 @@
   body.hasbar .rackband{padding-top:16px}
   body.hasbar .ap-pin{height:calc(100svh - 144px - env(safe-area-inset-bottom,0px))}   /* story page stage ends above the bar */
 
-  /* ── home ── headline, three picture cards, one promotion line, the demo link, the shop's address (the other sections are reached from the menu) */
-  main:has(>.dm.mh)>section:not(.dm):not(.hsec-visit){display:none}
-  .dm.mh .dm-stage,.dm.mh .dm-body,.dm.mh .dm-cta-top,.dm.mh .dm-tip,.dm.mh .dm-plug{display:none}
-  .dm.mh .dm-stick{pointer-events:none;animation:none;margin-right:0}
-  main>#demo.mh{padding-top:12px!important}
-  #demo .hbadge{margin-bottom:8px;padding:6px 12px;font-size:14px}
-  .dm.mh .dm-head h1{font-size:28px;margin-bottom:12px;max-width:none}
-  .mcards{display:grid;gap:8px}   /* three picture cards; their height follows the screen so all three stay above the bottom bar */
-  .mc{position:relative;display:block;height:clamp(104px,calc((100svh - 306px) / 3),168px);overflow:hidden;color:#fff;text-decoration:none;background:#0F0F0F;border-radius:14px}
-  @media (min-height:700px){.mc{height:clamp(104px,calc((100svh - 390px) / 3),168px)}}   /* tall enough: leave room for the promotion line on the first screen too */
-  .mc img{width:100%;height:100%;object-fit:cover}
-  .mc:nth-child(1) img{object-position:50% 62%}
-  .mc:nth-child(2) img{object-position:50% 35%}
-  .mc:nth-child(3) img{object-position:50% 45%}
-  .mc span{position:absolute;left:0;right:0;bottom:0;display:grid;padding:28px 14px 8px;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.74) 60%,rgba(0,0,0,0))}
-  .mc b{font:700 19px/1.3 var(--font-family-display);text-shadow:0 1px 6px rgba(0,0,0,.8)}
-  .mc small{font-size:14px;line-height:1.35;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-  .mpromo{display:block;height:68px;margin-top:12px}   /* height held from the start: the line arriving does not move the page */
-  .mpromo a{display:grid;align-content:center;gap:0;height:68px;padding:0 14px;border:1.5px solid var(--brand-base);border-radius:12px;background:#FDF0F0;color:var(--text-primary);font-size:14px;line-height:1.3;text-decoration:none}
-  .mpromo b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-  .mpromo span{color:var(--brand-base);font-weight:600}
-  .mdemo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:10px 16px;min-height:64px;border-radius:14px;background:#0F0F0F;color:#fff;text-decoration:none}
-  .mdemo span{display:grid}
-  .mdemo b{font:700 17px/1.4 var(--font-family-display)}
-  .mdemo small{font-size:14px;color:#D8D6CF}
-  .mdemo i{font:700 28px/1 var(--font-family-display);font-style:normal}
-  .hsec-visit .ph{aspect-ratio:2/1;overflow:hidden}
-  .hsec-visit .ph img{width:100%;height:100%;object-fit:cover}
+  /* ── home ── owner's mock-up A (8 Dec 2026): badge + headline, then the phone block .mhome; the desktop sections are hidden (their pages are in the menu) */
+  main:has(>.dm.mh)>section:not(.dm){display:none}
+  main:has(>.dm.mh){padding:0;background:#fff}   /* the bands run edge to edge on plain white */
+  .dm.mh .dm-stage,.dm.mh .dm-body,.dm.mh .dm-cta-top,.dm.mh .h1d{display:none}
+  main>#demo.mh{padding:20px 20px 0!important;margin:0}
+  .dm.mh .dm-head{display:flex;flex-direction:column}
+  .dm.mh .h1m{display:block}
+  .dm.mh .dm-head h1{order:1;font-size:clamp(32px,10.5vw,44px);line-height:1.28;margin:0;max-width:none}
+  #demo.mh .hbadge{order:2;display:block;margin:8px 0 0;padding:0;background:none;color:var(--text-secondary);font-size:13px;line-height:1.55;text-wrap:balance}
+  #demo.mh .hbadge i{display:none}
+  .mhome{display:block;overflow-x:clip}
+  .mhome section{padding:0 20px;margin:56px 0 0}
+  .mhome h2{font:700 30px/1.35 var(--font-family-display);margin:0 0 12px}
+  .mhome img{display:block;max-width:100%;height:auto}
+  .mhome ul{list-style:none;margin:0;padding:0}
+  .mbtn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border:1.5px solid transparent;border-radius:12px;font:600 16px/1.3 var(--font-family-display);text-decoration:none;transition:transform .15s cubic-bezier(.2,.8,.2,1)}
+  .mbtn:active{transform:scale(.97)}
+  .mbtn.red{background:var(--brand-base);color:#fff}
+  .mbtn.ink{background:var(--text-primary);color:#fff}
+  .mbtn.white{background:#fff;color:var(--text-primary)}
+  .mbtn.line{border-color:var(--text-primary);color:var(--text-primary)}
+  .mhome .mstagesec{margin-top:20px}
+  .mstage,.mfeed{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .mstage::-webkit-scrollbar,.mfeed::-webkit-scrollbar{display:none}
+  .mslide{flex:0 0 86%;scroll-snap-align:start;border:1.5px solid var(--lab-line);border-radius:20px;padding:14px;background:#fff}
+  .mslide .shot{height:236px}
+  .mslide .shot img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transform:scale(.9);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+  .mslide.on .shot img{transform:scale(1.04)}
+  .mslide .shot img:not([src]){visibility:hidden}
+  .mslide .meta{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-height:48px;margin:8px 4px 12px}
+  .mslide h2{font-size:19px;line-height:1.3;margin:0}
+  .mslide .meta span{font-size:13px;color:var(--text-secondary)}
+  .mslide .meta b{font:700 24px/1.2 var(--font-family-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .mticks{display:flex;gap:6px;justify-content:center;height:4px;margin-top:12px}
+  .mticks i{width:18px;height:4px;border-radius:2px;background:var(--lab-line);transition:background .3s,width .3s}
+  .mticks i.on{width:30px;background:var(--brand-base)}
+  .mticks.ft i{width:14px}
+  .mticks.ft i.on{width:24px}
+  .mhome .mshelf{margin-top:28px}
+  .mcats{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--text-primary);margin-bottom:18px}
+  .mcats a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--lab-line);font-weight:600;font-size:15px;color:var(--text-primary);text-decoration:none}
+  .mcats a:nth-child(odd){border-right:1px solid var(--lab-line)}
+  .mcats a:nth-child(even){padding-left:14px}
+  .mnote{margin:10px 0 0;font-size:13px;color:var(--text-secondary);text-align:center}
+  .mhome .mnh{font-size:24px;margin:40px 0 12px}
+  .mnews{flex:0 0 86%;display:flex;flex-direction:column;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:#121212;color:#fff;text-decoration:none}
+  .mnews .pic{display:block;aspect-ratio:16/9;overflow:hidden}
+  .mnews .pic img{width:100%;height:100%;object-fit:cover}
+  .mnews .pic.z img{transform:scale(1.3);transform-origin:100% 50%}   /* the pop-up's wide pictures keep their subject on the right */
+  .mnews .txt{display:flex;flex-direction:column;flex:1;padding:12px 16px 14px;line-height:1.45}
+  .mnews em{align-self:flex-start;font-style:normal;font-size:12px;font-weight:700;background:var(--brand-base);border-radius:6px;padding:1px 8px;margin-bottom:8px}
+  .mnews b{font:700 17px/1.45 var(--font-family-display)}
+  .mnews small{font-size:13.5px;color:#CFCDC6;margin-bottom:10px}
+  .mnews u{display:flex;align-items:center;gap:6px;margin-top:auto;text-decoration:none;font-weight:700;font-size:14px}
+  .mhome .mlearn{background:#F4F3EF;padding-bottom:32px}
+  .mhome .wide{width:calc(100% + 40px);max-width:none;margin:0 -20px;height:230px;object-fit:cover}
+  .mhome .mlearn h2{margin-top:24px;font-size:34px}
+  .mlearn .fee{margin:18px 0 14px}
+  .mlearn .fee b{font:700 44px/1.2 var(--font-family-display);color:var(--brand-base);font-variant-numeric:tabular-nums}
+  .mlearn .fee span{font-size:14px;color:var(--text-secondary)}
+  .mhome .mcourses{margin-bottom:20px}
+  .mcourses a{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #D8D5CC;color:var(--text-primary);text-decoration:none}
+  .mcourses img{width:72px;height:72px;border-radius:10px;object-fit:cover}
+  .mcourses span{margin-right:auto;line-height:1.45}
+  .mcourses small{display:block;font-size:13px;color:var(--text-secondary)}
+  .mcourses svg{flex:none}
+  .mhome .mcrew{margin-top:0;padding-top:36px;padding-bottom:28px;background:#121212;color:#fff}
+  .mhome .mcrew h2{margin-bottom:18px;color:#fff;text-wrap:balance}
+  .mhome .mcrew ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 -8px}
+  .mcrew li{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:16px;background:radial-gradient(120% 90% at 50% 18%,#D8343A,#BE2329 40%,#5C1014)}
+  .mhome .mcrew img{position:absolute;max-width:none}
+  .mcrew span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 10px;font:700 19px/1.3 var(--font-family-display);background:linear-gradient(0deg,rgba(10,10,10,.92) 20%,rgba(10,10,10,0))}
+  .mhome .mfaq{margin-top:40px}
+  .mfaq details{border-top:1px solid var(--lab-line)}
+  .mfaq summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;font-weight:600;cursor:pointer;list-style:none}
+  .mfaq summary::-webkit-details-marker{display:none}
+  .mfaq summary::after{content:"";width:9px;height:9px;flex:none;border:solid var(--brand-base);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+  .mfaq details[open] summary::after{transform:rotate(225deg)}
+  .mfaq p{margin:0;padding-bottom:16px;font-size:15px;color:var(--text-secondary)}
+  .mhome .mroom{padding:0;background:var(--brand-base);color:#fff}
+  .mroom>img{width:100%;height:220px;object-fit:cover}
+  .mroom>div{padding:20px}
+  .mhome .mroom h2{margin-bottom:4px;color:#fff}
+  .mroom p{margin:0 0 16px}
+  .mhome .mvisit{margin-bottom:40px}
+  .mhome .mvisit .wide{height:auto;margin-top:6px;margin-bottom:14px}
+  .mvisit .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  @media (prefers-reduced-motion:reduce){.mbtn,.mslide .shot img,.mticks i,.mfaq summary::after{transition:none}}
 
   /* ── the demo's own page ── */
   .dback{display:flex;align-items:center;min-height:44px;margin:4px 12px 0;font:700 15px/1.3 var(--font-family-display);color:var(--text-primary)}
@@ -72,8 +132,6 @@
   .dback{width:max-content}
 
   main .d3-n{font-size:14px}
-  @media (max-width:340px){.dm.mh .dm-head h1{font-size:24px}}
-  @media (max-width:340px) and (max-height:600px){.mc{height:88px}.mc span{padding-top:14px}}   /* 320×568: all three cards on the first screen */
 
   /* ── shop ── short head, sticky category row + search, two cards across from 360px */
   .shead{padding-top:20px!important}

@@ -1409,19 +1409,66 @@ def news_card_html():
             '<small>ภาพ: Mahajak / AlphaTheta</small></div></article></div></section>')
 
 
+# phone home: the models in the swipe window (id in web_products · name · kind). Price, picture and "still sold" are read live in the browser (assets/js/mobile.js)
+PHONE_STAGE = [("b919dcc5-187e-4d4c-b3d8-b4b9d3b084d1", "DDJ-FLX4", "คอนโทรลเลอร์"), ("04c99524-8959-4da3-af6d-103bbeb3e0bb", "XDJ-RX3", "ออลอินวัน"),
+               ("0f12f126-ee2f-453a-bf27-b7dcc5fa4621", "CDJ-3000X", "เครื่องเล่น CDJ"), ("4f5868b2-a84b-4f40-99d1-0eb33c5ed82a", "DJM-S11", "มิกเซอร์"),
+               ("1d019775-4c8c-4b0b-9ecc-d95bc3f042bb", "DDJ-REV7", "คอนโทรลเลอร์"), ("2919303e-11da-4495-a94e-fb3944963161", "HDJ-X7K", "หูฟัง")]
+PHONE_CATS = (("controller", "คอนโทรลเลอร์"), ("all-in-one", "ออลอินวัน"), ("player", "CDJ"), ("mixer", "มิกเซอร์"),
+              ("turntable", "เทิร์นเทเบิล"), ("headphones", "หูฟัง"), ("speaker", "ลำโพง"), ("accessory", "อุปกรณ์เสริม"))
+PHONE_COURSE_LINE = {"Basic DJ Class": "เริ่มจากศูนย์ แม้ไม่เคยจับเครื่อง", "Advance DJ Class": "เล่นเป็นแล้ว อยากไปต่อ",
+                     "Basic Scratch Class": "เริ่มสแครช Controller / CDJ / Turntable", "Advance Scratch Class": "สแครชขั้นต่อไป บนเทิร์นเทเบิล"}
+# teacher cut-outs on one eye line: (scale, eye x, eye y, left and right edge of the body) measured on the 320x400 picture
+PHONE_FACE = {"Zlex": (1.15, 160, 90, 56, 265), "Leonie": (1.12, 180, 108, 7, 313), "Nutty": (1.08, 172, 82, 7, 313),
+              "Tibass": (1.08, 168, 90, 7, 313), "Maniac": (1.10, 170, 104, 7, 313), "Alldayz": (1.32, 126, 125, 22, 297)}
+
+
+def phone_teacher(name):
+    s, ex, ey, x0, x1 = PHONE_FACE.get(name, (1.1, 160, 100, 56, 265))
+    left = 160 - ex * s
+    if x1 - x0 > 250:   # body touches the sides of the cut-out: keep those straight edges outside the card
+        left = min(-x0 * s, max(320 - x1 * s, left))
+    return (f'<li><img src="/assets/img/teacher-{slug(name)}-cut-640.webp" width="640" height="800" alt="ครู {E(name)}" loading="lazy" decoding="async" '
+            f'style="width:{s * 100:.1f}%;left:{left / 3.2:.1f}%;top:{(132 - ey * s) / 4:.1f}%"><span>{E(name)}</span></li>')
+
+
 def home_phone_html():
-    """Phone home (≤760px, owner 4 Dec 2026): three equal picture cards, one promotion line, a link to the CDJ demo page. Hidden on wider screens by mobile.css."""
-    learn = f'คอร์สไทย {F0["price"]} / {F0["learn"]}' + chr(160) + 'ชม.' if SHARED_ALL else "ทุกคอร์สเรียนตัวต่อตัว"
-    cards = "".join(f'<a class="mc" href="{h}"><img src="{src}" width="{w}" height="{ht}" alt="" loading="lazy" decoding="async"><span><b>{E(t)}</b><small>{E(d)}</small></span></a>'
-                    for h, src, w, ht, t, d in (
-                        (A.shop, "/assets/img/home-shop-800.webp", 800, 600, "ซื้ออุปกรณ์", "Pioneer DJ · AlphaTheta"),
-                        ("/courses/", "/assets/img/course-photo-basic-dj-800.webp", 800, 533, "เรียนตัวต่อตัว", learn),
-                        ("/book/", PRACTICE_POSTER, 1280, 720, "ห้องซ้อม", "จองผ่านเว็บได้เลย")))
+    """Phone home (≤760px, owner's mock-up A, 8 Dec 2026): shop first (swipe window, categories, promotions), then courses, teachers, questions, practice room, visit. Hidden on wider screens by mobile.css."""
+    basics = [c["title"] for c in COURSES if c["title"].startswith("Basic")]
+    if not (SHARED_ALL and FP and basics == PRACTICE_COURSES):
+        die("phone home says every basic course has the same total hours and all courses one price, but courses.json no longer does")
     api, key = book_backend()
-    api = api.split("/rest/v1/")[0] + "/rest/v1/rpc/bot_promotions"
-    return (f'<nav class="mcards" aria-label="ซื้อ เรียน ซ้อม">{cards}</nav>'
-            f'<div class="mpromo" data-rpc="{api}" data-key="{key}"></div>'
-            '<a class="mdemo" href="/demo/cdj-3000x/"><span><b>ลองเล่น CDJ-3000X</b><small>เสียบ USB เลือกเพลง เล่นได้ในหน้าเว็บ</small></span><i aria-hidden="true">›</i></a>')
+    origin = re.match(r"https://[a-z0-9.-]+\.supabase\.co", api).group(0)
+    slides = "".join(
+        f'<article class="mslide" data-id="{i}"><div class="shot"><img width="600" height="441" alt="{E(n)}" decoding="async"></div>'
+        f'<div class="meta"><div><h2>{E(n)}</h2><span>{E(k)}</span></div><b></b></div>'
+        f'<a class="mbtn line" href="{line_url("สนใจ " + n)}" rel="noopener">ถามรุ่นนี้ทาง LINE</a></article>' for i, n, k in PHONE_STAGE)
+    cats = "".join(f'<a href="{A.shop}#c-{k}">{E(t)}</a>' for k, t in PHONE_CATS)
+    ep = PODCAST_EPS[0]
+    podcast = (f'<a class="mnews" data-pod href="https://youtu.be/{E(ep["yt"])}" target="_blank" rel="noopener"><span class="pic"><img src="/assets/img/podcast/{E(ep["img"])}" width="960" height="540" alt="" loading="lazy" decoding="async"></span>'
+               f'<span class="txt"><em>Podcast</em><b>{E(ep["alt"].replace("DJ LAB Podcast ", ""))}</b><small>ออนไลน์แล้วบน YouTube</small><u>ดูตอนนี้ {ic("arrow", 18)}</u></span></a>')
+    courses = "".join(
+        f'<li><a href="/courses/#{cid(c["title"])}"><img src="/assets/img/course-photo-{cid(c["title"]).replace("-class", "")}-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async">'
+        f'<span><b>{E(c["title"])}</b><small>{E(PHONE_COURSE_LINE[c["title"]])}</small></span>{ic("arrow", 18)}</a></li>' for c in COURSES)
+    faq = "".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ_RENDERED[1:4])
+    price = re.search(r"\d[\d,]*", F0["price"]).group(0)
+    course_msg = "อยากเริ่มเรียน DJ ที่ DJ LAB SIAM"
+    ask = lambda msg, label: f' data-line="{line_url(msg)}" data-label="{label}"'
+    shop_bar, course_bar = ask(EQUIP_MSG, "ถามราคา"), ask(course_msg, "ถามคอร์ส")
+    return (f'<div class="mhome" data-rest="{origin}/rest/v1/" data-img="{origin}/storage/v1/object/public/product-images/" data-key="{key}">'
+            f'<section class="mstagesec" aria-label="สินค้าแนะนำ"{shop_bar}><div class="mstage">{slides}</div><div class="mticks" aria-hidden="true"></div></section>'
+            f'<section class="mshelf"{shop_bar}><nav class="mcats" aria-label="หมวดสินค้า">{cats}</nav>'
+            f'<a class="mbtn ink" href="{A.shop}">ดูสินค้าและราคาทั้งหมด</a><p class="mnote">ราคาปกติรวม VAT 7% ไม่ใช่ราคาโปรโมชัน</p>'
+            f'<h2 class="mnh">โปรโมชั่นและอัปเดต</h2><div class="mfeed" tabindex="0" aria-label="โปรโมชั่นและอัปเดตจากร้าน ปัดเพื่อดูต่อ">{podcast}</div><div class="mticks ft" aria-hidden="true"></div></section>'
+            f'<section class="mlearn"{course_bar}><img class="wide" src="/assets/img/course-photo-basic-dj-800.webp" width="800" height="533" alt="มือกำลังหมุนปุ่มบนเครื่อง DJ" loading="lazy" decoding="async">'
+            f'<h2>ไม่เคยจับเครื่อง<br>ก็เริ่มได้</h2><p>สอนตัวต่อตัวโดย DJ มืออาชีพ บนอุปกรณ์มาตรฐาน Pioneer DJ/AlphaTheta ยังไม่ต้องมีเครื่องก็เรียนได้</p>'
+            f'<p class="fee"><b>{price}</b> บาท ต่อคอร์ส<br><span>คอร์ส {FP["learn"] + FP["practice"]} ชั่วโมง (เรียน+ซ้อม) ทุกคอร์สพื้นฐาน</span></p>'
+            f'<ul class="mcourses">{courses}</ul><a class="mbtn red" href="{line_url(course_msg)}" rel="noopener">ถามคอร์สทาง LINE</a></section>'
+            f'<section class="mcrew"{course_bar}><h2>สอนโดย DJ มืออาชีพ</h2><ul>{"".join(phone_teacher(t["name"]) for t in TEACHERS)}</ul></section>'
+            f'<section class="mfaq"{course_bar}><h2>ก่อนตัดสินใจ</h2>{faq}</section>'
+            f'<section class="mroom"><img src="{PRACTICE_POSTER}" width="1280" height="720" alt="ห้องซ้อม DJ ของร้าน" loading="lazy" decoding="async"><div><h2>ห้องซ้อม</h2><p>เลือกวัน เวลา อุปกรณ์ จองผ่านเว็บได้เลย</p><a class="mbtn white" href="/book/">จองห้องซ้อม</a></div></section>'
+            f'<section class="mvisit"><h2>มาลองเครื่องจริง<br>ที่สยามสแควร์</h2><img class="wide" src="/assets/img/location-wide.webp" width="1600" height="587" alt="หน้าร้าน DJ LAB SIAM ที่ Lido Connect ชั้น 2" loading="lazy" decoding="async">'
+            f'<p>Lido Connect ชั้น 2 สยามสแควร์ ซอย 3<br>เปิดทุกวัน 12:00–20:00</p>'
+            f'<div class="two"><a class="mbtn ink" href="https://maps.google.com/?cid=14947686714332238791" target="_blank" rel="noopener">เปิดแผนที่</a><a class="mbtn line" href="tel:0886560464">โทรหาร้าน</a></div></section></div>')
 
 
 DEMO_SHORT_JS = ("<script>document.getElementById('dm-stick').addEventListener('click',function(){if(matchMedia('(max-height:500px)').matches)"
@@ -1446,7 +1493,7 @@ def home_page():
     pod = next(x for x in PROGRAMS if x["name"] == "DJ LAB Podcast")
     pod_btns = "".join(f'<a class="btn {"pri" if i == 0 else "sec"}" href="{E(x["url"])}" target="_blank" rel="noopener">{E(x["label"])} {ic("ext", 18)}</a>' for i, x in enumerate(LISTEN))
     body = (
-        cdj_demo.section_html(line_btn(EQUIP_MSG, "ทัก LINE ถามราคาอุปกรณ์"), home_phone_html()) +
+        cdj_demo.section_html(line_btn(EQUIP_MSG, "ทัก LINE ถามราคาอุปกรณ์"), phone=True) + home_phone_html() +
         news_card_html() +
         cdj_demo.invite_html(line_btn("อยากเริ่มเรียน DJ ที่ DJ LAB SIAM", "ทัก LINE ถามคอร์ส"), len(TEACHERS)) +
         practice_html() +
@@ -1691,6 +1738,7 @@ function load(){grid.classList.add('wait');count.textContent='กำลังโ
   })  .catch(function(){grid.classList.remove('wait');count.textContent='';var e=el('div','serr');e.setAttribute('role','alert');e.appendChild(el('p','','โหลดรายการสินค้าไม่สำเร็จ ลองใหม่อีกครั้ง หรือถามทีมงานทาง LINE @djlabsiam'));
     var r=el('button','btn sec sm','ลองใหม่');r.type='button';r.addEventListener('click',function(){e.remove();load()});e.appendChild(r);count.parentNode.insertBefore(e,grid)})}
 load();
+var h=/^#c-([a-z-]+)$/.exec(location.hash),hc=h&&document.querySelector('.schip[data-cat="'+h[1]+'"]');if(hc)hc.click();   /* the phone home's category links */
 })();
 </script>
 """

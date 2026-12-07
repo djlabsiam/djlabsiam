@@ -123,21 +123,21 @@ EDU = [  # (tag, title, text) — the left column: why learning DJ matters
 ]
 
 
-def section_html(line_btn_html, phone_html=""):   # phone_html: the home page's phone block (cards / promo / demo link); "" = the demo's own page
+def section_html(line_btn_html, phone=False):   # phone: the home page (on phones only the badge and headline show; its phone block follows the section) · False = the demo's own page
     steps = "".join(f'<li class="dm-st"><small>{_h.escape(g)}</small><b>{_h.escape(t)}</b><p>{_h.escape(d)}</p></li>'
                     for g, t, d in EDU)
     return (
-        f'<section class="hero dm{" mh" if phone_html else ""}" id="demo" aria-label="ลองเล่น CDJ-3000X">'
+        f'<section class="hero dm{" mh" if phone else ""}" id="demo" aria-label="ลองเล่น CDJ-3000X">'
         '<div class="dm-in"><div class="dm-head">'
         '<span class="hbadge"><i></i>ตัวแทนจำหน่ายอย่างเป็นทางการ Pioneer DJ, AlphaTheta, NEO by OYAIDE</span>'
-        + ('<h1>ซื้อ เรียน ซ้อม พร้อม DJ ในที่เดียวกับ ' if phone_html else '<h1>ลองเล่น <span style="white-space:nowrap">CDJ-3000X</span> ') +
+        + ('<h1><span class="h1d">ซื้อ เรียน ซ้อม พร้อม DJ ในที่เดียวกับ ' if phone else '<h1>ลองเล่น <span style="white-space:nowrap">CDJ-3000X</span> ') +
         '<button type="button" class="lab dm-stick usb hintp" id="dm-stick" aria-label="DJ LAB" aria-describedby="dm-stick-hint"><span>DJ LAB</span><i class="dm-plug" aria-hidden="true"></i>'
-        '<em class="dm-tip" aria-hidden="true"><svg class="dm-arr" viewBox="0 0 36 16" width="36" height="16"><path d="M34 8H6M12 2L5 8l7 6" fill="none" stroke="#DD464C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="แตะเพื่อเสียบ"></span></em></button></h1>'
+        '<em class="dm-tip" aria-hidden="true"><svg class="dm-arr" viewBox="0 0 36 16" width="36" height="16"><path d="M34 8H6M12 2L5 8l7 6" fill="none" stroke="#DD464C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="แตะเพื่อเสียบ"></span></em></button>' + ('</span><span class="h1m">ร้านอุปกรณ์ DJ<br>กลางสยาม</span>' if phone else '') + '</h1>'
         '<span class="vh" id="dm-stick-hint">แฟลชไดรฟ์ USB แตะเพื่อเสียบเข้า CDJ</span>'
-        + phone_html +
+        +
         f'<div class="cta dm-cta-top">{line_btn_html}<a class="btn sec" href="/courses/">ดูคอร์สเรียน</a></div></div>'
         '<div class="dm-stage" id="dm-stage">'
-        + deck_html(lazy_on_phone=bool(phone_html)) +
+        + deck_html(lazy_on_phone=phone) +
         '<div class="dm-keys" id="dm-keys" role="group" aria-label="ปุ่มหลักของเครื่อง" hidden>'
         + "".join(f'<button type="button" data-key="{k}">{t}</button>' for k, t in (("play", "PLAY / PAUSE"), ("cue", "CUE"), ("sync", "BEAT SYNC"), ("loop4", "BEAT LOOP 4"))) +
         '</div>'
