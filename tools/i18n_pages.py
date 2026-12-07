@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""English, Japanese and Burmese pages (home · courses · shop) — owner 4 Dec 2026, spec: Marketing Analytic/Agent Team/Content Creator/projects/web-i18n-dec26/SPEC-i18n.md
+"""English, Japanese, Burmese and Chinese pages (home · courses · shop) — owner 4 Dec 2026, spec: Marketing Analytic/Agent Team/Content Creator/projects/web-i18n-dec26/SPEC-i18n.md
 
 Called from tools/build_pages.py (it passes its own globals, so the page shell, the shop script and the LINE helpers are the Thai site's own).
-All words live in data/i18n/<code>.json (en · ja · my); data/i18n/shared.json holds the one number that is not in courses.json (the International price),
+All words live in data/i18n/<code>.json (en · ja · my · zh — ui.html_lang, when present, is the lang attribute: zh -> zh-Hans); data/i18n/shared.json holds the one number that is not in courses.json (the International price),
 the status of each language and a fingerprint of the Thai course text each translation was written from.
 
  · adding a language = a new data/i18n/<code>.json + its code in LANGS (+ its font line in I18N_CSS) — no other code changes
@@ -14,7 +14,7 @@ import hashlib, io, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 DATA = os.path.join(SITE, "data", "i18n")
-LANGS = ["en", "ja", "my"]
+LANGS = ["en", "ja", "my", "zh"]
 PAGES = {"home": "/", "courses": "/courses/", "shop": "/shop/"}   # the Thai page each translated page stands next to
 ORIGIN = "https://djlabsiam.com"
 
@@ -27,6 +27,11 @@ def jload(name):
 def src_hash(c):
     """fingerprint of the Thai text a course translation was written from (a change in courses.json must reach the translations)"""
     return hashlib.md5(json.dumps([c["audience"], c.get("prerequisite"), c["hours"], c["bullets"]], ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
+
+
+def hl(lang):
+    """the HTML lang attribute of a language (folder code unless the language file says otherwise)"""
+    return jload(lang + ".json")["ui"].get("html_lang", lang)
 
 
 def path_of(lang, page):
@@ -43,7 +48,7 @@ def alts_for_thai_pages():
 
 
 def alts_of(page, live):
-    return [("th", ORIGIN + PAGES[page]), ("x-default", ORIGIN + PAGES[page])] + [(l, ORIGIN + path_of(l, page)) for l in live]
+    return [("th", ORIGIN + PAGES[page]), ("x-default", ORIGIN + PAGES[page])] + [(hl(l), ORIGIN + path_of(l, page)) for l in live]
 
 
 I18N_CSS = r"""
@@ -51,6 +56,10 @@ html[lang=ja]{--font-family-body:'Noto Sans Thai',Prompt,"Hiragino Kaku Gothic P
 .mbar a{white-space:nowrap}
 html[lang=en] .mbar a{font-size:13px}
 html[lang=ja] .mbar a{font-size:12px}
+html[lang|=zh]{--font-family-body:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB","Source Han Sans SC",'Noto Sans Thai',sans-serif;--font-family-display:Prompt,"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif}
+html[lang|=zh] .mbar a{font-size:12px}
+html[lang|=zh] body{line-break:strict;overflow-wrap:anywhere}
+html[lang|=zh] h1,html[lang|=zh] h2,html[lang|=zh] h3{word-break:auto-phrase;overflow-wrap:break-word}
 html[lang=my]{--font-family-body:'Noto Sans Myanmar','Myanmar Text','Myanmar Sangam MN','Padauk',Prompt,'Noto Sans Thai',sans-serif;--font-family-display:'Noto Sans Myanmar','Myanmar Text','Myanmar Sangam MN','Padauk',Prompt,sans-serif}
 html[lang=my] body{line-height:1.85;overflow-wrap:anywhere}
 html[lang=my] h1,html[lang=my] h2,html[lang=my] h3,html[lang=my] .ic b{line-height:1.6;overflow-wrap:break-word}
@@ -134,7 +143,7 @@ def build(g):
         def langbar(page):
             cur = {"th": PAGES[page], **{l: path_of(l, page) for l in LANGS}}
             names = {"th": "ไทย", **{l: jload(l + ".json")["ui"]["name"] for l in LANGS}}
-            links = "".join(f'<a href="{cur[k]}" hreflang="{k}" lang="{k}"{" aria-current=true" if k == L else ""}>{names[k]}</a>' for k in ("th", *LANGS))
+            links = "".join(f'<a href="{cur[k]}" hreflang="{hl(k) if k != 'th' else k}" lang="{hl(k) if k != 'th' else k}"{" aria-current=true" if k == L else ""}>{names[k]}</a>' for k in ("th", *LANGS))
             return f'<span class="lng" role="group" aria-label="{E(u["nav_lang"])}">{links}</span>'
 
         def foot(page):
@@ -155,7 +164,7 @@ def build(g):
             return f'<nav class="mbar" aria-label="{E(u["bar_label"])}">{links}<a class="ln" href="{line_url(u["line_general"])}" rel="noopener">{E(u["bar_line"])}</a></nav>\n'
 
         def page(pk, title, desc, body, active, script="", css_extra="", head_extra=""):
-            ui = dict(lang=L, locale=u["locale"], skip=u["skip"], logo_alt=u["logo_alt"], home=path_of(L, "home"), nav_label=u["nav_label"], mnav_label=u["mnav_label"],
+            ui = dict(lang=hl(L), locale=u["locale"], skip=u["skip"], logo_alt=u["logo_alt"], home=path_of(L, "home"), nav_label=u["nav_label"], mnav_label=u["mnav_label"],
                       menu=u["menu"], contact=u["contact"], member=u["member"], pixel=u["pixel"], alts=alts(pk), foot=foot(pk), mbar=mbar(pk), langbar=langbar(pk),
                       strip=f'<div class="topbar"><div><span><b>{E(u["strip_b"])}</b> {E(u["strip_rest"])}</span><span>{E(u["strip_place"])}</span></div></div>',
                       nav=[(u["nav_home"], path_of(L, "home"), "home"), (u["nav_shop"], path_of(L, "shop"), "shop"), (u["nav_courses"], path_of(L, "courses"), "courses"), (u["nav_book"], "/book/?lang=en", "book")])

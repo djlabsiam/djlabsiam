@@ -1,0 +1,104 @@
+{
+  "_note": "简体中文为机器翻译草稿。母语者确认之前，不要移除 noindex 与「草稿」横幅。价格不写在这里：泰语课程价格读取 bots/bot/shared/courses.json，国际课程价格读取 shared.json。",
+  "ui": {
+    "lang": "zh", "html_lang": "zh-Hans", "locale": "zh_CN", "name": "简体中文", "draft_banner": "这是机器翻译的草稿，内容尚未最终确认。",
+    "contact_note": "本页为供阅读的翻译版本。请用英语或泰语联系我们。课程以泰语或英语授课。",
+    "strip_b": "官方授权经销商", "strip_rest": "Pioneer DJ · AlphaTheta · NEO by OYAIDE", "strip_place": "暹罗广场 Lido Connect 2 楼 · 每天 12:00–20:00（泰国时间）",
+    "skip": "跳到主要内容", "logo_alt": "DJ LAB SIAM — 首页", "nav_label": "主菜单", "mnav_label": "手机端主菜单", "menu": "菜单", "contact": "联系我们 ", "member": "会员<span class=\"vh\">（泰语）</span>",
+    "nav_home": "首页", "nav_shop": "商店", "nav_courses": "课程", "nav_book": "预订练习室", "nav_lang": "语言", "bar_label": "快捷入口", "bar_line": "LINE", "bar_book": "订练习室",
+    "foot_cta": "器材咨询或报名课程，欢迎给我们留言。", "foot_btn": "通过 LINE 发消息",
+    "foot_addr": "DJ LAB SIAM — 泰国曼谷巴吞旺区暹罗广场 Soi 3，Lido Connect 2 楼，邮编 10330", "foot_open": "每天 12:00–20:00（泰国时间）",
+    "privacy": "隐私政策（英文）", "privacy_href": "/privacy-en.html", "thai_links": "泰语页面", "instructors": "讲师", "games": "游戏", "videos": "视频", "thai": "（泰语）",
+    "pixel": "关闭广告效果测量", "skyline": "暹罗广场线描图，含 MBK、Lido Connect 与 BTS 暹罗站",
+    "credit": "DJ 器材图片为根据 3D 模型生成的渲染图。控制器「3D_DJ_Mixer0011」（作者：Pravin 9271，CC BY 4.0，已修改）及规格仅供造型参考，并非实际产品照片。",
+    "line_general": "Hello DJ LAB SIAM, I have a question. (from the Chinese page)",
+    "line_course": "Hello, I'm interested in the {course} (International Program).",
+    "line_product": "Hello, I'm interested in {model}.",
+    "line_promo": "Hello, please tell me about the current promotion.",
+    "line_btn": "通过 LINE 发消息", "call": "拨打电话"
+  },
+  "home": {
+    "title": "DJ LAB SIAM（曼谷）— DJ 课程与 Pioneer DJ 官方授权经销商",
+    "description": "位于曼谷暹罗广场 Lido Connect 的一对一 DJ 课程、练习室，以及 Pioneer DJ / AlphaTheta 官方授权经销商。",
+    "h1": "买器材、学 DJ、练习，都在 DJ LAB",
+    "shop_t": "选购 DJ 器材", "shop_d": "Pioneer DJ · AlphaTheta 产品（以泰铢标价）",
+    "learn_t": "一对一课程", "learn_d": "英语讲师课程 {intl} 泰铢 · 泰语课程 {thai} 泰铢 · {hours} 小时",
+    "room_t": "练习室", "room_d": "在线预订（预订页面为英文）",
+    "promo": "优惠进行中（至 {date}）— 请通过 LINE 咨询", "promo_nodate": "优惠进行中 — 请通过 LINE 咨询", "date_fmt": "{y}年{m}月{d}日",
+    "visit_h2": "到店参观", "visit_map": "打开地图", "visit_call": "拨打电话", "visit_addr": "地址", "visit_open": "营业时间", "visit_tel": "电话",
+    "room_alt": "DJ LAB SIAM 练习室", "shop_alt": "DJ LAB SIAM 的 DJ 器材", "learn_alt": "一对一 DJ 课程", "photo_alt": "位于 Lido Connect 2 楼的 DJ LAB SIAM 门店"
+  },
+  "courses": {
+    "title": "曼谷一对一 DJ 课程（英语授课）— DJ LAB SIAM",
+    "description": "4 门一对一 DJ 课程（Basic DJ / Advance DJ / Basic Scratch / Advance Scratch），每门 {hours} 小时。英语讲师 {intl} 泰铢，泰语课程 {thai} 泰铢。暹罗广场。",
+    "h1": "一对一 DJ 课程", "intro": "向现役专业 DJ 学习。上课日期、时间和器材可按您的需求选择。", "facts": "仅限一对一 · 每门课程 {hours} 小时",
+    "price_intl": "国际课程（英语讲师）：每门课程 {intl} 泰铢", "price_th": "泰语课程（以泰语授课）：每门课程 {thai} 泰铢",
+    "instructor_note": "我们会根据您所选的课程为您安排合适的讲师。",
+    "btn_ask": "通过 LINE 咨询 {course}", "btn_top": "通过 LINE 咨询哪门课程适合您", "btn_faq": "常见问题",
+    "labels": {"for": "适合人群", "prereq": "报名条件", "tracks": "课程方向", "content": "内容", "equipment": "器材", "schedule": "时间安排", "hours": "课时", "price": "费用", "format": "形式", "details": "课程详情"},
+    "format": "一对一", "none": "无", "faq_h2": "关于课程的常见问题", "end_h2": "还没决定？先给我们留言吧。", "price_intl_short": "英语讲师", "price_th_short": "泰语课程",
+    "items": {
+      "Basic DJ Class": {
+        "for": "适合所有人，尤其是完全零基础的初学者", "prereq": "无",
+        "hours": "授课 12 小时（2 小时 × 6 次）+ 配备器材的练习室 20 小时（共 32 小时）",
+        "equipment": "CDJ + 混音台 / 控制器 / 唱盘 + 混音台", "content": "基础混音、器材介绍、基础软件（rekordbox / Serato）",
+        "schedule": "上课日期和时间可自由选择（每周至少 1 次）。有效期自第一次课起 3 个月。", "tracks": []
+      },
+      "Advance DJ Class": {
+        "for": "想提升技术、突破瓶颈，或想重新打牢正确基础的 DJ",
+        "prereq": "至少完成 1 次 Basic DJ Class，或事先与讲师进行一对一实操评估",
+        "hours": "12 小时（2 小时 × 6 次）",
+        "equipment": "CDJ + 混音台 / 控制器 / 唱盘 + 混音台", "content": "效果器、花式混音（Trick Mixing）、用于混音的基础 Scratch、器材与软件的进阶用法",
+        "schedule": "日期和时间可自由选择（每周至少 1 次）。有效期 3 个月。",
+        "tracks": [["", "根据学员选择：Open Format、CDJ Set、控制器进阶，或您想学的主题"]]
+      },
+      "Basic Scratch Class": {
+        "for": "对 Scratch 感兴趣的人", "prereq": "建议先上 Basic DJ Class（Scratch for Battle 方向无此要求）",
+        "hours": "12 小时（2 小时 × 6 次）",
+        "equipment": "控制器 / CDJ / 唱盘（使用唱盘时请自备备用唱针，本店有售）", "content": "",
+        "schedule": "日期和时间可自由选择。有效期 3 个月。",
+        "tracks": [["Scratch for Mixing", "可用于混音的基础 Scratch（例如按节拍释放 Baby Scratch）、听起来很专业的基础组合，以及帮助初学者快速进步的练习方法"],
+                   ["Scratch for Battle", "把唱盘当作乐器的扎实基础。正确理解 Scratch，自己继续发展，并能参加与其他 DJ 的 Scratch Jam"]]
+      },
+      "Advance Scratch Class": {
+        "for": "已能使用基础 Scratch 的 DJ。内容会按每位学员的水平调整", "prereq": "基础水平的 Scratch 技术",
+        "hours": "12 小时（2 小时 × 6 次）",
+        "equipment": "仅限唱盘", "content": "Pattern 与组合、Orbit 风格、结合 Scratch 的花式混音",
+        "schedule": "日期和时间可自由选择。有效期 3 个月。",
+        "tracks": [["Scratch for Mixing", "把 Scratch 技术运用到混音中"],
+                   ["Scratch for Battle", "提升 Pattern 与组合的水平，重点理解 Orbit Scratch"]]
+      }
+    },
+    "faq": [
+      {"q": "课程费用是多少？", "a": "每门课程（Basic DJ / Advance DJ / Basic Scratch / Advance Scratch）均为一对一授课 {hours} 小时。英语讲师的国际课程为 {intl} 泰铢，泰语课程为 {thai} 泰铢。Basic DJ 还包含 20 小时配备器材的练习室（共 32 小时）。使用唱盘学习 Scratch 时，请自备备用唱针（本店有售）。"},
+      {"q": "是一对一还是小组课？", "a": "所有课程都是 1 位讲师对 1 位学员的一对一教学，没有小组课。"},
+      {"q": "需要自带器材吗？", "a": "不需要。您可以使用学校的器材学习，器材类型可按课程选择。"},
+      {"q": "时间怎么安排？", "a": "共 6 次，每次 2 小时。上课日期可自由选择。常规时段为 13:00–15:00、15:00–17:00、17:00–19:00（泰国时间），其他时段可与讲师商量。有效期自第一次课起 3 个月。"},
+      {"q": "如何付款？", "a": "请在第一次课之前，在店内用现金或银行转账一次付清。不支持分期。费用按课程而非按小时计算，因此中途退出不予退款。收款银行账户请仅通过 LINE @djlabsiam 或电话确认。"},
+      {"q": "可以改期吗？", "a": "上课日 3 天前通知我们即可改期（无需说明理由）。当天要求改期的，视为已上过一次课。"},
+      {"q": "可以选择讲师吗？", "a": "我们会根据课程和时间为您安排合适的讲师。如有偏好，请告诉我们。"},
+      {"q": "报名前可以参观吗？", "a": "欢迎报名前来参观。地址：暹罗广场 Soi 3 的 Lido Connect 2 楼，每天 12:00–20:00 营业。"}
+    ]
+  },
+  "shop": {
+    "title": "DJ 器材展厅与价格 — DJ LAB SIAM（曼谷）",
+    "description": "曼谷 DJ LAB SIAM 的 DJ 器材展厅。价格直接来自门店系统（泰铢，含增值税）。Pioneer DJ · AlphaTheta 官方授权经销商。",
+    "h1": "DJ 器材展厅", "lede": "价格直接来自门店系统（泰铢，含 7% 增值税）。欢迎到店亲自试用实机。",
+    "btn_line": "通过 LINE 咨询型号与价格", "btn_courses": "查看课程", "aria_catalog": "商品列表", "aria_cats": "商品类别",
+    "cats": {"all": "全部", "player": "CDJ / 播放器", "mixer": "混音台", "all-in-one": "一体机", "controller": "控制器", "turntable": "唱盘", "headphones": "耳机", "speaker": "音箱", "cable": "线材", "accessory": "配件"},
+    "search": "按型号搜索", "placeholder": "例如：DDJ-FLX4", "stock_only": "仅显示有货", "sort": "排序",
+    "sorts": {"stock": "有货优先", "p-desc": "价格从高到低", "p-asc": "价格从低到高", "m": "按型号名称"},
+    "ask": "通过 LINE 咨询", "more": "显示更多",
+    "note": "显示的是常规价格（含 7% 增值税），不含促销价。最新优惠和库存请通过 LINE @djlabsiam 咨询。没有照片的型号显示类别图标。",
+    "js": {
+      "product_words": {"พร้อมกระเป๋า": "含包"},
+      "other_brand": "其他品牌", "in_stock": "有货", "out_stock": "预订 / 请咨询库存", "view3d": "查看 3D", "view3d_label": "查看 3D 模型：", "close": "关闭",
+      "showing": "共 {b} 项，显示 {a} 项", "none": "{where}没有找到「{q}」。请换个关键词，或通过 LINE @djlabsiam 咨询。", "where_stock": "在有货的商品中", "where_all": "", "loading": "正在加载商品列表…",
+      "error": "无法加载商品列表。请重试，或通过 LINE @djlabsiam 咨询。", "retry": "重试",
+      "m3_title": "3D 模型：", "m3_alt": "3D 模型：", "m3_alt_set": "套装的 3D 模型：", "ar": "在您的房间中摆放查看（AR）", "ar_set": "将整套器材摆放到您的房间（AR）",
+      "m3_hint": "拖动旋转 · 双指捏合或滚动滚轮缩放", "m3_arhint": "想在房间里查看实际尺寸：请用手机或平板打开本页，点击「在您的房间中摆放查看（AR）」，并将摄像头对准地面或桌面。",
+      "single": "单品", "set": "套装 ", "set_unknown": "整套总价请通过 LINE 咨询", "total": "合计 ", "set_note": "显示的是常规价格（含 7% 增值税），并非套装促销价。实际套装价格和库存请向店员确认。", "set_quote": "通过 LINE 索取整套报价",
+      "line_set": "Hello, I'm interested in the set ", "logo_alt": "DJ LAB SIAM 3D 标志", "logo_ar": "在您的房间中摆放查看（AR）"
+    }
+  }
+}
