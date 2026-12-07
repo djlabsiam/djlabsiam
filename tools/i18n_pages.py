@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""English, Japanese, Burmese and Chinese pages (home · courses · shop) — owner 4 Dec 2026, spec: Marketing Analytic/Agent Team/Content Creator/projects/web-i18n-dec26/SPEC-i18n.md
+"""English, Japanese, Burmese, Chinese and Hindi pages (home · courses · shop) — owner 4 Dec 2026, spec: Marketing Analytic/Agent Team/Content Creator/projects/web-i18n-dec26/SPEC-i18n.md
 
 Called from tools/build_pages.py (it passes its own globals, so the page shell, the shop script and the LINE helpers are the Thai site's own).
-All words live in data/i18n/<code>.json (en · ja · my · zh — ui.html_lang, when present, is the lang attribute: zh -> zh-Hans); data/i18n/shared.json holds the one number that is not in courses.json (the International price),
+All words live in data/i18n/<code>.json (en · ja · my · zh · hi — ui.html_lang, when present, is the lang attribute: zh -> zh-Hans); data/i18n/shared.json holds the one number that is not in courses.json (the International price),
 the status of each language and a fingerprint of the Thai course text each translation was written from.
 
  · adding a language = a new data/i18n/<code>.json + its code in LANGS (+ its font line in I18N_CSS) — no other code changes
@@ -14,7 +14,7 @@ import hashlib, io, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 DATA = os.path.join(SITE, "data", "i18n")
-LANGS = ["en", "ja", "my", "zh"]
+LANGS = ["en", "ja", "my", "zh", "hi"]
 PAGES = {"home": "/", "courses": "/courses/", "shop": "/shop/"}   # the Thai page each translated page stands next to
 ORIGIN = "https://djlabsiam.com"
 
@@ -60,6 +60,13 @@ html[lang|=zh]{--font-family-body:"PingFang SC","Microsoft YaHei","Noto Sans SC"
 html[lang|=zh] .mbar a{font-size:12px}
 html[lang|=zh] body{line-break:strict;overflow-wrap:anywhere}
 html[lang|=zh] h1,html[lang|=zh] h2,html[lang|=zh] h3{word-break:auto-phrase;overflow-wrap:break-word}
+html[lang=hi]{--font-family-body:'Noto Sans Devanagari','Nirmala UI','Kohinoor Devanagari','Mangal','Lohit Devanagari',Prompt,'Noto Sans Thai',sans-serif;--font-family-display:'Noto Sans Devanagari','Nirmala UI','Kohinoor Devanagari','Mangal',Prompt,sans-serif}
+html[lang=hi] body{line-height:1.75}
+html[lang=hi] h1,html[lang=hi] h2,html[lang=hi] h3,html[lang=hi] .ic b{line-height:1.5}
+html[lang=hi] h1{font-size:clamp(28px,5.4vw,50px)}
+html[lang=hi] .topbar{line-height:1.7}
+html[lang=hi] .btn,html[lang=hi] .schip,html[lang=hi] summary,html[lang=hi] .lng a,html[lang=hi] .mnav a,html[lang=hi] label{line-height:1.6}
+html[lang=hi] .mbar a{font-size:12.5px}
 html[lang=my]{--font-family-body:'Noto Sans Myanmar','Myanmar Text','Myanmar Sangam MN','Padauk',Prompt,'Noto Sans Thai',sans-serif;--font-family-display:'Noto Sans Myanmar','Myanmar Text','Myanmar Sangam MN','Padauk',Prompt,sans-serif}
 html[lang=my] body{line-height:1.85;overflow-wrap:anywhere}
 html[lang=my] h1,html[lang=my] h2,html[lang=my] h3,html[lang=my] .ic b{line-height:1.6;overflow-wrap:break-word}

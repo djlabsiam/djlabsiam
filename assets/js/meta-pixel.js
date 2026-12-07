@@ -14,7 +14,8 @@
     en: { off: "Turn off ad measurement", on: "Turn ad measurement back on", stOn: "Ad measurement with Meta Pixel: on", stOff: "Ad measurement with Meta Pixel: off", stSig: "Ad measurement with Meta Pixel: off, following your browser setting (Do Not Track / GPC)" },
     ja: { off: "広告効果の測定をオフにする", on: "広告効果の測定を再びオンにする", stOn: "Meta Pixelによる広告効果の測定：オン", stOff: "Meta Pixelによる広告効果の測定：オフ", stSig: "Meta Pixelによる広告効果の測定：オフ（ブラウザーの設定〔Do Not Track／GPC〕に従っています）" },   // machine draft: the owner has not read it yet
     my: { off: "ကြော်ငြာထိရောက်မှု တိုင်းတာခြင်းကို ပိတ်ရန်", on: "ကြော်ငြာထိရောက်မှု တိုင်းတာခြင်းကို ပြန်ဖွင့်ရန်", stOn: "Meta Pixel ဖြင့် ကြော်ငြာထိရောက်မှု တိုင်းတာခြင်း - ဖွင့်ထားသည်", stOff: "Meta Pixel ဖြင့် ကြော်ငြာထိရောက်မှု တိုင်းတာခြင်း - ပိတ်ထားသည်", stSig: "Meta Pixel ဖြင့် ကြော်ငြာထိရောက်မှု တိုင်းတာခြင်း - ပိတ်ထားသည်။ သင့်ဘရောက်ဇာ ဆက်တင် (Do Not Track / GPC) အတိုင်း ဖြစ်သည်" },   // machine draft (Burmese): the owner has not read it yet
-    zh: { off: "关闭广告效果测量", on: "重新开启广告效果测量", stOn: "Meta Pixel 广告效果测量：已开启", stOff: "Meta Pixel 广告效果测量：已关闭", stSig: "Meta Pixel 广告效果测量：已关闭，遵循您浏览器的设置（Do Not Track / GPC）" }   // machine draft (Chinese): the owner has not read it yet
+    zh: { off: "关闭广告效果测量", on: "重新开启广告效果测量", stOn: "Meta Pixel 广告效果测量：已开启", stOff: "Meta Pixel 广告效果测量：已关闭", stSig: "Meta Pixel 广告效果测量：已关闭，遵循您浏览器的设置（Do Not Track / GPC）" },   // machine draft (Chinese): the owner has not read it yet
+    hi: { off: "विज्ञापन मापन बंद करें", on: "विज्ञापन मापन फिर से चालू करें", stOn: "Meta Pixel से विज्ञापन मापन: चालू", stOff: "Meta Pixel से विज्ञापन मापन: बंद", stSig: "Meta Pixel से विज्ञापन मापन: बंद, आपके ब्राउज़र की सेटिंग (Do Not Track / GPC) के अनुसार" }   // machine draft (Hindi): the owner has not read it yet
   };
 
   var signal = navigator.doNotTrack === "1" || navigator.doNotTrack === "yes" || window.doNotTrack === "1" ||

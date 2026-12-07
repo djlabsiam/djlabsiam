@@ -918,7 +918,7 @@ ok(not re.search(r'<(article class="course"|section class="cmpsec")[^>]*hidden',
 _sh = json.loads(read(os.path.join(SITE, "data", "i18n", "shared.json")))
 _sm = read(os.path.join(SITE, "sitemap.xml"))
 _thai_price = re.search(r"\d[\d,]*", COURSES[0]["price"]).group(0)
-for _L in ("en", "ja", "my", "zh"):
+for _L in ("en", "ja", "my", "zh", "hi"):
     _live = _sh["status"].get(_L) == "live"
     _ln = json.loads(read(os.path.join(SITE, "data", "i18n", _L + ".json")))
     _note = _ln["ui"].get("contact_note", "")
@@ -957,12 +957,12 @@ for _L in ("en", "ja", "my", "zh"):
     ok(f"{_sh['intl_price']} THB" in _ct and f"{_thai_price} THB" in _ct, f"/{_L}/courses/: both prices must be shown")
     ok(not re.search(r"Tibass|Maniac|Leonie|Alldayz|Zlex|Nutty", _cs), f"/{_L}/courses/: no instructor names (it would read as if every one of them teaches in English)")
     ok(all(c["title"] in _cs for c in COURSES), f"/{_L}/courses/: every course name")
-    ok("20 hours" in _cs or "20時間" in _cs or "20 နာရီ" in _cs or "20 小时" in _cs, f"/{_L}/courses/: Basic DJ must say it includes 20 practice hours")
+    ok("20 hours" in _cs or "20時間" in _cs or "20 နာရီ" in _cs or "20 小时" in _cs or "20 घंटे" in _cs, f"/{_L}/courses/: Basic DJ must say it includes 20 practice hours")
 
 # the Thai pages never point at a draft language
 for _k in ("home", "courses", "shop"):
     if _k in SRC:
-        ok("hreflang=" not in SRC[_k] or any(_sh["status"].get(x) == "live" for x in ("en", "ja", "my", "zh")), f"{_k}: hreflang on a Thai page while every language is a draft")
+        ok("hreflang=" not in SRC[_k] or any(_sh["status"].get(x) == "live" for x in ("en", "ja", "my", "zh", "hi")), f"{_k}: hreflang on a Thai page while every language is a draft")
 
 print(f"check_pages: {passes} passed, {len(fails)} failed · courses.json md5 {md5}")
 for f in fails:
