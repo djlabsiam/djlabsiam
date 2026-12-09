@@ -431,11 +431,13 @@ img{display:block;max-width:100%;height:auto}
 .fc-priv p{margin:0 0 8px;max-width:64ch;color:var(--text-secondary)}
 @media (min-width:960px){
   h1{font-size:44px}
+  h2{font-size:28px}
+  .choose h2,.pbody h2,.others h2{font-size:28px}
   .topbar>div{padding:7px 80px}
   .top{padding:10px 80px}
   .top>.btn{margin-left:0}
   .tnav{display:flex;gap:4px;margin-left:12px}
-  .tnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--radius-pill);text-decoration:none;font:600 16px/1 var(--font-family-display);color:var(--text-secondary)}
+  .tnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;white-space:nowrap;border-radius:var(--radius-pill);text-decoration:none;font:600 16px/1 var(--font-family-display);color:var(--text-secondary)}
   .tnav a:hover{color:var(--brand-base)}
   .tnav a.on{color:var(--brand-base);background:var(--lab-tint)}
   .tnav+.btn{margin-left:auto}
@@ -474,6 +476,7 @@ img{display:block;max-width:100%;height:auto}
   .pbody h1{font-size:64px;line-height:1.3}
   .stick .btn,.pbody .buy .btn{width:auto;min-width:340px}
 }
+@media (min-width:960px) and (max-width:1199px){.topbar>div{padding:7px 32px}.top{padding:10px 32px;gap:8px}.tnav{gap:0;margin-left:4px}.tnav a{padding:0 9px;font-size:15px}.top .lw{display:none}}
 @media (max-width:700px){.topbar>div span+span{display:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1381,7 +1384,7 @@ PHONE_STAGE = [("b919dcc5-187e-4d4c-b3d8-b4b9d3b084d1", "DDJ-FLX4", "คอน�
                ("0f12f126-ee2f-453a-bf27-b7dcc5fa4621", "CDJ-3000X", "เครื่องเล่น CDJ"), ("4f5868b2-a84b-4f40-99d1-0eb33c5ed82a", "DJM-S11", "มิกเซอร์"),
                ("1d019775-4c8c-4b0b-9ecc-d95bc3f042bb", "DDJ-REV7", "คอนโทรลเลอร์"), ("2919303e-11da-4495-a94e-fb3944963161", "HDJ-X7K", "หูฟัง")]
 PHONE_CATS = (("controller", "คอนโทรลเลอร์"), ("all-in-one", "ออลอินวัน"), ("player", "CDJ"), ("mixer", "มิกเซอร์"),
-              ("turntable", "เทิร์นเทเบิล"), ("headphones", "หูฟัง"), ("speaker", "ลำโพง"), ("accessory", "อุปกรณ์เสริม"))
+              ("turntable", "เทิร์นเทเบิล"), ("headphones", "หูฟัง"), ("speaker", "ลำโพง"), ("cable", "สาย"), ("accessory", "อุปกรณ์เสริม"))
 PHONE_COURSE_LINE = {"Basic DJ Class": "เริ่มจากศูนย์ แม้ไม่เคยจับเครื่อง", "Advance DJ Class": "เล่นเป็นแล้ว อยากไปต่อ",
                      "Basic Scratch Class": "เริ่มสแครช Controller / CDJ / Turntable", "Advance Scratch Class": "สแครชขั้นต่อไป บนเทิร์นเทเบิล"}
 # teacher cut-outs on one eye line: (scale, eye x, eye y, left and right edge of the body) measured on the 320x400 picture

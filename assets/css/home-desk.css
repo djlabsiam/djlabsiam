@@ -41,7 +41,7 @@
   .mrail span{font-size:13px;color:var(--text-secondary)}
 
   .mhome>.mshelf{margin-top:48px}
-  .mcats{display:grid;grid-template-columns:repeat(8,1fr);border-top:1.5px solid var(--text-primary);border-bottom:1px solid var(--lab-line)}
+  .mcats{display:grid;grid-template-columns:repeat(9,1fr);border-top:1.5px solid var(--text-primary);border-bottom:1px solid var(--lab-line)}
   .mcats a{display:flex;align-items:center;justify-content:center;min-height:64px;border-left:1px solid var(--lab-line);font-weight:600;font-size:16px;text-align:center}
   .mcats a:first-child{border-left:0}
   .mhome .mcats a:hover{background:var(--text-primary);color:#fff}
@@ -120,7 +120,8 @@
 @media (min-width:761px) and (max-width:1100px){
   .mhome>.mstagesec{grid-template-columns:1fr;min-height:0}
   .mrail{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .mcats{grid-template-columns:repeat(4,1fr)}
+  .mcats{grid-template-columns:repeat(3,1fr)}
+  .mcats a:nth-child(3n+1){border-left:0}
   .mfeed,.mhome>.mmore{grid-template-columns:1fr 1fr}
   .mhome .mfeed>:nth-child(n+5){display:flex}
   .mhome>.mlearn{grid-template-columns:1fr;grid-template-areas:"say" "list" "row";grid-template-rows:none;row-gap:24px}
