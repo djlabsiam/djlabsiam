@@ -254,7 +254,7 @@
   /* ───── /order/#token ───── */
   function order() {
     var root = document.getElementById("ws"), timer = 0, tick = 0;
-    var token = location.hash.slice(1);
+    var token = location.hash.slice(1).replace(/^t=/, "");   /* /order/#<token> or /order/#t=<token> */
     addEventListener("hashchange", function () { location.reload(); });
     if (!/^[0-9a-f]{64}$/.test(token)) {
       var last = read(LAST), more = [toShop()];
