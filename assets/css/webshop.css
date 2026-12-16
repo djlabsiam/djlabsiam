@@ -43,7 +43,6 @@
 .ws-bank dt{color:var(--text-secondary)}
 .ws-bank dd{margin:0;font-weight:700;overflow-wrap:anywhere;user-select:all}
 .ws-pay .btn{margin:6px 0}
-.ws-draft{border:2px dashed var(--brand-base);border-radius:var(--radius-md);padding:12px 16px;background:var(--lab-tint);font-weight:700;margin-top:16px}
 .ws-terms h2{font-size:20px;margin:28px 0 8px}
 .ws-terms ul{padding-left:20px;display:grid;gap:8px}
 .pc .bwrap .ws-add{width:100%;margin-top:8px}
