@@ -1668,7 +1668,7 @@ function card(p){
     im.addEventListener('error',function(){im.remove();art.appendChild(icon(p.g))});art.appendChild(im)}
   else art.appendChild(icon(p.g));
   var st=el('span','stk '+(p.in_stock?'in':'out'),p.in_stock?'มีของ':'สั่งจอง/สอบถามสต็อก');art.appendChild(st);a.appendChild(art);
-  var b=el('div','b'),h3=el('h3','');b.appendChild(el('span','br',brand(p.brand)));if(PAGES[p.id]){var ha=el('a','',p.name);ha.href=PAGES[p.id];h3.appendChild(ha)}else h3.textContent=p.name;b.appendChild(h3);b.appendChild(el('span','pr',baht(p.price)));
+  var b=el('div','b'),h3=el('h3','');b.appendChild(el('span','br',brand(p.brand)));if(PAGES[p.id]){var ha=el('a','',p.name);ha.href=PAGES[p.id];h3.appendChild(ha)}else h3.textContent=p.name;b.appendChild(h3);var prn=el('span','pr',baht(p.price)),dl=window.djPromo&&window.djPromo.of({name:p.raw||p.name,price:p.price});b.appendChild(prn);if(dl){window.djPromo.paint(prn,dl);b.appendChild(window.djPromo.note(dl))}
   var w=el('div','bwrap'),l=el('a','btn pri sm','ถามทาง LINE');l.href=LINE+encodeURIComponent('สนใจ '+p.name);l.rel='noopener';
   if(M3[p.id]){var d=el('div','acts3'),b3=el('button','btn sec sm','ดู 3D');b3.type='button';b3.setAttribute('aria-label','ดูโมเดล 3 มิติของ '+p.name);
     (function(pp,mm){b3.addEventListener('click',function(){open3d(pp,mm)})})(p,M3[p.id]);d.appendChild(b3);d.appendChild(l);w.appendChild(d)}
@@ -1678,9 +1678,10 @@ function chips(){Array.prototype.forEach.call(document.querySelectorAll('.schip[
   c.hidden=g!=='all'&&!ROWS.some(function(p){return p.g===g})})}   /* a category with nothing to show has no button */
 function plain(s){return String(s).toLowerCase().replace(/[\s-]+/g,'')}   /* "ddj flx4" finds DDJ-FLX4 */
 function back(){if(!matchMedia('(max-width:760px)').matches)return;var d=count.getBoundingClientRect().top-(matchMedia('(max-height:500px)').matches?76:184);if(d<0)scrollBy({top:d,behavior:'instant'})}   /* phone: after a filter change show the start of the new list */
+function now(p){var d=window.djPromo&&window.djPromo.of({name:p.raw||p.name,price:p.price});return d?d.price:p.price}   /* sort by what the customer pays today */
 function render(){
   var k=plain(q),rows=ROWS.filter(function(p){return (cat==='all'||p.g===cat)&&(!only||p.in_stock)&&(!k||plain(p.name+' '+brand(p.brand)).indexOf(k)>=0)});
-  rows.sort(function(a,b){return sort==='stock'?((b.in_stock?1:0)-(a.in_stock?1:0))||b.price-a.price:sort==='p-desc'?b.price-a.price:sort==='p-asc'?a.price-b.price:a.name.localeCompare(b.name)});
+  rows.sort(function(a,b){return sort==='stock'?((b.in_stock?1:0)-(a.in_stock?1:0))||now(b)-now(a):sort==='p-desc'?now(b)-now(a):sort==='p-asc'?now(a)-now(b):a.name.localeCompare(b.name)});
   var list=rows.slice(0,shown);grid.classList.remove('wait');grid.textContent='';list.forEach(function(p){grid.appendChild(card(p))});
   count.textContent='แสดง '+list.length+' จาก '+rows.length+' รายการ';more.hidden=rows.length<=list.length;
   none.hidden=!(k&&ROWS.length&&!rows.length);if(!none.hidden){count.textContent='';
@@ -1702,6 +1703,7 @@ function load(){grid.classList.add('wait');count.textContent='กำลังโ
   .then(function(d){if(!Array.isArray(d))throw new Error('bad');ROWS=d.filter(function(p){return p&&typeof p.name==='string'&&p.name&&Number(p.price)>0}).map(function(p){p.price=Number(p.price);p.g=group(p);return p});chips();render()})
   })  .catch(function(){grid.classList.remove('wait');count.textContent='';var e=el('div','serr');e.setAttribute('role','alert');e.appendChild(el('p','','โหลดรายการสินค้าไม่สำเร็จ ลองใหม่อีกครั้ง หรือถามทีมงานทาง LINE @djlabsiam'));
     var r=el('button','btn sec sm','ลองใหม่');r.type='button';r.addEventListener('click',function(){e.remove();load()});e.appendChild(r);count.parentNode.insertBefore(e,grid)})}
+addEventListener('djpromo',function(){if(ROWS.length)render()});   /* promotions arrived after the list: redraw */
 load();
 var h=/^#c-([a-z-]+)$/.exec(location.hash),hc=h&&document.querySelector('.schip[data-cat="'+h[1]+'"]');if(hc)hc.click();   /* the phone home's category links */
 })();
@@ -1722,6 +1724,14 @@ SHOP_SYMBOLS = (
     '</svg>')
 
 
+def promo_tags():
+    """promotion prices, read live by assets/js/shop-promo.js (no price is ever written into a page)"""
+    api, key = book_backend()
+    rest = re.match(r"https://[a-z0-9.-]+\.supabase\.co", api).group(0) + "/rest/v1"
+    return (f'<link rel="stylesheet" href="/assets/css/shop-promo.css?v={asset_ver("assets/css/shop-promo.css")}">\n'
+            f'<script src="/assets/js/shop-promo.js?v={asset_ver("assets/js/shop-promo.js")}" data-rest="{rest}" data-key="{key}"></script>\n')
+
+
 def shop_js():
     """the shop script with the public addresses and the 3D/set lists filled in (the Thai /shop/ page and the EN/JA shop pages share it)"""
     api, key = book_backend()
@@ -1729,7 +1739,7 @@ def shop_js():
     rest = origin + "/rest/v1/web_products"
     img = origin + "/storage/v1/object/public/product-images/"
     sets = load(os.path.join(SITE, "data", "shop-sets.json"))["sets"]
-    return SHOP_JS.replace("@@LOCAL3D@@", json.dumps({k: {"f": v["file"], "o": bool(v.get("override"))} for k, v in load(os.path.join(SITE, "data", "shop-3d.json"))["models"].items()})).replace("@@SETS@@", json.dumps([{k: x[k] for k in ("title", "mixer", "file", "items")} for x in sets], ensure_ascii=False)).replace("@@PAGES@@", json.dumps(PRODUCT_PATH if SHOP_CARD_LINKS else {})).replace("@@REST@@", rest).replace("@@KEY@@", key).replace("@@IMG@@", img).replace("@@M3@@", origin + "/storage/v1/object/public/product-3d/")
+    return promo_tags() + SHOP_JS.replace("@@LOCAL3D@@", json.dumps({k: {"f": v["file"], "o": bool(v.get("override"))} for k, v in load(os.path.join(SITE, "data", "shop-3d.json"))["models"].items()})).replace("@@SETS@@", json.dumps([{k: x[k] for k in ("title", "mixer", "file", "items")} for x in sets], ensure_ascii=False)).replace("@@PAGES@@", json.dumps(PRODUCT_PATH if SHOP_CARD_LINKS else {})).replace("@@REST@@", rest).replace("@@KEY@@", key).replace("@@IMG@@", img).replace("@@M3@@", origin + "/storage/v1/object/public/product-3d/")
 
 
 def shop_page():
@@ -1755,7 +1765,7 @@ def shop_page():
             f'<div class="snone" id="snone" role="status" hidden><p></p><a class="btn pri sm" href="{LINE_ADD}" rel="noopener"><span class="dot"></span>ถามทาง LINE</a></div>'
             f'<div class="sgrid wait" id="sgrid"></div>'
             f'<div style="text-align:center;margin-top:24px"><button class="btn sec" id="smore" type="button" hidden>แสดงเพิ่ม</button></div>'
-            f'<p class="snote">ราคารวม VAT 7% แล้ว เป็นราคาปกติที่ร้านใช้ ไม่รวมโปรโมชัน · สอบถามโปรโมชันและสต็อกล่าสุดทาง LINE @djlabsiam · '
+            f'<p class="snote">ราคารวม VAT 7% แล้ว รุ่นที่มีโปรโมชันจะแสดงราคาปกติขีดฆ่าคู่กับราคาโปร · สอบถามโปรโมชันและสต็อกล่าสุดทาง LINE @djlabsiam · '
             f'ภาพสินค้าบางรุ่นยังไม่มี จึงแสดงเป็นไอคอนประเภทเครื่อง</p></section>'
             f'<section class="s3d" aria-label="ตัวอย่างฟังก์ชัน 3D">'   # the logo demo sits after the products (owner 1 Dec 2026)
             f'<div class="demo3d" id="demo3d"><button type="button" class="d3-go" id="d3-go" aria-label="ลองหมุนโลโก้ DJ LAB SIAM แบบ 3 มิติ และวางในห้องด้วย AR">'
@@ -2023,7 +2033,7 @@ def product_page(sl, p):
                 '<p class="vhint">คลิปนี้มีเสียงพากย์และซับไทยในภาพ กด "เปิดเสียง" เพื่อฟังเสียงพากย์</p>' + yt + "</section>")
     cfg = {"rest": origin + "/rest/v1/web_products", "key": key, "ids": ids, "names": [{"id": v["id"], "name": v.get("label") or v["name"]} for v in p["variants"]], "name": name, "brand": brand, "group": g,
            "pages": PRODUCT_PATH, "shop": A.shop, "m3base": origin + "/storage/v1/object/public/product-3d/", "local3d": local3d}
-    js = PROD_JS.replace("@@CFG@@", json.dumps(cfg, ensure_ascii=False))
+    js = PROD_JS.replace("@@CFG@@", json.dumps(cfg, ensure_ascii=False)) + promo_tags()
     crumb = (f'<nav class="crumb" aria-label="เส้นทาง"><a href="{A.home}">หน้าแรก</a><span aria-hidden="true">/</span><a href="{A.shop}">SHOP</a><span aria-hidden="true">/</span>'
              f'<a href="{A.shop}#catalog">{E(gl)}</a><span aria-hidden="true">/</span><span aria-current="page">{E(name)}</span></nav>')
     summ = f'<section class="psec"><p class="sum">{E(p["summary"])}</p></section>' if p.get("summary") else ""

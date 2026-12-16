@@ -89,7 +89,7 @@
     "search": "按型号搜索", "placeholder": "例如：DDJ-FLX4", "stock_only": "仅显示有货", "sort": "排序",
     "sorts": {"stock": "有货优先", "p-desc": "价格从高到低", "p-asc": "价格从低到高", "m": "按型号名称"},
     "ask": "通过 LINE 咨询", "more": "显示更多",
-    "note": "显示的是常规价格（含 7% 增值税），不含促销价。最新优惠和库存请通过 LINE @djlabsiam 咨询。没有照片的型号显示类别图标。",
+    "note": "价格含 7% 增值税。促销中的型号会以划线显示常规价格，并列出促销价。最新优惠和库存请通过 LINE @djlabsiam 咨询。没有照片的型号显示类别图标。",
     "js": {
       "product_words": {"พร้อมกระเป๋า": "含包"},
       "other_brand": "其他品牌", "in_stock": "有货", "out_stock": "预订 / 请咨询库存", "view3d": "查看 3D", "view3d_label": "查看 3D 模型：", "close": "关闭",

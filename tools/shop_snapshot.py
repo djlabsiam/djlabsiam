@@ -116,7 +116,7 @@ def region(p, rows, shop):
     msg = f"สนใจ {p['name']}" + (f" ({' / '.join(v['name'] for v in p['variants'])})" if multi else "")
     hid = " hidden" if gone else ""
     return (SNAP_A + f'<div class="vars" id="pvars"{hid}>{h}</div>'
-            f'<p class="note" id="pnote"{hid}>ราคาปกติรวม VAT 7% แล้ว ไม่รวมโปรโมชัน สอบถามโปรโมชันและสต็อกล่าสุดทาง LINE @djlabsiam</p>'
+            f'<p class="note" id="pnote"{hid}>ราคารวม VAT 7% แล้ว รุ่นที่มีโปรโมชันจะแสดงราคาปกติขีดฆ่าคู่กับราคาโปร สอบถามโปรโมชันและสต็อกล่าสุดทาง LINE @djlabsiam</p>'
             f'<div class="cta" id="pcta"{hid}>{line_btn(msg, "ถามรุ่นนี้ทาง LINE")}<a class="btn sec" href="{shop}">ดูสินค้าทั้งหมด</a></div>'
             f'<div class="gone" id="pgone"{"" if gone else " hidden"} role="status"><p>รุ่นนี้ไม่มีจำหน่ายแล้ว</p><a class="btn sec" href="{shop}">กลับไปดูสินค้าใน SHOP</a></div>' + SNAP_B)
 

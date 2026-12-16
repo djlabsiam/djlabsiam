@@ -1,0 +1,10 @@
+/* promotion prices (assets/js/shop-promo.js) */
+.prm-old{color:var(--text-muted);font-weight:500;font-size:.78em}
+.prm-new{text-decoration:none;color:var(--brand-base);font-weight:inherit;white-space:nowrap}
+.prm{display:grid;gap:2px;font:500 13px/1.5 var(--font-family-body);color:var(--text-secondary);min-width:0;overflow-wrap:anywhere;flex-basis:100%;grid-column:1/-1;text-align:left}
+.prm-g{color:var(--brand-press);font-weight:700}
+.prm-terms{margin:12px 0;padding:0 16px;background:#fff;border:1px solid var(--lab-line);border-radius:var(--radius-md)}
+.prm-terms summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.prm-terms ul{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-size:14px;color:var(--text-secondary)}
+/* the longer card must not squeeze the two-line product name */
+#catalog .pc h3{flex-shrink:0}

@@ -88,7 +88,7 @@
     "search": "Search model", "placeholder": "e.g. DDJ-FLX4", "stock_only": "In stock only", "sort": "Sort by",
     "sorts": {"stock": "In stock first", "p-desc": "Price: high to low", "p-asc": "Price: low to high", "m": "Model name"},
     "ask": "Ask on LINE", "more": "Show more",
-    "note": "Regular prices including 7% VAT; promotions not included. Ask on LINE @djlabsiam for current promotions and stock. Some models have no photo yet and show a category icon.",
+    "note": "Prices include 7% VAT. A model on promotion shows its regular price struck through next to the promotion price. Ask on LINE @djlabsiam for current promotions and stock. Some models have no photo yet and show a category icon.",
     "js": {
       "product_words": {"พร้อมกระเป๋า": "with bag"},
       "other_brand": "Other brands", "in_stock": "In stock", "out_stock": "Ask for availability", "view3d": "View 3D", "view3d_label": "View the 3D model of ", "close": "Close",

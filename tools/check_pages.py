@@ -786,7 +786,7 @@ for _sl, _p in _spd["products"].items():
     ok("/rest/v1/web_products" in _scr and "bot_products" not in _s and "service_role" not in _s, f"{_k}: must read web_products only")
     ok(not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function", _scr), f"{_k}: the page script must never turn database text into HTML")
     ok(bool(_bkey) and f'"key": "{_bkey.group(1)}"' in _scr, f"{_k}: the anon key must be the one /book/ uses")
-    ok("ราคาปกติรวม VAT 7% แล้ว ไม่รวมโปรโมชัน" in _vis and "สอบถามโปรโมชัน" in _vis and "Lido Connect" in _vis, f"{_k}: VAT / promotion note / shop address missing")
+    ok("ราคารวม VAT 7% แล้ว" in _vis and "ราคาปกติขีดฆ่าคู่กับราคาโปร" in _vis and "สอบถามโปรโมชัน" in _vis and "Lido Connect" in _vis, f"{_k}: VAT / promotion note / shop address missing")
     ok(not re.search(r'<script[^>]+src="https?://', _s) and "<model-viewer" not in _s, f"{_k}: no third-party script / inline 3D viewer")
     ok('href="https://line.me/R/oaMessage/%40djlabsiam/?' in _s and urllib.parse.quote("สนใจ " + _p["name"], safe="") in _s, f"{_k}: LINE button must carry the model name")
     # every internal link must reach a real page/file
@@ -950,6 +950,10 @@ for _L in ("en", "ja", "my", "zh", "hi"):
 for _k in ("home", "courses", "shop"):
     if _k in SRC:
         ok("hreflang=" not in SRC[_k] or any(_sh["status"].get(x) == "live" for x in ("en", "ja", "my", "zh", "hi")), f"{_k}: hreflang on a Thai page while every language is a draft")
+
+# promotion prices are read live: the script holds no price and no percentage of its own
+_pj = read(os.path.join(SITE, "assets", "js", "shop-promo.js"))
+ok("/rpc/bot_promotions" in _pj and "innerHTML" not in _pj and not re.search(r"\d\s?%|฿\d|\b\d{4,}\b", re.sub(r"(?s)/\*.*?\*/", "", _pj)), "shop-promo.js: must read bot_promotions live, write no HTML, and hold no price or percentage")
 
 print(f"check_pages: {passes} passed, {len(fails)} failed · courses.json md5 {md5}")
 for f in fails:
