@@ -40,6 +40,14 @@
 .ws-amt{font-size:36px;line-height:1.3;font-weight:800}
 .ws-qr{display:block;width:min(260px,100%);height:auto;margin:14px auto}
 .ws-type{font-weight:800;color:var(--brand-press);background:var(--lab-tint);border-radius:var(--radius-md);padding:10px 14px}
+.ws-old{color:var(--text-muted);font-size:.86em}
+.ws-promo{display:grid;font-size:13px;color:var(--text-secondary);white-space:normal}
+.ws-promo b{color:var(--brand-press)}
+.ws-promo:empty{display:none}
+.ws-row .ws-price{white-space:normal;text-align:right;display:block}
+.ws-row .ws-price>*{white-space:nowrap}
+.ws-cond summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:700}
+.ws-cond ul{margin:0 0 12px;padding-left:20px;font-size:14px;color:var(--text-secondary);display:grid;gap:4px}
 .ws-bank{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;text-align:left;max-width:380px;margin:14px auto}
 .ws-bank dt{color:var(--text-secondary)}
 .ws-bank dd{margin:0;font-weight:700;overflow-wrap:anywhere;user-select:all}

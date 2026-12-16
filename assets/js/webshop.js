@@ -1,5 +1,5 @@
 /* Online shop on djlabsiam.com: buy buttons on /shop/, the cart + checkout on /cart/, the order page on /order/.
-   Contract: Developer/20261216-web-shop-step3/README.md §1 (draft 1).
+   Contract: Developer/20261216-web-shop-step3/README.md §1 (draft 2: regular_price + promos[]; unit_price is what the customer pays, decided by the server).
    Nothing here decides money: prices, shipping fees, totals and the bank account all come from the shop server (Edge Function "shop").
    If the server cannot be reached or says the shop is closed, /shop/ stays exactly as it was. No Meta Pixel on /cart/ and /order/.
    Server text is only ever written with textContent. */
@@ -14,7 +14,7 @@
     pay_not_ready: "ตอนนี้ยังรับชำระบนเว็บไม่ได้ ถามทีมงานทาง LINE ได้เลย",
     not_configured: "ตอนนี้ยังรับชำระบนเว็บไม่ได้ ถามทีมงานทาง LINE ได้เลย",
     not_for_sale: "ไม่ได้เปิดขายบนเว็บแล้ว ลบออกจากตะกร้าก่อนสั่งซื้อ",
-    promo: "กำลังมีโปรโมชัน สั่งผ่าน LINE เพื่อรับราคาโปรโมชัน ลบออกจากตะกร้าก่อนสั่งซื้อ",
+    promo: "อยู่ในโปรชุดราคาเดียว ต้องซื้อเป็นชุดที่ร้าน ลบออกจากตะกร้าก่อนสั่งซื้อ",
     not_enough: "ของไม่พอตามจำนวนที่เลือก ลดจำนวนหรือลบออกก่อน",
     pickup_only: "จัดส่งไม่ได้ เลือกรับที่ร้าน หรือลบออกจากตะกร้า",
     ship_not_set: "จัดส่งไม่ได้ เลือกรับที่ร้าน หรือลบออกจากตะกร้า",
@@ -71,6 +71,44 @@
     (more || []).forEach(function (n) { box.appendChild(n); });
     root.appendChild(box);
   }
+  /* a price with the regular price struck through when the server says they differ */
+  function price(now, regular, suffix) {
+    var n = el("span", "ws-price");
+    if (Number(regular) > Number(now)) { n.appendChild(el("s", "ws-old", baht(regular))); n.appendChild(document.createTextNode(" ")); }
+    n.appendChild(el("span", "", baht(now) + (suffix || "")));
+    return n;
+  }
+  /* promotion lines under an item: name, last day, free gift */
+  function promoLines(promos) {
+    var box = el("span", "ws-promo");
+    (promos || []).forEach(function (p) {
+      var end = p.ends_on ? " · ถึง " + new Date(p.ends_on + "T00:00:00Z").toLocaleDateString("th-TH", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }) : "";
+      box.appendChild(el("span", "", String(p.name).replace(/\s*\([^()]*[\u0e00-\u0e7f][^()]*\)\s*$/, "") + end));
+      if (p.gift) box.appendChild(el("b", "", "ของแถม: " + p.gift));
+    });
+    return box;
+  }
+  /* each promotion's conditions once, folded */
+  function promoTerms(parent, items) {
+    var seen = {};
+    (items || []).forEach(function (i) {
+      (i.promos || []).forEach(function (p) {
+        if (seen[p.code] || !p.conditions || !p.conditions.length) return;
+        seen[p.code] = true;
+        var d = el("details", "ws-cond"), ul = el("ul");
+        d.appendChild(el("summary", "", "เงื่อนไขโปรโมชัน " + String(p.name).replace(/\s*\([^()]*[\u0e00-\u0e7f][^()]*\)\s*$/, "")));
+        p.conditions.forEach(function (c) { ul.appendChild(el("li", "", c)); });
+        d.appendChild(ul); parent.appendChild(d);
+      });
+    });
+  }
+  /* one line of a quote or an order */
+  function itemRow(i) {
+    var r = el("div", "ws-row"), left = el("span", "", i.name + " × " + i.qty), right = el("span", "");
+    left.appendChild(promoLines(i.promos));
+    right.appendChild(price(i.line_total, Number(i.regular_price) * i.qty));
+    r.appendChild(left); r.appendChild(right); return r;
+  }
   function toShop() { var a = el("a", "btn pri", "เลือกดูสินค้า"); a.href = "/shop/"; return a; }
 
   /* ───── /shop/ ───── */
@@ -126,8 +164,8 @@
   }
 
   function form(root, c) {
-    var v = { delivery: "ship" }, quote = null, seq = 0, sending = false, most = {};
-    (c.items || []).forEach(function (i) { most[i.product_id] = i.max_qty; });
+    var v = { delivery: "ship" }, quote = null, seq = 0, sending = false, most = {}, shelf = {}, priceMoved = false;
+    (c.items || []).forEach(function (i) { most[i.product_id] = i.max_qty; shelf[i.product_id] = i; });
     root.textContent = "";
     var f = el("form", "ws-form"); f.noValidate = true;
     var left = el("div", "ws-col"), right = el("div", "ws-col ws-side");
@@ -183,7 +221,10 @@
       items.textContent = ""; items.appendChild(el("h2", "", "ตะกร้าของคุณ"));
       cart().forEach(function (x) {
         var r = el("div", "ws-item"), name = el("div", "ws-name"), q = el("div", "ws-qty");
-        name.appendChild(el("b", "", x.name)); name.appendChild(el("span", "", baht(x.price) + " ต่อชิ้น"));
+        var now = shelf[x.id];   /* today's price from the server; the price saved with the cart is only a fallback for a model no longer listed */
+        name.appendChild(el("b", "", x.name));
+        name.appendChild(now ? price(now.price, now.regular_price, " ต่อชิ้น") : el("span", "", baht(x.price) + " ต่อชิ้น"));
+        if (now) name.appendChild(promoLines(now.promos));
         function step(d) {
           var list = cart(), y = list.filter(function (z) { return z.id === x.id; })[0];
           y.qty = Math.max(1, Math.min(y.qty + d, most[x.id] || c.max_qty_per_item || 1)); save(list); paintItems(); ask();
@@ -213,11 +254,13 @@
           if (mine !== seq) return;
           totals.textContent = "";
           if (!d.ok) { err.textContent = reason(d); return; }
+          if (priceMoved) { priceMoved = false; err.textContent = "ราคาเปลี่ยน ตรวจยอดใหม่แล้วกดสั่งซื้ออีกครั้ง"; }
           quote = d;
-          (d.lines || []).forEach(function (l) { totals.appendChild(row(l.name + " × " + l.qty, baht(l.line_total))); });
+          (d.lines || []).forEach(function (l) { totals.appendChild(itemRow(l)); });
           totals.appendChild(row(v.delivery === "pickup" ? "รับที่ร้าน" : "ค่าจัดส่ง", baht(d.ship_fee)));
           totals.appendChild(row("ยอดรวม", baht(d.total), "tot"));
           totals.appendChild(el("p", "ws-note", "ราคาสินค้ารวม VAT 7% แล้ว"));
+          promoTerms(totals, d.lines);
         }).catch(function (e) { if (mine !== seq) return; totals.textContent = ""; err.textContent = e.th || WHY.network; totals.appendChild(button("คิดยอดอีกครั้ง", "sec", ask)); });
     }
 
@@ -234,6 +277,15 @@
       if (!v.terms) return invalid("terms", "terms_required");
       if (!quote) { if (!err.textContent) err.textContent = "รอคิดยอดให้เสร็จก่อน แล้วกดสั่งซื้ออีกครั้ง"; return; }
       sending = true; go.disabled = true; go.textContent = "กำลังส่งคำสั่งซื้อ…";
+      /* a cart left open can cross a promotion's last day: ask for the price again, and stop if the total is no longer the one on screen */
+      var shown = quote.total;
+      call({ action: "quote", items: cart().map(function (x) { return { product_id: x.id, qty: x.qty }; }), delivery: v.delivery, province: v.delivery === "ship" ? v.province : null })
+        .then(function (q) {
+          if (!q.ok) { fail(null, q); return; }
+          if (q.total !== shown) { sending = false; go.disabled = false; go.textContent = "สั่งซื้อและดูบัญชีโอนเงิน"; ask(); priceMoved = true; return; }
+          create();
+        }).catch(function (e) { sending = false; go.disabled = false; go.textContent = "สั่งซื้อและดูบัญชีโอนเงิน"; err.textContent = e.th || WHY.network; });
+      function create() {
       call({ action: "create", items: cart().map(function (x) { return { product_id: x.id, qty: x.qty }; }), delivery: v.delivery, pay: "qr",
              name: v.name.trim(), phone: phone, address: v.delivery === "ship" ? v.address.trim() : null, province: v.delivery === "ship" ? v.province : null, terms: true })
         .then(function (d) {
@@ -245,6 +297,7 @@
           /* 4xx: certainly not created. 503 or no answer: the order may or may not exist — never resend by itself */
           err.textContent = e.status >= 400 && e.status < 500 && e.th ? e.th : (e.th ? e.th + " · " : "") + "ยังยืนยันไม่ได้ว่าสั่งสำเร็จหรือไม่ ถ้าจะกดสั่งอีกครั้งแล้วได้คำสั่งซื้อซ้ำ ทีมงานจะยกเลิกให้";
         });
+      }
       function fail(why, d) { sending = false; go.disabled = false; go.textContent = "สั่งซื้อและดูบัญชีโอนเงิน"; err.textContent = why ? WHY[why] : reason(d); }
     });
 
@@ -282,9 +335,10 @@
       var sum = el("section", "ws-box");
       sum.appendChild(el("h2", "", "รายการ"));
       function row(label, value, cls) { var r = el("div", "ws-row" + (cls ? " " + cls : "")); r.appendChild(el("span", "", label)); r.appendChild(el("span", "", value)); sum.appendChild(r); }
-      (o.items || []).forEach(function (i) { row(i.name + " × " + i.qty, baht(i.line_total)); });
+      (o.items || []).forEach(function (i) { sum.appendChild(itemRow(i)); });
       row(o.delivery === "pickup" ? "รับที่ร้าน" : "ค่าจัดส่ง", baht(o.ship_fee));
       row("ยอดรวม", baht(o.total), "tot");
+      promoTerms(sum, o.items);
       sum.appendChild(el("p", "ws-note", (o.buyer_name ? "ผู้สั่ง " + o.buyer_name + " " : "") + (o.buyer_phone || "")));
       if (o.ship_address) sum.appendChild(el("p", "ws-note", "จัดส่งที่ " + o.ship_address + (o.ship_province ? " " + o.ship_province : "")));
       root.appendChild(sum);
