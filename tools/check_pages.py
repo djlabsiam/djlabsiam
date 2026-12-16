@@ -954,6 +954,12 @@ for _k in ("home", "courses", "shop"):
 # promotion prices are read live: the script holds no price and no percentage of its own
 _pj = read(os.path.join(SITE, "assets", "js", "shop-promo.js"))
 ok("/rpc/bot_promotions" in _pj and "innerHTML" not in _pj and not re.search(r"\d\s?%|฿\d|\b\d{4,}\b", re.sub(r"(?s)/\*.*?\*/", "", _pj)), "shop-promo.js: must read bot_promotions live, write no HTML, and hold no price or percentage")
+# online shop pages: no Pixel, no pop-up, not for search engines; the bank account comes from the shop server only
+for _p in ("cart", "order", "order-terms"):
+    _h = read(os.path.join(SITE, _p, "index.html"))
+    ok("meta-pixel.js" not in _h and "popup.js" not in _h and 'content="noindex,nofollow"' in _h and 'content="no-referrer"' in _h, f"/{_p}/: must be noindex + no-referrer, without Pixel and pop-up")
+for _f in ("assets/js/webshop.js", "tools/webshop_pages.py", "cart/index.html", "order/index.html", "order-terms/index.html"):
+    ok(not re.search(r"(?<![\w/=&-])\d{3}-\d-\d{5}-\d(?!\d)|(?<![\w.])\d{10,13}(?![\w.])", re.sub(r"(?s)<style>.*?</style>|<svg.*?</svg>|0\d-?\d{3}-?\d{4}|088-656-0464|02-252-5868|\?v=\w+|key=\"[^\"]+\"", "", read(os.path.join(SITE, _f)))), f"{_f}: looks like a bank / PromptPay number; those come from the shop server only")
 
 print(f"check_pages: {passes} passed, {len(fails)} failed · courses.json md5 {md5}")
 for f in fails:

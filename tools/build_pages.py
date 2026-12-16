@@ -11,7 +11,7 @@ Standard library only.  Usage (from anywhere):  python tools/build_pages.py [--c
 """
 import argparse, datetime, hashlib, html, io, json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cdj_demo, siam_skyline
+import cdj_demo, siam_skyline, webshop_pages
 import shop_snapshot as SS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1673,6 +1673,7 @@ function card(p){
   if(M3[p.id]){var d=el('div','acts3'),b3=el('button','btn sec sm','ดู 3D');b3.type='button';b3.setAttribute('aria-label','ดูโมเดล 3 มิติของ '+p.name);
     (function(pp,mm){b3.addEventListener('click',function(){open3d(pp,mm)})})(p,M3[p.id]);d.appendChild(b3);d.appendChild(l);w.appendChild(d)}
   else w.appendChild(l);
+  var bb=window.djShop&&window.djShop.button(p);if(bb){var la=w.querySelector('a.btn');if(la)la.className='btn sec sm';w.appendChild(bb)}
   b.appendChild(w);a.appendChild(b);return a}
 function chips(){Array.prototype.forEach.call(document.querySelectorAll('.schip[data-cat]'),function(c){var g=c.getAttribute('data-cat');
   c.hidden=g!=='all'&&!ROWS.some(function(p){return p.g===g})})}   /* a category with nothing to show has no button */
@@ -1704,6 +1705,7 @@ function load(){grid.classList.add('wait');count.textContent='กำลังโ
   })  .catch(function(){grid.classList.remove('wait');count.textContent='';var e=el('div','serr');e.setAttribute('role','alert');e.appendChild(el('p','','โหลดรายการสินค้าไม่สำเร็จ ลองใหม่อีกครั้ง หรือถามทีมงานทาง LINE @djlabsiam'));
     var r=el('button','btn sec sm','ลองใหม่');r.type='button';r.addEventListener('click',function(){e.remove();load()});e.appendChild(r);count.parentNode.insertBefore(e,grid)})}
 addEventListener('djpromo',function(){if(ROWS.length)render()});   /* promotions arrived after the list: redraw */
+addEventListener('djshop',function(){if(ROWS.length)render()});   /* the online shop opened: redraw with buy buttons */
 load();
 var h=/^#c-([a-z-]+)$/.exec(location.hash),hc=h&&document.querySelector('.schip[data-cat="'+h[1]+'"]');if(hc)hc.click();   /* the phone home's category links */
 })();
@@ -1776,7 +1778,7 @@ def shop_page():
     js = shop_js()
     desc = "Showroom อุปกรณ์ DJ ที่ DJ LAB SIAM พร้อมราคาจากระบบร้าน รวม VAT ตัวแทนจำหน่าย Pioneer DJ และ AlphaTheta อย่างเป็นทางการ"
     return shell(A.shop, "Showroom อุปกรณ์ DJ พร้อมราคา — DJ LAB SIAM", desc, body, robots=None if live else "noindex,follow",
-                 active="shop", script=js + f'<script src="/assets/js/mobile.js?v={asset_ver("assets/js/mobile.js")}" defer></script>' + chr(10), css_extra=SHOP_CSS, line_msg="สนใจอุปกรณ์ DJ ขอรุ่นและราคา")
+                 active="shop", script=js + f'<script src="/assets/js/mobile.js?v={asset_ver("assets/js/mobile.js")}" defer></script>' + chr(10) + (webshop_pages.shop_script(globals()) if live else ""), css_extra=SHOP_CSS, line_msg="สนใจอุปกรณ์ DJ ขอรุ่นและราคา")
 
 
 # ───────── /shop/<slug>/ product pages (owner 22 Nov 2026) ─────────
@@ -2604,6 +2606,7 @@ made.append(write("/demo/cdj-3000x/", demo_page()))   # after the home page: it 
 made.append(write(A.shop, shop_page()))
 for _sl, _p in SHOP_PRODUCTS.items():
     made.append(write(f"{A.shop}{_sl}/", product_page(_sl, _p)))
+made += webshop_pages.build(globals())
 made += i18n_pages.build(globals())   # EN/JA pages (data/i18n/*.json), after everything else: they reuse the helpers above
 for p, n in made:
     print(f"{n / 1024:6.1f} KB  {os.path.relpath(p, A.out)}")
