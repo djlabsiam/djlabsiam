@@ -1,12 +1,13 @@
 /* Online shop on djlabsiam.com: buy buttons on /shop/, the cart + checkout on /cart/, the order page on /order/.
+   Contract: Developer/20261216-web-shop-step3/README.md §1 (draft 1).
    Nothing here decides money: prices, shipping fees, totals and the bank account all come from the shop server (Edge Function "shop").
    If the server cannot be reached or says the shop is closed, /shop/ stays exactly as it was. No Meta Pixel on /cart/ and /order/.
    Server text is only ever written with textContent. */
 (function () {
   "use strict";
-  var me = document.currentScript, API = me.getAttribute("data-api"), KEY = me.getAttribute("data-key"), PAGE = me.getAttribute("data-page");
+  var me = document.currentScript, API = me.getAttribute("data-api"), PAGE = me.getAttribute("data-page");
   var LINE = "https://line.me/R/oaMessage/%40djlabsiam/?";
-  var CART = "djl_cart", CLIENT = "djl_client", LAST = "djl_last_order";
+  var CART = "djl_cart", LAST = "djl_last_order";
   var WHY = {
     shop_closed: "ร้านออนไลน์ปิดรับคำสั่งซื้อชั่วคราว ถามทีมงานทาง LINE ได้เลย",
     pay_off: "ตอนนี้ยังรับชำระบนเว็บไม่ได้ ถามทีมงานทาง LINE ได้เลย",
@@ -53,9 +54,13 @@
   function count() { return cart().reduce(function (a, x) { return a + x.qty; }, 0); }
   function call(body) {
     var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, 12000);
-    return fetch(API, { method: "POST", signal: stop.signal, referrerPolicy: "origin", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
-      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-      .then(function (d) { clearTimeout(t); if (!d || typeof d.ok !== "boolean") throw new Error("bad"); return d; });
+    return fetch(API, { method: "POST", signal: stop.signal, referrerPolicy: "origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }); })
+      .then(function (x) {
+        clearTimeout(t);
+        if (x.status !== 200 || !x.d || typeof x.d.ok !== "boolean") { var e = new Error("http " + x.status); e.status = x.status; e.th = x.d && x.d.error && x.d.error.message; throw e; }
+        return x.d;
+      });
   }
   function isOpen(c) { return c.ok === true && c.shop_open === true && c.qr_on === true; }
   function line(text, label, cls) { var a = el("a", "btn " + (cls || "sec"), label); a.href = LINE + encodeURIComponent(text); a.rel = "noopener"; return a; }
@@ -70,10 +75,10 @@
 
   /* ───── /shop/ ───── */
   function shop() {
-    call({ action: "config" }).then(function (c) {
+    call({ action: "catalog" }).then(function (c) {
       if (!isOpen(c) || !Array.isArray(c.items)) return;
       var sell = {};
-      c.items.forEach(function (i) { sell[i.product_id] = i; });
+      c.items.forEach(function (i) { if (i.orderable && i.max_qty > 0) sell[i.product_id] = i; });
       var pill = el("a", "btn pri ws-pill"), live = el("p", "ws-live");
       pill.href = "/cart/"; live.setAttribute("aria-live", "polite");
       function paint() { pill.textContent = "ตะกร้า (" + count() + ")"; pill.hidden = !count(); }
@@ -85,7 +90,7 @@
           if (!i) return null;
           var b = button("ใส่ตะกร้า", "pri sm ws-add", function () {
             var list = cart(), x = list.filter(function (y) { return y.id === p.id; })[0];
-            var max = Math.min(i.max_qty || 99, c.max_qty_per_item || 99);
+            var max = i.max_qty;
             if (x && x.qty >= max) { b.textContent = "ครบจำนวนที่สั่งได้"; return; }
             if (x) x.qty++; else list.push({ id: p.id, name: p.name, price: Number(i.price), qty: 1 });
             save(list); paint();
@@ -110,15 +115,19 @@
     }
     function closed() { say(root, "ร้านออนไลน์ยังไม่เปิดรับคำสั่งซื้อ", "สั่งซื้อหรือสอบถามราคาได้ทาง LINE @djlabsiam", [line("สนใจอุปกรณ์ DJ ขอรุ่นและราคา", "ถามทาง LINE", "pri")].concat(lastLink())); }
     say(root, "กำลังโหลด…");
-    call({ action: "config" }).then(function (c) {
+    call({ action: "catalog" }).then(function (c) {
       if (!isOpen(c)) return closed();
       if (!cart().length) return say(root, "ตะกร้ายังว่าง", "", [toShop()].concat(lastLink()));
-      form(root, c);
+      return call({ action: "provinces" }).then(function (p) {
+        if (!p.ok || !Array.isArray(p.provinces)) throw new Error("provinces");
+        c.provinces = p.provinces; form(root, c);
+      });
     }).catch(function () { say(root, "ติดต่อระบบร้านไม่ได้", "ลองใหม่อีกครั้ง หรือสั่งซื้อทาง LINE @djlabsiam", [button("ลองใหม่", "pri", checkout), line("สนใจอุปกรณ์ DJ ขอรุ่นและราคา", "ถามทาง LINE")].concat(lastLink())); });
   }
 
   function form(root, c) {
-    var v = { delivery: "ship" }, quote = null, seq = 0, sending = false;
+    var v = { delivery: "ship" }, quote = null, seq = 0, sending = false, most = {};
+    (c.items || []).forEach(function (i) { most[i.product_id] = i.max_qty; });
     root.textContent = "";
     var f = el("form", "ws-form"); f.noValidate = true;
     var left = el("div", "ws-col"), right = el("div", "ws-col ws-side");
@@ -177,7 +186,7 @@
         name.appendChild(el("b", "", x.name)); name.appendChild(el("span", "", baht(x.price) + " ต่อชิ้น"));
         function step(d) {
           var list = cart(), y = list.filter(function (z) { return z.id === x.id; })[0];
-          y.qty = Math.max(1, Math.min(y.qty + d, c.max_qty_per_item || 99)); save(list); paintItems(); ask();
+          y.qty = Math.max(1, Math.min(y.qty + d, most[x.id] || c.max_qty_per_item || 1)); save(list); paintItems(); ask();
           var again = items.querySelector('[data-k="' + x.id + d + '"]'); if (again) again.focus();
         }
         var minus = button("−", "sec ws-q", function () { step(-1); }), plus = button("+", "sec ws-q", function () { step(1); });
@@ -209,7 +218,7 @@
           totals.appendChild(row(v.delivery === "pickup" ? "รับที่ร้าน" : "ค่าจัดส่ง", baht(d.ship_fee)));
           totals.appendChild(row("ยอดรวม", baht(d.total), "tot"));
           totals.appendChild(el("p", "ws-note", "ราคาสินค้ารวม VAT 7% แล้ว"));
-        }).catch(function () { if (mine !== seq) return; totals.textContent = ""; err.textContent = WHY.network; totals.appendChild(button("คิดยอดอีกครั้ง", "sec", ask)); });
+        }).catch(function (e) { if (mine !== seq) return; totals.textContent = ""; err.textContent = e.th || WHY.network; totals.appendChild(button("คิดยอดอีกครั้ง", "sec", ask)); });
     }
 
     function invalid(id, why) { err.textContent = WHY[why]; var n = document.getElementById("ws-" + id); if (n) { n.setAttribute("aria-invalid", "true"); n.focus(); } }
@@ -224,19 +233,18 @@
       if (v.delivery === "ship" && String(v.address || "").trim().length < 10) return invalid("address", "bad_address");
       if (!v.terms) return invalid("terms", "terms_required");
       if (!quote) { if (!err.textContent) err.textContent = "รอคิดยอดให้เสร็จก่อน แล้วกดสั่งซื้ออีกครั้ง"; return; }
-      var client = read(CLIENT);
-      if (!/^[0-9a-f]{32}$/.test(client || "")) {
-        client = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
-        keep(CLIENT, client);
-      }
       sending = true; go.disabled = true; go.textContent = "กำลังส่งคำสั่งซื้อ…";
-      call({ action: "create_order", items: cart().map(function (x) { return { product_id: x.id, qty: x.qty }; }), delivery: v.delivery, pay: "qr",
-             name: v.name.trim(), phone: phone, address: v.delivery === "ship" ? v.address.trim() : null, province: v.delivery === "ship" ? v.province : null, terms: true, client_key: client })
+      call({ action: "create", items: cart().map(function (x) { return { product_id: x.id, qty: x.qty }; }), delivery: v.delivery, pay: "qr",
+             name: v.name.trim(), phone: phone, address: v.delivery === "ship" ? v.address.trim() : null, province: v.delivery === "ship" ? v.province : null, terms: true })
         .then(function (d) {
           if (!d.ok || !/^[0-9a-f]{64}$/.test(d.token || "")) { fail(d.ok ? "network" : null, d); return; }
           keep(LAST, d.token); save([]);
           location.assign("/order/#" + d.token);
-        }).catch(function () { fail("network"); });
+        }).catch(function (e) {
+          fail("network");
+          /* 503 / no answer: the order may or may not exist — never resend by itself */
+          err.textContent = e.status === 429 && e.th ? e.th : "ยังยืนยันไม่ได้ว่าสั่งสำเร็จหรือไม่ ถ้าจะกดสั่งอีกครั้งแล้วได้คำสั่งซื้อซ้ำ ทีมงานจะยกเลิกให้";
+        });
       function fail(why, d) { sending = false; go.disabled = false; go.textContent = "สั่งซื้อและดูบัญชีโอนเงิน"; err.textContent = why ? WHY[why] : reason(d); }
     });
 
@@ -307,8 +315,8 @@
           " น. (เหลือ " + (h ? h + " ชม. " : "") + m + " นาที)";
       }
       if (o.expires_at) { tick = setInterval(time, 30000); setTimeout(time, 0); }
-      if (p.qr_payload && window.qrcode) {
-        var q = window.qrcode(0, "M"); q.addData(p.qr_payload); q.make();
+      if (p.promptpay_payload && window.qrcode) {
+        var q = window.qrcode(0, "M"); q.addData(p.promptpay_payload); q.make();
         var im = new Image(); im.src = q.createDataURL(6, 12); im.alt = "QR พร้อมเพย์ ยอด " + baht(p.amount); im.className = "ws-qr"; box.appendChild(im);
       } else if (/^https:\/\//.test(p.qr_image_url || "")) {
         var img = new Image(); img.src = p.qr_image_url; img.alt = "QR รับเงินของร้าน"; img.className = "ws-qr"; box.appendChild(img);

@@ -34,7 +34,7 @@ TERMS = [
 
 def build(G):
     E, ver = G["E"], G["asset_ver"]
-    api, key = G["book_backend"]()
+    api = G["book_backend"]()[0]
     origin = api.split("/rest/")[0]
     css = f'<link rel="stylesheet" href="/assets/css/webshop.css?v={ver("assets/css/webshop.css")}">'
     # the order link's secret sits after "#"; no-referrer keeps even the path away from other sites
@@ -42,7 +42,7 @@ def build(G):
     qr = f'<script src="/assets/js/qrcode.js?v={ver("assets/js/qrcode.js")}" defer></script>\n'
 
     def js(page):
-        return (f'<script src="/assets/js/webshop.js?v={ver("assets/js/webshop.js")}" data-api="{origin}/functions/v1/shop" data-key="{key}" '
+        return (f'<script src="/assets/js/webshop.js?v={ver("assets/js/webshop.js")}" data-api="{origin}/functions/v1/shop" '
                 f'data-page="{page}" defer></script>\n')
 
     def page(path, title, body, script):
@@ -63,6 +63,6 @@ def build(G):
 def shop_script(G):
     """added to the Thai /shop/ page only: buy buttons appear when the server says the shop is open"""
     ver = G["asset_ver"]
-    api, key = G["book_backend"]()
+    api = G["book_backend"]()[0]
     return (f'<link rel="stylesheet" href="/assets/css/webshop.css?v={ver("assets/css/webshop.css")}">\n'
-            f'<script src="/assets/js/webshop.js?v={ver("assets/js/webshop.js")}" data-api="{api.split("/rest/")[0]}/functions/v1/shop" data-key="{key}" data-page="shop" defer></script>\n')
+            f'<script src="/assets/js/webshop.js?v={ver("assets/js/webshop.js")}" data-api="{api.split("/rest/")[0]}/functions/v1/shop" data-page="shop" defer></script>\n')
