@@ -78,7 +78,7 @@
     call({ action: "catalog" }).then(function (c) {
       if (!isOpen(c) || !Array.isArray(c.items)) return;
       var sell = {};
-      c.items.forEach(function (i) { if (i.orderable && i.max_qty > 0) sell[i.product_id] = i; });
+      c.items.forEach(function (i) { if (i.orderable === true && i.max_qty > 0) sell[i.product_id] = i; });
       var pill = el("a", "btn pri ws-pill"), live = el("p", "ws-live");
       pill.href = "/cart/"; live.setAttribute("aria-live", "polite");
       function paint() { pill.textContent = "ตะกร้า (" + count() + ")"; pill.hidden = !count(); }
@@ -122,7 +122,7 @@
         if (!p.ok || !Array.isArray(p.provinces)) throw new Error("provinces");
         c.provinces = p.provinces; form(root, c);
       });
-    }).catch(function () { say(root, "ติดต่อระบบร้านไม่ได้", "ลองใหม่อีกครั้ง หรือสั่งซื้อทาง LINE @djlabsiam", [button("ลองใหม่", "pri", checkout), line("สนใจอุปกรณ์ DJ ขอรุ่นและราคา", "ถามทาง LINE")].concat(lastLink())); });
+    }).catch(function (e) { say(root, "ติดต่อระบบร้านไม่ได้", e.th || "ลองใหม่อีกครั้ง หรือสั่งซื้อทาง LINE @djlabsiam", [button("ลองใหม่", "pri", checkout), line("สนใจอุปกรณ์ DJ ขอรุ่นและราคา", "ถามทาง LINE")].concat(lastLink())); });
   }
 
   function form(root, c) {
@@ -242,8 +242,8 @@
           location.assign("/order/#" + d.token);
         }).catch(function (e) {
           fail("network");
-          /* 503 / no answer: the order may or may not exist — never resend by itself */
-          err.textContent = e.status === 429 && e.th ? e.th : "ยังยืนยันไม่ได้ว่าสั่งสำเร็จหรือไม่ ถ้าจะกดสั่งอีกครั้งแล้วได้คำสั่งซื้อซ้ำ ทีมงานจะยกเลิกให้";
+          /* 4xx: certainly not created. 503 or no answer: the order may or may not exist — never resend by itself */
+          err.textContent = e.status >= 400 && e.status < 500 && e.th ? e.th : (e.th ? e.th + " · " : "") + "ยังยืนยันไม่ได้ว่าสั่งสำเร็จหรือไม่ ถ้าจะกดสั่งอีกครั้งแล้วได้คำสั่งซื้อซ้ำ ทีมงานจะยกเลิกให้";
         });
       function fail(why, d) { sending = false; go.disabled = false; go.textContent = "สั่งซื้อและดูบัญชีโอนเงิน"; err.textContent = why ? WHY[why] : reason(d); }
     });
@@ -267,7 +267,7 @@
       call({ action: "status", token: token }).then(function (d) {
         if (!d.ok || !d.order) return say(root, "ไม่พบคำสั่งซื้อ", "ตรวจลิงก์อีกครั้ง หรือถามทีมงานทาง LINE", [line("สอบถามคำสั่งซื้อ", "ถามทาง LINE", "pri")]);
         show(d.order);
-      }).catch(function () { if (quiet) timer = setTimeout(function () { load(true); }, 30000); else say(root, "ติดต่อระบบร้านไม่ได้", WHY.network, [button("ลองใหม่", "pri", function () { load(); })]); });
+      }).catch(function (e) { if (quiet) timer = setTimeout(function () { load(true); }, 30000); else say(root, "ติดต่อระบบร้านไม่ได้", e.th || WHY.network, [button("ลองใหม่", "pri", function () { load(); })]); });
     }
     function show(o) {
       clearInterval(tick);
