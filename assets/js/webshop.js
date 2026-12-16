@@ -320,6 +320,7 @@
         var im = new Image(); im.src = q.createDataURL(6, 12); im.alt = "QR พร้อมเพย์ ยอด " + baht(p.amount); im.className = "ws-qr"; box.appendChild(im);
       } else if (/^https:\/\//.test(p.qr_image_url || "")) {
         var img = new Image(); img.src = p.qr_image_url; img.alt = "QR รับเงินของร้าน"; img.className = "ws-qr"; box.appendChild(img);
+        box.appendChild(el("p", "ws-type", "QR นี้ไม่ใส่ยอดให้ สแกนแล้วพิมพ์ยอด " + baht(p.amount) + " เอง"));
       }
       if (p.bank_account_no) {
         var dl = el("dl", "ws-bank");

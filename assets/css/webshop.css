@@ -39,6 +39,7 @@
 .ws-pay{text-align:center}
 .ws-amt{font-size:36px;line-height:1.3;font-weight:800}
 .ws-qr{display:block;width:min(260px,100%);height:auto;margin:14px auto}
+.ws-type{font-weight:800;color:var(--brand-press);background:var(--lab-tint);border-radius:var(--radius-md);padding:10px 14px}
 .ws-bank{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;text-align:left;max-width:380px;margin:14px auto}
 .ws-bank dt{color:var(--text-secondary)}
 .ws-bank dd{margin:0;font-weight:700;overflow-wrap:anywhere;user-select:all}
