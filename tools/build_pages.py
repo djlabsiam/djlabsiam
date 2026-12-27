@@ -2300,7 +2300,7 @@ def member_page():
 
 # ───────── /account/ (general-user account: LINE or Google, no password · noindex, no Meta Pixel, no pop-up — same as /member/) ─────────
 ACCOUNT_LINE_CHANNEL = "2010938781"   # LINE Login channel (web login, no LIFF). redirect_uri is fixed to https://djlabsiam.com/account/ in account.js
-ACCOUNT_GOOGLE_CLIENT_ID = ""         # Google OAuth Web client ID (public). Empty = the Google button is hidden until the owner creates it
+ACCOUNT_GOOGLE_CLIENT_ID = "536795822731-ihqbtd04481kaga5550i8suh9sv1m1ri.apps.googleusercontent.com"   # Google OAuth Web client ID (public; project dj-LAB-siam, scopes openid+email). Empty = the Google button is hidden. No client secret anywhere in this repo
 ACCOUNT_POLICY_VERSION = "v1"
 ACCOUNT_CSS = """
 .mem .ck{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.5}
