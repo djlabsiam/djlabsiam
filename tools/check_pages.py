@@ -487,7 +487,7 @@ ok(bool(bk_api and bk_key), "hdr guard: cannot read the database address from bo
 for k, s in SRC.items():
     if k in ("home-next",):
         continue
-    ok(s.count('<script src="/assets/js/hdr.js?v=' + hv + '" data-api="' + bk_api.group(1) + '" data-key="' + bk_key.group(1) + '" defer></script>') == 1 and 'class="btn mem sm' in s and '<span class="mn">สมาชิก</span>' in s, f"{k}: header member button must have the label span and hdr.js once with the current version {hv} and the book/index.html address + key")
+    ok(s.count('<script src="/assets/js/hdr.js?v=' + hv + '" data-api="' + bk_api.group(1) + '" data-key="' + bk_key.group(1) + '" defer></script>') == 1 and 'class="btn mem sm' in s and '<span class="mn">Login</span>' in s, f"{k}: header member button must have the label span and hdr.js once with the current version {hv} and the book/index.html address + key")
 pop = json.loads(read(os.path.join(SITE, "data", "popup.json")))
 ok(isinstance(pop.get("items"), list) and len(pop["items"]) <= 6 and isinstance(pop.get("enabled"), bool) and isinstance(pop.get("autoPromotions"), bool), "data/popup.json: need enabled/autoPromotions booleans and items[] with at most 4 entries")
 POP_HOSTS = {"facebook.com", "www.facebook.com", "fb.watch", "instagram.com", "www.instagram.com", "youtube.com", "www.youtube.com", "youtu.be", "tiktok.com", "www.tiktok.com", "line.me", "lin.ee", "djlabsiam.com", "www.djlabsiam.com", "console.djlabsiam.com"}

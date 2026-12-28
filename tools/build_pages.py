@@ -559,7 +559,7 @@ def shell(path, title, desc, body, robots=None, ld=None, script="", active="", c
            f'width="126" height="42" alt="{U.get("logo_alt", "DJ LAB SIAM — หน้าแรก")}"></a>'
            f'<nav class="tnav" aria-label="{U.get("nav_label", "เมนูหลัก")}">{li}</nav>'
            f'<a class="btn pri sm" href="{LINE_ADD}" rel="noopener"><span class="dot"></span><span class="lw">{U.get("contact", "ติดต่อ ")}</span>LINE</a>'
-           f'<a class="btn mem sm{" on" if active == "member" else ""}" href="/member/"{" aria-current=page" if active == "member" else ""}>{PERSON}<span class="mn">{U.get("member", "สมาชิก")}</span></a>'
+           f'<a class="btn mem sm{" on" if active == "member" else ""}" href="/member/"{" aria-current=page" if active == "member" else ""}>{PERSON}<span class="mn">{U.get("member", "Login")}</span></a>'
            f'<details class="mnav"><summary>{U.get("menu", "เมนู")}</summary><nav aria-label="{U.get("mnav_label", "เมนูหลักบนมือถือ")}">{li}{"" if bare or U else PHONE_LINKS}</nav></details>'
            f'<span class="xf" aria-hidden="true"><i></i></span></header>')
     foot = (U.get("foot") or ('<footer class="foot"><div class="foot-in">'
