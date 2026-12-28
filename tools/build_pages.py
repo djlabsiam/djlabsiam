@@ -506,6 +506,9 @@ def hdr_tag():
     return f'<script src="/assets/js/hdr.js?v={v}" data-api="{E(api)}" data-key="{E(key)}" defer></script>\n'
 
 
+LANGSW_TAG = '<script src="/assets/js/langsw.js" defer></script>\n'   # header language button of the Thai pages (owner 28 Dec 2026): the script builds the button + its CSS itself, so the page grows by this one tag only (courses sits 6 bytes under its size limit)
+
+
 def popup_tag():
     """slide pop-up (assets/js/popup.js): version = hash of its js+css (the promotions address + public anon key sit inside popup.js; check_pages compares them with book/index.html)"""
     h = hashlib.md5()
@@ -590,7 +593,7 @@ def shell(path, title, desc, body, robots=None, ld=None, script="", active="", c
             f'<link rel="preload" href="/book/fonts/noto-sans-thai-thai.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<style>\n{minify_css(FONTS + TOKENS + CSS + css_extra)}\n</style>\n{head_extra}{"" if bare else mob_css}{ldj}\n</head>\n'
             + ('<body>' if bare else '<body class="hasbar">') + f'\n{top}\n<main id="main" class="{main_cls}">{body}</main>\n{foot}\n{"" if bare else U.get("mbar") or mbar(path, line_msg)}{"" if bare else PIXEL_SCRIPT}'
-            f'{fader}<script src="/assets/js/decor.js" defer></script>\n{hdr_tag()}{"" if bare or U else popup_tag()}{script}</body>\n</html>\n')
+            f'{fader}<script src="/assets/js/decor.js" defer></script>\n{hdr_tag()}{"" if U else LANGSW_TAG}{"" if bare or U else popup_tag()}{script}</body>\n</html>\n')
 
 
 # ───────── /courses/ ─────────

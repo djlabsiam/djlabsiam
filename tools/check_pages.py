@@ -488,6 +488,17 @@ for k, s in SRC.items():
     if k in ("home-next",):
         continue
     ok(s.count('<script src="/assets/js/hdr.js?v=' + hv + '" data-api="' + bk_api.group(1) + '" data-key="' + bk_key.group(1) + '" defer></script>') == 1 and 'class="btn mem sm' in s and '<span class="mn">Login</span>' in s, f"{k}: header member button must have the label span and hdr.js once with the current version {hv} and the book/index.html address + key")
+# ---- header language button (assets/js/langsw.js, owner 28 Dec 2026): on every Thai page, built by the script; stores nothing; its list = the languages that exist ----
+lj = read(os.path.join(SITE, "assets", "js", "langsw.js"))
+ok(not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|srcdoc|localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon", lj), "langsw.js: must build with createElement only and store/send nothing (no innerHTML, storage, cookie or network)")
+_li = re.findall(r"\['([a-z]{2})', '", lj)
+_i18n = {"th", *json.loads(read(os.path.join(SITE, "tools", "i18n_pages.py")).split("LANGS = ")[1].split("\n")[0])}
+ok(set(_li) == _i18n and len(_li) == len(set(_li)), f"langsw.js: the list of languages {_li} must be ไทย + every code in tools/i18n_pages.py LANGS")
+ok("aria-label" in lj and "min-height:44px" in lj and "min-height:48px" in lj and "lang: l[2] || l[0]" in lj, "langsw.js: the button needs an aria-label, ≥44px touch targets and a lang attribute on every option")
+for k, s in SRC.items():
+    if k in ("home-next",):
+        continue
+    ok(s.count('<script src="/assets/js/langsw.js" defer></script>') == 1, f"{k}: the Thai page must load langsw.js exactly once (header language button)")
 pop = json.loads(read(os.path.join(SITE, "data", "popup.json")))
 ok(isinstance(pop.get("items"), list) and len(pop["items"]) <= 6 and isinstance(pop.get("enabled"), bool) and isinstance(pop.get("autoPromotions"), bool), "data/popup.json: need enabled/autoPromotions booleans and items[] with at most 4 entries")
 POP_HOSTS = {"facebook.com", "www.facebook.com", "fb.watch", "instagram.com", "www.instagram.com", "youtube.com", "www.youtube.com", "youtu.be", "tiktok.com", "www.tiktok.com", "line.me", "lin.ee", "djlabsiam.com", "www.djlabsiam.com", "console.djlabsiam.com"}
