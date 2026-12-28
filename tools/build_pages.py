@@ -2088,6 +2088,9 @@ div.mem{max-width:560px;margin:0 auto;display:grid;gap:18px}
 .mem [hidden]{display:none!important}
 .mem .lk{background:none;border:0;padding:8px 0;font:600 15px var(--font-family-body);text-decoration:underline;cursor:pointer;color:inherit;min-height:44px}
 .mem .help{font-size:14px;color:var(--text-muted)}
+.mem .cta{display:grid;gap:12px;padding:18px 16px;border:2px solid var(--brand-base);border-radius:20px;background:var(--lab-tint)}.mem .cta .lead{margin:0;font:800 18px var(--font-family-display)}.mem .cta .help{margin:0;color:#333}
+.mem .btn.big{min-height:68px;font-size:20px;padding:10px 20px;box-shadow:0 3px 0 var(--brand-press),0 14px 24px rgba(189,32,38,.28)}
+.mem .sep{margin:4px 0 -4px;font:700 15px var(--font-family-body);color:var(--text-muted);text-align:center}
 .mem dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
 .mem dt{color:var(--text-muted)}.mem dd{margin:0;font-weight:600}
 .mem .bd{display:grid;gap:12px;border-top:1px solid var(--lab-line);padding-top:18px}.mem .bd h3{font-size:19px;margin:0}
@@ -2231,13 +2234,16 @@ def member_page():
     views = (
         view("boot", "กำลังโหลด…", '<p class="help" role="status">กำลังตรวจสอบการเข้าสู่ระบบ</p>')
         + view("login", "เข้าสู่ระบบสมาชิก",
+               '<div class="cta"><p class="lead">ไม่ได้เป็นสมาชิกร้าน?</p>'
+               '<a class="btn pri big" href="/account/">สมัครหรือเข้าสู่ระบบเพื่อเล่นเกม</a>'
+               '<p class="help">เล่นเกมและส่งคะแนนขึ้นกระดานได้ด้วย LINE หรือ Google ไม่ต้องตั้งรหัสผ่านกับเรา</p></div>'
+               '<p class="sep">เป็นสมาชิกร้านอยู่แล้ว? เข้าสู่ระบบตรงนี้</p>'
                '<form id="f-login" novalidate style="display:grid;gap:16px">'
                '<label>รหัสสมาชิก<input id="l-code" inputmode="numeric" autocomplete="username" required><span class="hint">เลขรหัสสมาชิกที่ร้านให้ไว้</span></label>'
                '<label>รหัสผ่าน<input id="l-pw" type="password" autocomplete="current-password" required></label>'
                '<button class="btn pri" id="b-login" data-label="เข้าสู่ระบบ" type="submit">เข้าสู่ระบบ</button>'
                '<p class="mm" id="m-login" role="alert" hidden></p></form>'
-               '<button class="lk" id="go-first" type="button">เข้าใช้ครั้งแรก / ลืมรหัสผ่าน</button>'
-               '<p class="help">ไม่ได้เป็นสมาชิกร้าน? <a href="/account/">สมัครหรือเข้าสู่ระบบเพื่อเล่นเกม</a> และส่งคะแนนขึ้นกระดาน</p>')
+               '<button class="lk" id="go-first" type="button">เข้าใช้ครั้งแรก / ลืมรหัสผ่าน</button>')
         + view("first", "เข้าใช้ครั้งแรก / ลืมรหัสผ่าน",
                '<p class="help">กรอกรหัสสมาชิกและเบอร์โทรที่ลงทะเบียนกับร้าน ระบบจะส่งรหัสยืนยัน 6 หลักไปที่อีเมลที่ร้านมีไว้ (ถ้ามี) เพื่อให้คุณตั้งรหัสผ่านของตัวเอง</p>'
                '<form id="f-first" novalidate style="display:grid;gap:16px">'
