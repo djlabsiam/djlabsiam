@@ -14,7 +14,7 @@ import hashlib, io, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 DATA = os.path.join(SITE, "data", "i18n")
-LANGS = ["en", "ja", "my", "zh", "hi"]
+LANGS = ["en", "ja", "my", "zh"]
 PAGES = {"home": "/", "courses": "/courses/", "shop": "/shop/"}   # the Thai page each translated page stands next to
 ORIGIN = "https://djlabsiam.com"
 

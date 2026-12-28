@@ -1,4 +1,4 @@
-﻿/* Language button in the header of every Thai page (owner 28 Dec 2026): a globe (+ "TH" from 400px up) that opens a list: ไทย · English · 日本語 · မြန်မာ · 简体中文 · हिन्दी.
+﻿/* Language button in the header of every Thai page (owner 28 Dec 2026): a globe (+ "TH" from 400px up) that opens a list: ไทย · English · 日本語 · မြန်မာ · 简体中文.
    A Thai page that has a translated twin (home, courses, shop) goes to that twin; any other page goes to the home page of the chosen language.
    Built here (not in each page's HTML) so the pages keep their size limits; its CSS travels with it. Keeps and sends nothing.
    Escape or a click outside closes the list; opening it closes the phone menu. Every element is made with createElement/textContent. */
@@ -7,7 +7,7 @@
   if (!top || !mem || document.querySelector('.lgs')) return;
 
   var TWIN = { '/': '/', '/courses/': '/courses/', '/shop/': '/shop/' };
-  var LANGS = [['th', 'ไทย'], ['en', 'English'], ['ja', '日本語'], ['my', 'မြန်မာ'], ['zh', '简体中文', 'zh-Hans'], ['hi', 'हिन्दी']];
+  var LANGS = [['th', 'ไทย'], ['en', 'English'], ['ja', '日本語'], ['my', 'မြန်မာ'], ['zh', '简体中文', 'zh-Hans']];
   var here = TWIN[location.pathname] || '';   // '' = no twin: go to the language's home page
   var LABEL = 'เปลี่ยนภาษา · Change language';
 

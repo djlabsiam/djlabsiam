@@ -916,7 +916,7 @@ ok(not re.search(r'<(article class="course"|section class="cmpsec")[^>]*hidden',
 _sh = json.loads(read(os.path.join(SITE, "data", "i18n", "shared.json")))
 _sm = read(os.path.join(SITE, "sitemap.xml"))
 _thai_price = re.search(r"\d[\d,]*", COURSES[0]["price"]).group(0)
-for _L in ("en", "ja", "my", "zh", "hi"):
+for _L in ("en", "ja", "my", "zh"):
     _live = _sh["status"].get(_L) == "live"
     _ln = json.loads(read(os.path.join(SITE, "data", "i18n", _L + ".json")))
     _note = _ln["ui"].get("contact_note", "")
@@ -960,7 +960,7 @@ for _L in ("en", "ja", "my", "zh", "hi"):
 # the Thai pages never point at a draft language
 for _k in ("home", "courses", "shop"):
     if _k in SRC:
-        ok("hreflang=" not in SRC[_k] or any(_sh["status"].get(x) == "live" for x in ("en", "ja", "my", "zh", "hi")), f"{_k}: hreflang on a Thai page while every language is a draft")
+        ok("hreflang=" not in SRC[_k] or any(_sh["status"].get(x) == "live" for x in ("en", "ja", "my", "zh")), f"{_k}: hreflang on a Thai page while every language is a draft")
 
 # promotion prices are read live: the script holds no price and no percentage of its own
 _pj = read(os.path.join(SITE, "assets", "js", "shop-promo.js"))
