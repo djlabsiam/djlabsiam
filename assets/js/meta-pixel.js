@@ -1,6 +1,6 @@
 /* Meta Pixel for djlabsiam.com — NOT used on /book/ (that page holds customers' names and phone numbers).
    The Pixel ID lives in this file and nowhere else. Empty = nothing loads, nothing is shown, no request leaves the page.
-   Only three things are counted: PageView · ViewContent on /courses/ and /teachers/* · Contact when a LINE or phone link is pressed.
+   Only three things are counted: PageView · ViewContent on /courses/, /teachers/* and the /en/ pages · Contact when a LINE or phone link is pressed.
    Nothing the visitor typed and no link address is ever sent; advanced matching is off (autoConfig false, no user data passed to init). */
 (function () {
   "use strict";
@@ -35,6 +35,9 @@
     var t = p.match(/^\/teachers\/([a-z0-9-]+)\/$/);
     if (t) return "teacher-" + t[1];
     if (p === "/content/") return "content";
+    if (p === "/en/") return "en-home";
+    if (p === "/en/courses/") return "en-courses";
+    if (p === "/en/shop/") return "en-shop";
     if (p === "/privacy.html") return "privacy-th";
     if (p === "/privacy-en.html") return "privacy-en";
     return "other";
@@ -55,8 +58,8 @@
     fbq("init", PIXEL_ID);
     fbq("track", "PageView");
     var n = pageName();
-    if (n === "courses" || n.indexOf("teacher-") === 0) {
-      fbq("track", "ViewContent", { content_name: n, content_category: n === "courses" ? "courses" : "teacher" });
+    if (n === "courses" || n.indexOf("teacher-") === 0 || n.indexOf("en-") === 0) {
+      fbq("track", "ViewContent", { content_name: n, content_category: n === "courses" ? "courses" : n.indexOf("en-") === 0 ? "english" : "teacher" });
     }
   }
 
