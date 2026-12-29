@@ -2,10 +2,10 @@
   "_note": "intl_price: the International Program price per course (source: bots/bot/shared/knowledge.md, owner 4 Dec 2026) · status: draft = noindex + banner + no hreflang + not in sitemap, live = owner approved · source: fingerprint of each Thai course text the translations were written from (tools/i18n_pages.py stops the build when courses.json changes)",
   "intl_price": "28,000",
   "status": {
-    "en": "draft",
-    "ja": "draft",
-    "my": "draft",
-    "zh": "draft"
+    "en": "live",
+    "ja": "live",
+    "my": "live",
+    "zh": "live"
   },
   "source": {
     "Basic DJ Class": "4cebe67fc233",

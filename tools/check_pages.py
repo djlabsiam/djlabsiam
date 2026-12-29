@@ -75,7 +75,7 @@ for k, s in SRC.items():
     ok(bool(re.search(r'<html lang="th"[ >]', s)), f"{k}: missing lang=th")
     ok('rel="canonical"' in s, f"{k}: missing canonical")
     ok('class="skip"' in s and 'id="main"' in s, f"{k}: missing skip link / main landmark")
-    _lim = 100 if k == "home" else 83 if k == "courses" else 80   # courses 83: the Basic Scratch practice-room line (7 Dec) took it 55 bytes past 82 · earlier 82:the menu links (member, game) pushed it 20 bytes past 80 · home carries the demo markup + Sunday Live slides + the phone home (8 Dec, +~9 KB) (its CSS/JS are external files); gzip ~ a quarter of this
+    _lim = 100 if k == "home" else 84 if k == "courses" else 80   # courses 84: the 6 hreflang links (30 Dec, 4 languages live) took it past 83 · earlier 83: the Basic Scratch practice-room line (7 Dec) took it 55 bytes past 82 · earlier 82:the menu links (member, game) pushed it 20 bytes past 80 · home carries the demo markup + Sunday Live slides + the phone home (8 Dec, +~9 KB) (its CSS/JS are external files); gzip ~ a quarter of this
     ok(len(s.encode("utf-8")) < _lim * 1024, f"{k}: page is {len(s.encode('utf-8')) // 1024} KB (limit {_lim} KB)")
     # 3. banned words / placeholders (visible text only)
     vis = text_of(s)
